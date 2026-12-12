@@ -23,11 +23,11 @@ Generelle Vorabmoderation aller Bilder. Grund: zusätzlicher organisatorischer A
 | Löschrechte | Gäste dürfen eigene Uploads löschen. Admins dürfen alle Bilder ausblenden (rückholbar) und endgültig löschen. „Entfernen“ bedeutet zuerst Ausblenden. |
 | Videos | Nicht im ersten Release. Fotos zuerst, Videos in einer späteren Version. |
 | Größenlimits | Fotos werden clientseitig auf ca. 2.500 px Kantenlänge verkleinert, hartes Limit 10 MB pro Datei. |
+| Löschfrist | Ausgeblendete Bilder werden nach 30 Tagen automatisch endgültig gelöscht. |
+| Widerruf | Kein formaler Widerruf des Einverständnisses. Gäste können nur einzelne eigene Bilder selbst löschen. Rechtlicher Hinweis: Einwilligungen müssen nach DSGVO widerrufbar sein. Vor dem Livegang juristisch prüfen lassen. |
+| Admin-Kreis | Brautpaar plus vom Brautpaar benannte Helfer (per Einladung). Die Freigabe für die Fotowand kann delegiert werden. |
 
 ## Noch offen (nicht entschieden, nicht annehmen)
 
-- Frist, nach der ausgeblendete Bilder endgültig gelöscht werden.
 - Wortlaut des Einverständnistexts (rechtlich prüfen lassen).
-- Ob Widerruf des Einverständnisses nach dem Beitritt möglich ist und wie er wirkt.
-- Wer genau als „berechtigter Administrator“ gilt (Brautpaar, Trauzeugen, Dienstleister).
 - Aufbewahrungsdauer der Galerie nach der Hochzeit.
