@@ -80,7 +80,7 @@ t('createGame: 2..8 Spieler, sonst Fehler; deterministisch; Avatare eindeutig', 
 
 // ---------- Zuege, Kauf, Gebuehr, Ausbau ----------
 t('Sitzausgleich: spaetere Sitze erhalten mehr Startgeld (deterministisch)', () => {
-  const s = G.createGame({ seed: 'sb', players: [{}, {}, {}, {}], preset: 'short' });
+  const s = G.createGame({ seed: 'sb', players: [{}, {}, {}, {}], preset: 'standard' });
   assert.deepStrictEqual(s.order.map(id => s.players[id].cash), [1000, 1080, 1160, 1240]);
   assert.deepStrictEqual(G.checkInvariants(s), []);
 });

@@ -74,7 +74,7 @@
       ids.push(id);
     });
     const order = rng.shuffle(ids);
-    order.forEach((pid, seat) => { players[pid].cash += Math.round(seat * (cfg.seatCashBonus || 0) * ids.length / 4); });
+    order.forEach((pid, seat) => { players[pid].cash += Math.round(seat * (cfg.seatCashBonus || 0) * ids.length / 4 * Math.min(rounds, 20) / 20); });
 
     const sites = {};
     Board.SITE_IDS.forEach(id => { sites[id] = { owner: null, tier: 0 }; });

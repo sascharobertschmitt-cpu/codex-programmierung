@@ -5,7 +5,7 @@ const J = path.join(__dirname, '../aal-you-ready/play/js/');
 const Rng = require(J + 'rng.js'), Chars = require(J + 'characters.js'), Battle = require(J + 'battle.js'), Eco = require(J + 'economy.js');
 const Board = require(J + 'board-rules.js'), G = require(J + 'game-state.js'), Bots = require(J + 'bots.js');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-const GAMES = +arg('games', 400), DUELS = +arg('duels', 10000), MD = arg('md', null);
+const GAMES = +arg('games', 400), DUELS = +arg('duels', 10000), MD = arg('md', null), SEATGAMES = +arg('seatgames', 1000);
 const out = [];
 const P = s => out.push(s);
 const pct = x => (x * 100).toFixed(1) + ' %';
@@ -17,7 +17,9 @@ P(`Erzeugt von \`node tools/simulate_takeover.js --games ${GAMES} --duels ${DUEL
 P('');
 
 // ---------- 1. Spielsimulation ----------
-P('## 1. Gesamtspiel (Bots)');
+P('## 1. Gesamtspiel (Bots, gemischte Strategien)');
+P('');
+P('Hinweis: Die Spalte „Sieganteil Sitz 1“ ist hier durch die wechselnden Strategien verzerrt (siehe 1b für die saubere Sitzmessung).');
 P('');
 P('| Spieler | Preset | Spiele | Ø Aktionen | Sieganteil Sitz 1 (fair = 1/n) | Ø Level | Level-5-Anteil | Gnadenfrist-Fälle je Spiel | Grundstücke verkauft | davon Club | Ø Vermögen Sieger / Letzter');
 P('|---|---|---|---|---|---|---|---|---|---|---|');
@@ -41,6 +43,22 @@ for (const n of [2, 4, 8]) for (const preset of ['short', 'standard']) {
 }
 P('');
 P('Siege nach Bot-Strategie (alle Läufe): ' + Object.keys(winsByPolicy).map(k => `${k} ${winsByPolicy[k]}`).join(', ') + '.');
+P('');
+
+// ---------- 1b. Sitzfairness ----------
+P('## 1b. Sitzfairness (alle Bots „balanced“, ' + SEATGAMES + ' Spiele je Zeile, Sieganteil je Sitzplatz in Zugreihenfolge)');
+P('');
+P('Ausgleich: Sitz k erhält Startgeld-Zuschlag k × 80 × Spielerzahl/4 × min(Runden,20)/20. Ohne Ausgleich (Messung beim Entwickeln, standard): 8 Spieler Sitz 1 ≈ 21 %, Sitz 8 ≈ 6 %.');
+P('');
+P('| Spieler | Preset | Sieganteil Sitz 1 … n | fair |'); P('|---|---|---|---|');
+for (const n of [2, 4, 8]) for (const preset of ['short', 'standard']) {
+  const w = Array(n).fill(0);
+  for (let g = 0; g < SEATGAMES; g++) {
+    const s = Bots.playGame({ seed: `seat|${n}|${preset}|${g}`, players: n, preset, policies: ['balanced'], inPlace: true }).state;
+    w[s.order.indexOf(s.result.winnerId)]++;
+  }
+  P(`| ${n} | ${preset} | ${w.map(x => (x / SEATGAMES * 100).toFixed(1)).join(' / ')} % | ${(100 / n).toFixed(1)} % |`);
+}
 P('');
 
 // ---------- 2. Duelle ----------

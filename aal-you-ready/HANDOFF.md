@@ -2,7 +2,7 @@
 
 **Approved final title:** AFTERHOURS. **Claim:** OWN THE NIGHT. (no former name or subtitle in new player-facing UI). Keep legacy repo/folder names, Supabase project name, live URL and old fallback technically unchanged.
 **Release branch:** `feature/silvester-release`. **Main:** build 9.2, commit `9a4e67440076a9f1abc9f1313c82a8d8c26e37ae`. Cloudflare production unchanged.
-**Current assignment:** Claude should take Batch A, the complete offline gameplay vertical slice, on `feature/ayr-batch-a` (or its existing session branch from updated release). ChatGPT/owner handles WP01 backup/isolation logistics. Do not wait for database approval to finish independent local features.
+**Current assignment:** Batch A (offline gameplay vertical slice) is **implemented and locally tested on session branch `claude/confident-keller-vhedpj`** (see Batch A session log below); awaiting review. Next: Batch B (3D + minigame content) on top of the Batch A API; Batch C needs WP01 (backup + isolated test DB). ChatGPT/owner handles WP01 backup/isolation logistics. Do not wait for database approval to finish independent local features.
 
 ## Verified baseline / previous sessions
 - Release baseline commit `6aaa67ddf5bd2b139c34da67b8f8f52545fcefc3` and joint instructions commit `3e4f09bfd065e89c2fd1aeabe76110bb56d81790`.
@@ -22,3 +22,17 @@
 
 ## Session log format
 Date / agent / branch / starting SHA; claimed batch and files; commits; actual commands/test evidence; local vs staging vs production; blockers/decisions; next specific action; readiness (not claimed until proven).
+
+## Session log — Batch A (Claude, 16 Dec 2026 session clock)
+- **Branch / start:** `claude/confident-keller-vhedpj`, from `feature/silvester-release` (`ab226b1`, then merged `787328b` AFTERHOURS branding). Pushed to origin on that branch only; **not merged** into release or main.
+- **Claimed files (all new, no overlap with production entry):** `aal-you-ready/play/js/{rng,board-rules,economy,characters,battle,minigame-adapter,game-state,bots}.js`, `aal-you-ready/play/labs/{takeover-lab.html,takeover-lab.js,BATCH_A_NOTES.md,SERVER_CONTRACT_DRAFT.md,SIMULATION_REPORT.md}`, `tools/{test_takeover.js,test_takeover_browser.mjs,simulate_takeover.js,test_all.sh}`. Existing files only changed by the branding merge. `play/index.html`, Classic, Supabase, Cloudflare untouched.
+- **Delivered:** 40-field board `ayt-40` (stable ids f00–f39); pure reducer with action ids, revisions, replay safety, forbidden client values, timeout path for every phase; plot→bar→club economy with fees, no debt (grace), equal turns, deterministic winner/tie-break; 8 synthetic avatars (300-point budget, raw vs normalized), levels 1–5 (+6/level, +8/stat cap), XP once per event; best-of-three duel engine with bounded magic/deficit; minigame adapter + original reaction game; hot-seat lab UI with bots, snapshot restore (explicit reset), keyboard/touch; server contract draft (not applied).
+- **Commands and actual results (this session):**
+  - `bash tools/test_all.sh` → club rules 8/8, `node tools/test_takeover.js` 38/38, browser `node tools/test_takeover_browser.mjs` 11/11.
+  - `node tools/simulate_takeover.js --games 400 --duels 10000 --md aal-you-ready/play/labs/SIMULATION_REPORT.md` → report committed.
+  - Bug found by tests and fixed: profile normalization produced 195 instead of 300 points for extreme raw values.
+- **Honest limits:** Equal-level duel win rates 45.8–55.4 % (target 45–55 %; 0.4 pt over for kuro/bruno), not proof of fairness. 8-player games saturate (≈98 % sites sold). Seat compensation is a measured heuristic (2-player seat 1 still 52–54 %). Browser test = headless Chromium software rendering only; no real iOS/Android, no WebGL (lab is 2D HTML). No two-client or network test (Batch C). 45–75 min target untested. All numbers provisional.
+- **Local vs staging vs production:** local only. No SQL, no migration, no room creation, no paid resources, no deployment.
+- **WP01 / blockers:** still open (owner/ChatGPT: backup, isolated test DB). Not needed for Batch A.
+- **Next action:** review the branch; then Batch B (3D board using ids f00–f39, more minigames through `TakeoverMinigame` contract) and Batch C once WP01 is done.
+- **Readiness:** Gate A reached locally (setup → winner, buy/build/pay/duel/level, restore state, tests). Release readiness NOT claimed.
