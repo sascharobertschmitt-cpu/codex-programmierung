@@ -26,6 +26,8 @@ Gate A: a reviewer can run lab offline with synthetic cards, finish from setup t
 
 ## Batch B — game world and variety
 
+Visual quality is a core product requirement: follow [VISUAL_PIPELINE.md](VISUAL_PIPELINE.md). Deliver a coherent premium stylized-semi-realistic techno district and rigged visually distinct player avatars, not a primitive-block demo. First prove one representative avatar and one street/club scene in local lab; expand once rendering, animation and mobile budgets pass. Source candidates are pinned, not installed. Do not delay Batch A or overwrite its files.
+
 - Selectively import existing own circuit and GLB assets. Match A field identifiers; use Babylon 7.54.3, try CharacterController and NippleJS pinned versions in isolated lab; if not compatible use minimal fallback. 3D site/bar/club stages, camera follow and overview, touch/keyboard, quality setting, visible ownership, correct scene dispose. 2D uses same authoritative state; free interior exploration optional. Reuse models legally.
 - Integrate at least three distinct polished local minigames if quality allows: Tap Race and Air Hockey candidates plus drawing/estimates or Light Trails. Validate each pinned source and license before copying. Use shared adapter, preserve Activity and SLF in new loop once verified, timeout, cancellation, score/rank, replay protection. If dependency problematic, replace with original tested module not unverified imports. Avoid new framework.
 - Integrate into lab via A contract, new title, responsive HUD, original sound/graphics only. Actual iOS/Android and GLB performance checks where devices exist. Commit tests + source notices.

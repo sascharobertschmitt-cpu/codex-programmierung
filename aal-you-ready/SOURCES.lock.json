@@ -146,6 +146,60 @@
       "sha": "d1248b3cebe64a717a02cd7e40b737a4a82a2760",
       "license": "Apache-2.0",
       "mode": "tool"
+    },
+    {
+      "id": "ara-avatar-generator",
+      "repo": "Jijjy/humanoid-maker",
+      "ref": "main",
+      "sha": "1e647c97293208d03ab226b87993dc7e910bdacb",
+      "license": "MIT",
+      "mode": "offline-tool-candidate",
+      "notes": "Early candidate; LICENSE code MIT, MakeHuman base assets CC0. Check scripts/ASSETS_LICENSE.txt and individual motion clips; CMU motion has separate terms and acknowledgement. Export verified GLBs only."
+    },
+    {
+      "id": "mpfb2",
+      "repo": "makehumancommunity/mpfb2",
+      "ref": "master",
+      "sha": "232321450cb8f1090efb30dd70465c6749dc94d6",
+      "license": "GPL-3.0",
+      "mode": "offline-tool",
+      "notes": "LICENSE.CODE.md and LICENSE.ASSETS.md (core assets CC0). Blender 4.2+, offline creator only. Audit separate clothing/hair."
+    },
+    {
+      "id": "mpfb-mcp",
+      "repo": "makehumancommunity/mpfb-mcp",
+      "ref": "master",
+      "sha": "e0656e3727fef20c3204325972826d9d37427c19",
+      "license": "GPL-3.0",
+      "mode": "optional-offline-tool",
+      "notes": "Early beta, requires locally connected Blender/MPFB. Not an app runtime dependency."
+    },
+    {
+      "id": "universal-animation",
+      "repo": "J-Ponzo/gltf-universal-animation-library",
+      "ref": "main",
+      "sha": "e24c23cf2a1323488a3faa226ea7ea21f644b73e",
+      "license": "CC0-1.0",
+      "mode": "asset-source-candidate",
+      "notes": "Mirror of free Quaternius UAL glTF subset; cross-check upstream and each clip; retarget to chosen rig."
+    },
+    {
+      "id": "procgen-maps",
+      "repo": "Beneking102/bene-proggen-maps",
+      "ref": "main",
+      "sha": "f883ddb59eadcff319d3b28eee59da90d7c8c21f",
+      "license": "GPL-3.0-or-later",
+      "mode": "optional-offline-tool",
+      "notes": "Small/new Blender generator; offline city geometry prototype only; not a new game layout engine; verify export and output asset rights."
+    },
+    {
+      "id": "polyhaven-blender",
+      "repo": "Poly-Haven/polyhavenassets",
+      "ref": "main",
+      "sha": "014da32f2e3a3ac81782451c802efbdc5a00de93",
+      "license": "GPL-3.0",
+      "mode": "optional-offline-tool",
+      "notes": "Blender asset browser. Poly Haven assets separately CC0; use chosen small downloads and offline export, not plugin code in game."
     }
   ]
 }

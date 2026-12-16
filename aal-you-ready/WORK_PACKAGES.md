@@ -21,6 +21,7 @@ Gate: documented backup, two clients join/start/roll/reload; staging deployment 
 Gate: automated tests for buy/decline, upgrades, ownership, rent, insufficient money, replay, round wrap, deterministic winner; complete two-client game later.
 
 ## WP03 — 3D (P0)
+- Required art direction and rig/scene pipeline: [VISUAL_PIPELINE.md](VISUAL_PIPELINE.md).
 - Babylon 7.54.3; selective circuit scene and asset branch import. Isolated lab first. Root collision mesh adapter for avatar TransformNode; CharacterController v0.4.4 and NippleJS v1.0.4 only if compatible. No bundled conflicting Babylon runtime.
 - Automatic board movement from server field IDs; camera overview and follow. Existing own GLBs. Visible site/bar/club stages; own club interior optional if stable. No free building editor. 2D board same state.
 Gate: scene field positions align with server; model load failure fallback, no stuck controls, real iPhone Safari / Android Chrome checks, 15-minute performance test.
