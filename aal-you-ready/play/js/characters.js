@@ -42,21 +42,14 @@
     const vals = CATEGORIES.map(c => Math.max(0, Number(raw[c]) || 0));
     const sum = vals.reduce((a, b) => a + b, 0);
     if (!(sum > 0)) return CATEGORIES.reduce((o, c) => { o[c] = BUDGET / CATEGORIES.length; return o; }, {});
-    let v = vals.map(x => x * BUDGET / sum);
-    // Wasserstand-Verfahren: Werte außerhalb [MIN,MAX] festsetzen, Rest proportional verteilen
-    const fixed = CATEGORIES.map(() => false);
-    for (let iter = 0; iter < 10; iter++) {
-      let changed = false;
-      v.forEach((x, i) => {
-        if (!fixed[i] && x < STAT_MIN) { v[i] = STAT_MIN; fixed[i] = true; changed = true; }
-        else if (!fixed[i] && x > STAT_MAX) { v[i] = STAT_MAX; fixed[i] = true; changed = true; }
-      });
-      if (!changed) break;
-      const fixedSum = v.reduce((a, x, i) => a + (fixed[i] ? x : 0), 0);
-      const freeIdx = v.map((x, i) => i).filter(i => !fixed[i]);
-      const freeRawSum = freeIdx.reduce((a, i) => a + vals[i], 0);
-      freeIdx.forEach(i => { v[i] = (BUDGET - fixedSum) * (freeRawSum > 0 ? vals[i] / freeRawSum : 1 / freeIdx.length); });
+    // Skalierungsfaktor per Bisektion: Summe der auf [MIN,MAX] begrenzten Werte soll genau 300 sein
+    const clampV = x => Math.min(STAT_MAX, Math.max(STAT_MIN, x));
+    let lo = 0, hi = 1e9;
+    for (let i = 0; i < 200; i++) {
+      const mid = (lo + hi) / 2;
+      if (vals.reduce((a, x) => a + clampV(x * mid), 0) < BUDGET) lo = mid; else hi = mid;
     }
+    const v = vals.map(x => clampV(x * hi));
     // Ganzzahlen mit größtem Rest, Summe exakt 300
     const fl = v.map(Math.floor);
     let rest = BUDGET - fl.reduce((a, b) => a + b, 0);
