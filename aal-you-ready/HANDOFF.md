@@ -1,4 +1,4 @@
-# Shared handoff — 17 December 2026
+# Shared handoff — 17 December 2026 (updated 16 Dec 2026 container date, Claude Code session)
 
 **Release branch:** `feature/silvester-release`  
 **Production:** Cloudflare (leave unchanged); GitHub main build 9.2, commit `9a4e67440076a9f1abc9f1313c82a8d8c26e37ae`.  
@@ -25,3 +25,21 @@
 - Claimed WP / files; acceptance criteria.
 - Commits and tested commands/results; actual integration vs reference only.
 - Blockers / decisions requiring owner; next action; release claim.
+
+
+## Session log — Claude Code, WP01 review
+- Date: 2026-12-16 (container clock) / agent: Claude Code / branch: `claude/adoring-bell-q4fr9i`, created from `origin/feature/silvester-release` @ `3e4f09b` (pushed to this session branch only; not to `feature/silvester-release`, not main).
+- Claimed WP: WP01 (docs/inspection only; no game files changed).
+- Read-only Supabase checks (project `rlmuglsqeyeniutlmvbw`, no writes, no migrations):
+  - Status ACTIVE_HEALTHY, Postgres 17.11, no Supabase dev branches exist.
+  - Exact counts: party_rooms 168, party_members 426, party_tasks 433, party_event_texts 56, party_cards 32; game_rooms 0, game_players 0. Table-list metadata `rows: 0` is wrong; ignore it.
+  - `party_rooms.board_layout` and `party_tasks.seconds` absent -> 9.3 migration (PR #12) not applied. 26 live migrations, latest `20261121195145 task_catalog_v92`.
+  - Repo `supabase/migrations` holds only 3 files (bots_solo, task_catalog_events_rematch_avatar, task_catalog_v92) vs 26 live: the base schema is NOT reproducible from the repo.
+  - Security advisors: 8 tables RLS on without policies (intended: access only via RPC); 18 SECURITY DEFINER `party_*` RPCs executable by anon/authenticated (token-based design, expected, but review for WP02). `party_circuit_star(p_room, p_member, p_buy)` takes room and member UUIDs without a token parameter -> check authorization in its definition (WP02 hardening candidate). Helper functions (`party_round_end`, `party_points_to_coins`, `party_member_default_hat`, `party_pick_*`) look like trigger/internal functions exposed via RPC; consider revoking EXECUTE after tests.
+- Tests run: `node tools/test_club_rules.js` -> 8/8 passed. Not run: PR #12 syntax re-check, browser smoke, any multiplayer test.
+- Blockers (owner/environment):
+  1. No secure production backup yet. Needs owner-controlled export (Supabase dashboard backup or `pg_dump` with owner credentials, stored outside Git).
+  2. No isolated test DB: this container has no Docker daemon, no local Postgres, and the repo lacks the base schema. Path forward: with owner approval, create a free-tier/separate test project or local Postgres and rebuild schema from a read-only schema export of live (functions/tables, no data).
+  3. Two-client smoke test therefore NOT done; must not be run against production (it would create rooms).
+- Next actions: (a) owner provides backup + test DB approval; (b) export live schema (read-only) into an ignored local file and load into the test DB; (c) run two-client join/start/roll/reload with `tools/browser_smoke.mjs`-style Playwright script; (d) review PR #12 migration against exported definitions; (e) meanwhile start WP02 pure rules (`play/js/board-rules.js`, `economy.js`) with unit tests on a separate branch `feature/ayr-wp02-economy` after claiming it here.
+- Release claim: none. WP01 gate NOT met.
