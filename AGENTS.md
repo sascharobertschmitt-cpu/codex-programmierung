@@ -1,6 +1,6 @@
-# Shared coding-agent instructions — After Hour Takeover
+# Shared coding-agent instructions — AFTERHOURS
 
-These instructions apply to the After Hour Takeover Silvester project (`aal-you-ready/`, relevant `tools/` and `supabase/` files). Other projects are out of scope.
+These instructions apply to the AFTERHOURS Silvester project (`aal-you-ready/`, relevant `tools/` and `supabase/` files). Other projects are out of scope.
 
 ## Start every session
 1. Inspect `git status --short --branch`, current worktree and remote release head. Do not change or stash someone else's work.
@@ -9,7 +9,7 @@ These instructions apply to the After Hour Takeover Silvester project (`aal-you-
 4. Before integration, rebase or merge the current release head without overwriting peer work; review diff and test. Normal fast-forward or reviewed PR only. No force pushes, main merge, release deployment or production DB mutations without explicit owner approval.
 
 ## Engineering
-- Approved public title: **After Hour Takeover**. Remove the old name and subtitle in new game UI, titles, instructions and results; retain legacy technical identifiers, classic fallback and production routing unchanged. No replacement artwork or final logo commissioned yet.
+- Approved final public title: **AFTERHOURS**. Claim: **OWN THE NIGHT.** Remove the old name and subtitle in new game UI, titles, instructions and results; retain legacy technical identifiers, classic fallback and production routing unchanged. No replacement artwork or final logo commissioned yet.
 - Current app entry: `aal-you-ready/play/index.html`; Babylon.js 7.54.3. Keep existing HTML/JS runtime, do not introduce React/Vite/another engine merely to use an external repo.
 - Authoritative backend (Supabase) owns room, current player, action, ownership, cash, XP, duel result. Client renders snapshots. Validate membership, phase, ownership, server price, funds and replay-safe action IDs; atomic state changes; RLS and least privileges. Never publish credentials or tokens.
 - Existing SQL migration history and repo SQL are not necessarily identical. Inspect live read-only; snapshot/backup and separate test DB required before schema changes. Production restore is already performed. PR #12 SQL modifies function text and requires exact matching definitions; never blindly apply.
