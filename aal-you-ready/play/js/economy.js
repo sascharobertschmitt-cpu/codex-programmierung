@@ -13,6 +13,7 @@
 
   const DEFAULT_CONFIG = {
     startCash: 1000,
+    seatCashBonus: 80,        // Ausgleich Startvorteil: Sitz k (0-basiert) erhält k * Bonus * Spielerzahl / 4 zusätzlich
     passStartBonus: 150,      // Start überqueren oder betreten
     landStartBonus: 50,       // zusätzlich, wenn genau auf Start gelandet
     restBonus: 40,            // Lounge

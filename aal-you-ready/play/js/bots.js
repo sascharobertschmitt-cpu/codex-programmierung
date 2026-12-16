@@ -107,7 +107,7 @@
       a.id = 'bot-' + (++n);
       const r = apply(s, a);
       if (!r.ok) rejected.push({ action: a, error: r.error });
-      else s = r.state;
+      else { s = r.state; if (opts.onEvent) r.events.forEach(opts.onEvent); }
       return r;
     }
     while (s.phase !== 'finished' && n < maxActions) {
@@ -142,7 +142,7 @@
       });
       const act = sess.toAction('bot-' + (++n), Game.currentId(s));
       const r = apply(s, act);
-      if (!r.ok) rejected.push({ action: act, error: r.error }); else s = r.state;
+      if (!r.ok) rejected.push({ action: act, error: r.error }); else { s = r.state; if (opts.onEvent) r.events.forEach(opts.onEvent); }
       sess.dispose();
     }
     return { state: s, actions: n, rejected };

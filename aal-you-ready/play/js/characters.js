@@ -27,8 +27,8 @@
   };
 
   const XP = {
-    minigameParticipation: 20,
-    minigameWinnerBonus: 10,
+    minigameParticipation: 6,
+    minigameWinnerBonus: 4,
     duelParticipation: 25,
     duelWinnerBonus: 15,
   };

@@ -10,7 +10,7 @@ const G = require(J + 'game-state.js'), Bots = require(J + 'bots.js');
 let n = 0, seq = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok', name); };
 const id = () => 'a' + (++seq);
-const mk = (k = 3, extra) => G.createGame(Object.assign({ seed: 'T', players: Array.from({ length: k }, (_, i) => ({ name: 'P' + (i + 1) })), preset: 'short' }, extra));
+const mk = (k = 3, extra) => G.createGame(Object.assign({ seed: 'T', players: Array.from({ length: k }, (_, i) => ({ name: 'P' + (i + 1) })), preset: 'short', config: { seatCashBonus: 0 } }, extra));
 const cur = s => G.currentId(s);
 const act = (s, a) => { const r = G.apply(s, Object.assign({ id: id() }, a)); assert.ok(r.ok, JSON.stringify(a) + ' -> ' + r.error); return r.state; };
 const err = (s, a) => { const r = G.apply(s, Object.assign({ id: id() }, a)); assert.strictEqual(r.ok, false, 'sollte scheitern: ' + JSON.stringify(a)); return r.error; };
@@ -79,6 +79,11 @@ t('createGame: 2..8 Spieler, sonst Fehler; deterministisch; Avatare eindeutig', 
 });
 
 // ---------- Zuege, Kauf, Gebuehr, Ausbau ----------
+t('Sitzausgleich: spaetere Sitze erhalten mehr Startgeld (deterministisch)', () => {
+  const s = G.createGame({ seed: 'sb', players: [{}, {}, {}, {}], preset: 'short' });
+  assert.deepStrictEqual(s.order.map(id => s.players[id].cash), [1000, 1080, 1160, 1240]);
+  assert.deepStrictEqual(G.checkInvariants(s), []);
+});
 t('Wurf, Bewegung, Start-Ueberquerung', () => {
   let s = mk(2); const p = s.players[cur(s)];
   p.pos = 38; forceRoll(s, 7);
@@ -184,9 +189,9 @@ t('Minispiel: Rang, Belohnung, XP genau einmal', () => {
   assert.strictEqual(r.state.players[ids[1]].cash, before[1] + 120);
   assert.strictEqual(r.state.players[ids[2]].cash, before[2] + 70);
   assert.strictEqual(r.state.players[ids[0]].cash, before[0] + 40);
-  assert.strictEqual(r.state.players[ids[1]].xp, 20 + 10);
+  assert.strictEqual(r.state.players[ids[1]].xp, Chars.XP.minigameParticipation + Chars.XP.minigameWinnerBonus);
   const again = G.apply(r.state, act1); assert.ok(again.duplicate);
-  assert.strictEqual(again.state.players[ids[1]].xp, 30);
+  assert.strictEqual(again.state.players[ids[1]].xp, 10);
   assert.strictEqual(r.state.phase, 'manage');
 });
 t('Minispiel: falsche Match-ID/Spiel/Teilnehmer/Punkte abgelehnt, Abbruch ohne Belohnung', () => {
@@ -206,7 +211,7 @@ t('Minispiel: Zeitueberschreitung loest auf; ohne Wertung kein Gewinnerbonus', (
   let s = toMinigame(mk(2)); s = act(s, { type: 'timeout', playerId: 'system' }); assert.strictEqual(s.phase, 'manage');
   let u = toMinigame(mk(2)); const ids = u.pending.participants;
   u = act(u, { type: 'minigame_result', playerId: cur(u), matchId: u.pending.matchId, gameId: 'reaction', scores: { [ids[0]]: 400, [ids[1]]: null } });
-  assert.strictEqual(u.players[ids[0]].xp, 20); assert.strictEqual(u.players[ids[1]].xp, 0);
+  assert.strictEqual(u.players[ids[0]].xp, Chars.XP.minigameParticipation); assert.strictEqual(u.players[ids[1]].xp, 0);
 });
 t('Adapter: Lebenszyklus, Einmaligkeit, Zeitlimit, Abbruch, Dispose', () => {
   const mk2 = () => Mini.createSession({ matchId: 'm', gameId: 'reaction', participants: ['p1', 'p2'] });
@@ -310,7 +315,7 @@ t('XP einmalig je Ereignis; Level gewaehrt Punkte; Verteilung begrenzt (+8/Wert,
   assert.deepStrictEqual(G.checkInvariants(s), []);
   // Levelaufstieg ueber Minispiel gewaehrt 6 Punkte
   let u = toMinigame(mk(2)); const ids = u.pending.participants; const w = ids[0];
-  u.players[w].xp = 50;
+  u.players[w].xp = 50;   // + 10 XP => 60 = Level 2
   u = act(u, { type: 'minigame_result', playerId: cur(u), matchId: u.pending.matchId, gameId: 'reaction', scores: { [ids[0]]: 900, [ids[1]]: 100 } });
   assert.strictEqual(u.players[w].level, 2); assert.strictEqual(u.players[w].points, 6);
   assert.deepStrictEqual(G.checkInvariants(u), []);
