@@ -1,5 +1,5 @@
 /*
- * After Hour Takeover — Spielbrett "ayt-40" (eigene Route, 40 Felder).
+ * AFTERHOURS — Spielbrett "ayt-40" (eigene Route, 40 Felder).
  * Bewusst NICHT die 64er-Route des Rundkurs (club-circuit-rules.js) und nicht die alte 80er-Route:
  * Die Routen werden nie gemischt. Stabile Feld-IDs "f00".."f39" sind der Vertrag für 2D, 3D und Server.
  *

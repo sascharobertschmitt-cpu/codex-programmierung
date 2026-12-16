@@ -1,5 +1,5 @@
 /*
- * After Hour Takeover — Spielzustand und Reducer (rein lokal, Referenz für späteren Server).
+ * AFTERHOURS — Spielzustand und Reducer (rein lokal, Referenz für späteren Server).
  *
  * apply(state, action) -> { ok, state, events, duplicate } | { ok:false, error, state }
  *  - Zustand ist JSON-serialisierbar; apply verändert den übergebenen Zustand NICHT (applyInPlace für Simulationen).

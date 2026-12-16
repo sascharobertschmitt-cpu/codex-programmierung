@@ -1,5 +1,5 @@
 /*
- * After Hour Takeover — Charaktere, Level, XP, Effekte.
+ * AFTERHOURS — Charaktere, Level, XP, Effekte.
  * Fünf normalisierte Kampfwerte (0..100, Budget 300) werden getrennt von den ursprünglichen Rohwerten geführt.
  * Alle Namen sind fiktive Spielwerte, keine Aussagen über reale Personen. Alle Avatare hier sind SYNTHETISCH.
  */

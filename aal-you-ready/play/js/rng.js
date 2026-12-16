@@ -1,5 +1,5 @@
 /*
- * After Hour Takeover — deterministischer Zufall (mulberry32).
+ * AFTERHOURS — deterministischer Zufall (mulberry32).
  * Der Zustand ist eine einzelne Ganzzahl und lässt sich im Spielstand speichern.
  * Im Browser: window.TakeoverRng, in Node: require().
  */

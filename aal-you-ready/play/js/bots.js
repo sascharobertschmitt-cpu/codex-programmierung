@@ -1,5 +1,5 @@
 /*
- * After Hour Takeover — Bot-Spieler und Spielschleife für Tests, Simulationen und den "Auto"-Knopf im Lab.
+ * AFTERHOURS — Bot-Spieler und Spielschleife für Tests, Simulationen und den "Auto"-Knopf im Lab.
  * Bots benutzen nur die öffentliche Aktionsschnittstelle (legalActions/apply), nie direkte Zustandsänderungen.
  */
 (function (root, factory) {

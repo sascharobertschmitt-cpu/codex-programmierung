@@ -1,5 +1,5 @@
 /*
- * After Hour Takeover — Duell-Engine (1 gegen 1, best of three, verschiedene Kategorien).
+ * AFTERHOURS — Duell-Engine (1 gegen 1, best of three, verschiedene Kategorien).
  * Rein deterministisch: gleiche Kämpfer + gleicher Zufallszustand => gleiches Ergebnis.
  * Formel (provisorisch, per Simulation geprüft, siehe labs/BATCH_A_NOTES.md):
  *   Rundenwert = Kampfwert * statWeight + Würfel(d20) + Effekt-Modifikatoren

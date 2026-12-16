@@ -1,5 +1,5 @@
 /*
- * After Hour Takeover — Minispiel-Schnittstelle (Lebenszyklus + Ergebnis-ID).
+ * AFTERHOURS — Minispiel-Schnittstelle (Lebenszyklus + Ergebnis-ID).
  *
  * Vertrag für jedes Minispiel (lokal heute, später serverseitig geprüft):
  *   Spieldefinition: { id, title, maxScore, timeLimitMs, create({matchId, participants, seed}) -> Instanz }

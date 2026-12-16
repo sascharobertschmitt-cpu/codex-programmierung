@@ -1,5 +1,5 @@
 /*
- * After Hour Takeover — Wirtschaft (virtuelle Währung, keine echten Zahlungen).
+ * AFTERHOURS — Wirtschaft (virtuelle Währung, keine echten Zahlungen).
  * Alle Zahlen sind PROVISORISCHE TESTWERTE (siehe labs/BATCH_A_NOTES.md), kein finales Balancing.
  * Preise, Gebühren und Belohnungen kommen ausschließlich aus dieser Konfiguration (nie vom Client).
  */
