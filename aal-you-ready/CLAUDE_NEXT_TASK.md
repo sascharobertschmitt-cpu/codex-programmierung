@@ -1,6 +1,6 @@
 # Active assignment for Claude — Batch A
 
-**Product: After Hour Takeover**. No Dominik subtitle or old product name in new UI. Keep old technical repository/folders/Supabase/URLs intact.
+**Final product: AFTERHOURS. Claim: OWN THE NIGHT.** Use the exact title and claim on the new title screen. No Dominik subtitle or old product name in new UI. Keep old technical repository/folders/Supabase/URLs intact.
 
 Sync latest `feature/silvester-release`. Work in a fresh branch `feature/ayr-batch-a` from current release (or your app-created session branch based on it), not main or release directly. Claim files in HANDOFF. Read EXECUTION_BATCHES.md Batch A and WORK_PACKAGES.md.
 

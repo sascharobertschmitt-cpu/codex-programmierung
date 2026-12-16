@@ -1,6 +1,6 @@
-# After Hour Takeover — shared handoff (17 December 2026)
+# AFTERHOURS — shared handoff (17 December 2026)
 
-**Approved new title:** After Hour Takeover (no former name or subtitle in new player-facing UI). Keep legacy repo/folder names, Supabase project name, live URL and old fallback technically unchanged.
+**Approved final title:** AFTERHOURS. **Claim:** OWN THE NIGHT. (no former name or subtitle in new player-facing UI). Keep legacy repo/folder names, Supabase project name, live URL and old fallback technically unchanged.
 **Release branch:** `feature/silvester-release`. **Main:** build 9.2, commit `9a4e67440076a9f1abc9f1313c82a8d8c26e37ae`. Cloudflare production unchanged.
 **Current assignment:** Claude should take Batch A, the complete offline gameplay vertical slice, on `feature/ayr-batch-a` (or its existing session branch from updated release). ChatGPT/owner handles WP01 backup/isolation logistics. Do not wait for database approval to finish independent local features.
 
@@ -18,7 +18,7 @@
 1. WP01: secure production backup outside Git. Separate test DB consent/possible cost unresolved; no new paid resources, new project, production room creation, SQL writes or migrations authorized. Current Claude environment has no Docker/Postgres; check owner-managed machine or approved hosted test environment. Export schema only via authorized owner-controlled route, test restoration; do not copy existing personal data into test.
 2. Batch A is authorized as offline development and isolated lab (current task in CLAUDE_NEXT_TASK.md). If backend unavailable, implement all pure rules, UI, local mock adapter, tests, and draft schema contract (not applied) without waiting. Claim branch/files before work, avoid concurrent overlap, commit intermediate milestones.
 3. Before any release integration, review diff and tests and obtain approved staging/backup. Future batches in EXECUTION_BATCHES.md. No production deployment until owner approval and verified end-to-end.
-4. New title applies to all new screens, docs and narrative. Existing live branding intentionally unchanged until deployment. Final pricing, duration, combat balance are testable provisional assumptions; record decisions, don't ask for every parameter.
+4. Final title and claim apply to the new title screen; title applies to all new screens, docs and narrative. Existing live branding intentionally unchanged until deployment. Final pricing, duration, combat balance are testable provisional assumptions; record decisions, don't ask for every parameter.
 
 ## Session log format
 Date / agent / branch / starting SHA; claimed batch and files; commits; actual commands/test evidence; local vs staging vs production; blockers/decisions; next specific action; readiness (not claimed until proven).

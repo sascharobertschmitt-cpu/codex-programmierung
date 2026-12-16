@@ -1,4 +1,4 @@
-# After Hour Takeover — large implementation batches
+# AFTERHOURS — large implementation batches
 
 Owner direction: finish larger coherent packages in a single working assignment, avoid constant prompting. Each batch contains multiple existing work packages. Intermediate commits and tests are mandatory checkpoints, not user interruptions. Deadline: freeze 28 Dec 2026, event 31 Dec 2026. Preserve current production and Classic game.
 
@@ -13,7 +13,7 @@ Owner direction: finish larger coherent packages in a single working assignment,
 
 Deliver as one end-to-end assignment (details in CLAUDE_NEXT_TASK.md and WORK_PACKAGES.md). Create a separate local lab, not a rewrite or a second framework. Start from existing repo release branch after syncing this change.
 
-1. Product: new title After Hour Takeover everywhere in new lab, original visual theme dark nightlife/neon; no old subtitle; use synthetic profile portraits.
+1. Product: final title AFTERHOURS everywhere in new lab (claim OWN THE NIGHT. on title screen), original visual theme dark nightlife/neon; no old subtitle; use synthetic profile portraits.
 2. Core rule model: stable field IDs, suggested 40–64 field route selectable/validated (reuse canonical 64 if compatible; old 80 remains separate; never mix). Support 2–8 local participants, deterministic shuffle/dice, equal round cap, correct turn/rent/purchase/upgrade/end conditions. Sites can be owned by different players; each site stages plot → bar → club. Transparent fees, affordable early decisions, bankruptcy-free recovery/skip paths, deterministic tie break.
 3. Economy: config-driven virtual prices, payouts and fees, integer nonnegative cash, atomic pure reducer, action IDs/revision; event log and serializable snapshots. Buyer checks server-shaped actions (local simulation only), no client override prices. Test purchase/decline/insufficient funds, all upgrades, visit fees, repeat actions, round wrap, finish. Proposed numbers are test fixtures not final rules; record rationale and simulate short/standard games.
 4. Characters: one avatar each, synthetic balanced 300-point baseline across 5 normalized categories; levels 1–5, +6 allocatable per level and +8 cap per stat. XP participation + modest winner bonus, once per eligible event. Add unique bounded magic/deficit effect engine. UI supports upgrades and current card display. Distinguish original raw stats vs normalized combat stats, no mandatory deck collection.
@@ -41,7 +41,7 @@ Gate C: reproducible isolated environment plus multi-client evidence, no unautho
 ## Batch D — polish and release
 
 - Two full party runs, true phones where available, performance measurements, rules clarity, avoid runaway economy and unfair character combos. Test network/fallback; include private actual card art only through authorized access-controlled mechanism, never public repo/static hosting without approval. Approve defaults and freeze reward config; no late features.
-- Confirm new product branding in title, menu, results, instructions and test release, preserve legacy URLs and Classic fallback. Validate deploy, rollback, migration plan, backups, exact version; request explicit approval to ship. Freeze Dec 28; Dec 29–30 only blockers. No claim of release with missing gates.
+- Confirm final AFTERHOURS branding and OWN THE NIGHT. claim in title screen, menu, results, instructions and test release, preserve legacy URLs and Classic fallback. Validate deploy, rollback, migration plan, backups, exact version; request explicit approval to ship. Freeze Dec 28; Dec 29–30 only blockers. No claim of release with missing gates.
 
 ## Coordination
 Claude owns A unless updated. ChatGPT/owner manages backup/test DB decision and integration review; parallel B lab only if file claims do not overlap. No forced branch moves, do not overwrite peer work. One batch may have several scoped commits, one final handoff.

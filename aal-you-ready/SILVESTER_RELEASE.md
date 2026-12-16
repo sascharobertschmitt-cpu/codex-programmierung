@@ -1,4 +1,6 @@
-# After Hour Takeover — Silvester 2026
+# AFTERHOURS — Silvester 2026
+
+**OWN THE NIGHT.**
 
 Previously titled AAL YOU READY?; historical technical paths unchanged. Current handoff and execution batches supersede earlier checkpoint status.
 

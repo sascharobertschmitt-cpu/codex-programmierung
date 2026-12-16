@@ -1,6 +1,8 @@
-# After Hour Takeover — detailed implementation specification
+# AFTERHOURS — detailed implementation specification
 
 Use EXECUTION_BATCHES.md for larger deliveries. The WP numbers are acceptance gates, not separate chat turns. Local/offline work may run ahead of WP01; never interpret that as production readiness.
+
+Branding: **AFTERHOURS** / **OWN THE NIGHT.** (exact spelling; claim is not a subtitle).
 
 Product direction: original 3D nightlife property party game, 2–8 local party participants via phones, own personal character card per participant, bars → clubs, interactive minigames. Use existing Classic mode as fallback. Target 45–75 minutes is proposed, not tested. Freeze Dec 28.
 
