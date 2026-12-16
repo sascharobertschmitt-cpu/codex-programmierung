@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "recorded": "2026-12-17",
+  "note": "Pinned research inputs, not installed dependencies. Code and asset licensing must be checked before copying. Existing project branches are owned source, not third-party.",
+  "sources": [
+    {
+      "id": "circuit",
+      "repo": "sascharobertschmitt-cpu/codex-programmierung",
+      "ref": "claude/circuit-main",
+      "sha": "bfe57754b2c8aa3c6bcd5f0c50f9d0a6f807ad69",
+      "license": null,
+      "mode": "own-select"
+    },
+    {
+      "id": "club-assets",
+      "repo": "sascharobertschmitt-cpu/codex-programmierung",
+      "ref": "claude/club-assets-v3",
+      "sha": "14609fa47e24a84e0a2e61c1d1a336eea15edb7f",
+      "license": null,
+      "mode": "own-select"
+    },
+    {
+      "id": "character-controller",
+      "repo": "ssatguru/BabylonJS-CharacterController",
+      "ref": "v0.4.4",
+      "sha": "c558523b3b3b986fb8421430a805d53a785506bb",
+      "license": "Apache-2.0",
+      "mode": "trial-library"
+    },
+    {
+      "id": "nipplejs",
+      "repo": "yoannmoinet/nipplejs",
+      "ref": "v1.0.4",
+      "sha": "ea425b3e81deaed14e384a2edcfbbd6a9a50f45b",
+      "license": "MIT",
+      "mode": "trial-library"
+    },
+    {
+      "id": "gltf-transform",
+      "repo": "donmccurdy/glTF-Transform",
+      "ref": "main",
+      "sha": "c5cfdeb0d57162b4d920104d2e8c203331f2810b",
+      "license": "MIT",
+      "mode": "tool"
+    },
+    {
+      "id": "babylon-starter",
+      "repo": "EricEisaman/babylon-game-starter",
+      "ref": "main",
+      "sha": "3664048b7090c00e22f25766d32d7888d2359fe1",
+      "license": "MIT",
+      "mode": "reference"
+    },
+    {
+      "id": "literature",
+      "repo": "arhamshah800/literature-game",
+      "ref": "main",
+      "sha": "9bd6e86fd39910d49cd3926d2fc9e7a1798add1e",
+      "license": "MIT",
+      "mode": "reference"
+    },
+    {
+      "id": "scientists-quartet",
+      "repo": "AAWA-byt/scientists-quartet",
+      "ref": "main",
+      "sha": "7b6c65091d0ffae471d78374d6e15d97b949340f",
+      "license": "Apache-2.0",
+      "mode": "reference"
+    },
+    {
+      "id": "geordie-toptrumps",
+      "repo": "geordiedigital/TopTrumps",
+      "ref": "main",
+      "sha": "a9b0173d4ecd12f218ad51c5a2312d55d5e9d468",
+      "license": "MIT",
+      "mode": "reference"
+    },
+    {
+      "id": "bjwebb-toptrumps",
+      "repo": "Bjwebb/top_trumps",
+      "ref": "master",
+      "sha": "7ac2df8b59109e8b3416f24883a9f85b79ef60c7",
+      "license": "MIT",
+      "mode": "reference"
+    },
+    {
+      "id": "party-lab",
+      "repo": "Hartwich/Open-Party-Lab",
+      "ref": "main",
+      "sha": "94c4d32751bb61507cd78975209ec9e1ec07e5b1",
+      "license": "Apache-2.0",
+      "mode": "reference"
+    },
+    {
+      "id": "tap-race",
+      "repo": "Hartwich/tap-race",
+      "ref": "main",
+      "sha": "e6e0a49f9cc7b5baec9fb4d0f4dd1b806c5efb6d",
+      "license": "Apache-2.0",
+      "mode": "minigame-candidate"
+    },
+    {
+      "id": "air-hockey",
+      "repo": "Hartwich/air-hockey",
+      "ref": "main",
+      "sha": "4b73ea95367a8320a1526b25712f805a6c1f45bf",
+      "license": "Apache-2.0",
+      "mode": "minigame-candidate"
+    },
+    {
+      "id": "light-trails",
+      "repo": "Hartwich/light-trails",
+      "ref": "main",
+      "sha": "631c878dccc9d2a6c9b7545aebb8ee02aca0200a",
+      "license": "Apache-2.0",
+      "mode": "minigame-candidate"
+    },
+    {
+      "id": "drawing",
+      "repo": "Hartwich/zeichnen-und-erraten",
+      "ref": "main",
+      "sha": "4a87022e25a15683e0d72408e46604bfa84882a7",
+      "license": "Apache-2.0",
+      "mode": "minigame-candidate"
+    },
+    {
+      "id": "estimates",
+      "repo": "Hartwich/schaetzorama",
+      "ref": "main",
+      "sha": "3f86e41aaa712e833f2e9c7ce2c21c4cdb635699",
+      "license": "Apache-2.0",
+      "mode": "minigame-candidate"
+    },
+    {
+      "id": "imposter",
+      "repo": "Hartwich/imposter",
+      "ref": "main",
+      "sha": "229cfc3bbf597883e0033ab58dd6cf6eb51533fd",
+      "license": "Apache-2.0",
+      "mode": "minigame-candidate"
+    },
+    {
+      "id": "babylon-editor",
+      "repo": "BabylonJS/Editor",
+      "ref": "master",
+      "sha": "d1248b3cebe64a717a02cd7e40b737a4a82a2760",
+      "license": "Apache-2.0",
+      "mode": "tool"
+    }
+  ]
+}

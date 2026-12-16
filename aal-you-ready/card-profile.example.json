@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "sample-avatar",
+      "displayName": "Sample Avatar",
+      "image": null,
+      "baseStats": {
+        "resistance": 60,
+        "clarity": 60,
+        "stamina": 60,
+        "cognition": 60,
+        "shield": 60
+      },
+      "magicId": "sample_magic",
+      "deficitId": "sample_deficit"
+    }
+  ]
+}

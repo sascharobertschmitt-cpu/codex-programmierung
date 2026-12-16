@@ -1,0 +1,8 @@
+# Local reference checkouts and private card materials; never deploy these
+/.references/
+/.private-assets/
+/play/assets/player-cards-private/
+.env
+.env.*
+*.dump
+*.backup
