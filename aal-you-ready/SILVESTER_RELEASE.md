@@ -1,4 +1,6 @@
-# AAL YOU READY? — Silvester 2026
+# After Hour Takeover — Silvester 2026
+
+Previously titled AAL YOU READY?; historical technical paths unchanged. Current handoff and execution batches supersede earlier checkpoint status.
 
 Release target: 31 December 2026. Target freeze: 28 December.
 Work on `feature/silvester-release`. Keep main and production deployment unchanged until acceptance.

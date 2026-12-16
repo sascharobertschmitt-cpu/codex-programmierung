@@ -1,8 +1,9 @@
-# Claude Code — repository instructions
+# Claude Code — After Hour Takeover
 
 @AGENTS.md
 
-For AAL YOU READY? start with @aal-you-ready/HANDOFF.md.
-Read `aal-you-ready/WORK_PACKAGES.md` before changing the game. The handoff has the current status; `SILVESTER_RELEASE.md` is the historical release baseline. Open only the relevant locked references and package specifications.
+Start with @aal-you-ready/HANDOFF.md. Read `aal-you-ready/EXECUTION_BATCHES.md` and `aal-you-ready/CLAUDE_NEXT_TASK.md` for the current end-to-end assignment, and `WORK_PACKAGES.md` for detailed acceptance requirements.
 
-Do not reinitialize the project, blanket-merge old branches, run production migrations or deploy automatically. No private player assets or secrets in this public repository.
+The product is now **After Hour Takeover**. "AAL YOU READY?" and the old subtitle are retired in all new user-facing surfaces. Existing repo paths, database project name, production URLs and old Classic fallback are legacy technical identifiers; do not rename them or touch production simply to rebrand.
+
+Execute the complete assigned batch autonomously in a separate branch, with tested intermediate commits. Do not stop after each small subtask. Report real blockers, not routine choices; finish all independent subtasks even if the integration gate is blocked. Do not reinitialize project, blanket-merge old branches, run production migrations or deploy. Public repository: no private player assets or secrets.

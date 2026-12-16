@@ -1,27 +1,24 @@
-# Shared handoff — 17 December 2026
+# After Hour Takeover — shared handoff (17 December 2026)
 
-**Release branch:** `feature/silvester-release`  
-**Production:** Cloudflare (leave unchanged); GitHub main build 9.2, commit `9a4e67440076a9f1abc9f1313c82a8d8c26e37ae`.  
-**Active work package:** WP01 foundation. No agent currently claims an implementation file. Owner has approved setup and collaboration.
+**Approved new title:** After Hour Takeover (no former name or subtitle in new player-facing UI). Keep legacy repo/folder names, Supabase project name, live URL and old fallback technically unchanged.
+**Release branch:** `feature/silvester-release`. **Main:** build 9.2, commit `9a4e67440076a9f1abc9f1313c82a8d8c26e37ae`. Cloudflare production unchanged.
+**Current assignment:** Claude should take Batch A, the complete offline gameplay vertical slice, on `feature/ayr-batch-a` (or its existing session branch from updated release). ChatGPT/owner handles WP01 backup/isolation logistics. Do not wait for database approval to finish independent local features.
 
-## Verified baseline
-- Release branch created from main, historical checkpoint commit `6aaa67ddf5bd2b139c34da67b8f8f52545fcefc3`.
-- Supabase project “Aal You Ready Multiplayer” restored; latest status ACTIVE_HEALTHY (17 Dec). Public table list and migration history accessible. Exact read-only counts prove existing rooms, members, tasks, event texts and cards are nonempty; do NOT assume empty database based on approximate table metadata.
-- Database lacks `party_rooms.board_layout` and `party_tasks.seconds`; 9.3 migration not applied. Latest listed migration: `20261121195145 task_catalog_v92`.
-- PR #12 remains open, build 9.3 commit `df63587483466912827342d67d0ecb169fe9c309`; changes entry HTML and one migration. Syntax passed; migration has string-pattern patches requiring source compatibility.
-- Existing 64-field club rule test passed 8/8; HTML inline-script syntax baseline and PR #12 passed. No restored-backend multiplayer test, production backup/export, 3D device test or new-system test yet.
-- Existing 80-field Circuit source and GLB asset branch are pinned in SOURCES.lock.json. Do not merge old entry HTML wholesale.
-- Current repo public; original avatar cards have not been committed. Use synthetic placeholders until private asset delivery is approved.
-- No external code installed or merged; main and live deployment unchanged.
+## Verified baseline / previous sessions
+- Release baseline commit `6aaa67ddf5bd2b139c34da67b8f8f52545fcefc3` and joint instructions commit `3e4f09bfd065e89c2fd1aeabe76110bb56d81790`.
+- Supabase production project ACTIVE_HEALTHY, existing data confirmed by exact read-only counts (not empty; metadata row estimates inaccurate). No data or schema written. Missing 9.3 layout/time columns, migration not applied. Latest listed live migration `20261121195145 task_catalog_v92`.
+- Claude inspected LIVE read-only in a dedicated session branch `claude/adoring-bell-q4fr9i`, commit `47ede283f04c174f10dedb8750981580d67f1930`. Diff verified: HANDOFF.md only, no game code. Relevant findings incorporated here; no production merge. Existing private operational/security specifics should be reviewed through authorized tools rather than copied into new public files.
+- Repo migration inventory has 3 files versus 26 live migrations; current base schema cannot be reconstructed from checked-in migrations alone. Restore/schema export and secure owner backup required. RPC security findings require review before release; token ownership and helper execution grants must be tested on isolated DB. Do not treat RLS enabled as sufficient.
+- PR #12 build 9.3 (`df63587483466912827342d67d0ecb169fe9c309`) remains open; one entry HTML and one SQL migration. Syntax passed; string-pattern function patch requires matching definitions. Do not blindly apply or adopt 9.3 as mandatory if it puts new release at risk.
+- Existing rule tests 8/8 pass; no browser, real device, current multiplayer smoke or production backup verified. WP01 remains OPEN.
+- 18 pinned references in SOURCES.lock.json; no new dependencies integrated. Existing 80-field circuit and own GLBs must be selectively reused.
+- Personal original avatar portraits and profile data have not been committed: repo is public. Use synthetic stand-ins, then owner-approved private delivery.
 
-## Next actions (in order)
-1. Obtain/verify a backup of current production schema and data through a secure owner-controlled path; do not write dumps into Git. Read-only inspect RPC definitions, exact schema, security issues and migration history. Prepare isolated test DB without paid resources unless approved.
-2. Reproduce current build in local/staging, verify two clients joining, starting, rolling and reconnecting. Record evidence.
-3. Review PR #12 against current DB and adapt SQL on isolated DB (or defer 9.3 if compatibility delays game). Do not apply to production now.
-4. Proceed with WP02 after gate, or implement pure rules & tests offline while blocked. Coordinate a separate branch/file claim first.
+## Current gates / decisions
+1. WP01: secure production backup outside Git. Separate test DB consent/possible cost unresolved; no new paid resources, new project, production room creation, SQL writes or migrations authorized. Current Claude environment has no Docker/Postgres; check owner-managed machine or approved hosted test environment. Export schema only via authorized owner-controlled route, test restoration; do not copy existing personal data into test.
+2. Batch A is authorized as offline development and isolated lab (current task in CLAUDE_NEXT_TASK.md). If backend unavailable, implement all pure rules, UI, local mock adapter, tests, and draft schema contract (not applied) without waiting. Claim branch/files before work, avoid concurrent overlap, commit intermediate milestones.
+3. Before any release integration, review diff and tests and obtain approved staging/backup. Future batches in EXECUTION_BATCHES.md. No production deployment until owner approval and verified end-to-end.
+4. New title applies to all new screens, docs and narrative. Existing live branding intentionally unchanged until deployment. Final pricing, duration, combat balance are testable provisional assumptions; record decisions, don't ask for every parameter.
 
 ## Session log format
-- Date / agent / branch / HEAD (before changes).
-- Claimed WP / files; acceptance criteria.
-- Commits and tested commands/results; actual integration vs reference only.
-- Blockers / decisions requiring owner; next action; release claim.
+Date / agent / branch / starting SHA; claimed batch and files; commits; actual commands/test evidence; local vs staging vs production; blockers/decisions; next specific action; readiness (not claimed until proven).

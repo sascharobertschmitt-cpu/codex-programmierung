@@ -1,14 +1,15 @@
-# Shared coding-agent instructions
+# Shared coding-agent instructions — After Hour Takeover
 
-These instructions apply to the AAL YOU READY? Silvester project (`aal-you-ready/`, relevant `tools/` and `supabase/` files). Other projects are out of scope.
+These instructions apply to the After Hour Takeover Silvester project (`aal-you-ready/`, relevant `tools/` and `supabase/` files). Other projects are out of scope.
 
 ## Start every session
 1. Inspect `git status --short --branch`, current worktree and remote release head. Do not change or stash someone else's work.
-2. Read `aal-you-ready/HANDOFF.md`, `WORK_PACKAGES.md` and `SILVESTER_RELEASE.md`. The current handoff wins over historical status.
-3. Pick one work package and update the handoff claim via a small commit/PR, coordinate with the other agent. Do not work on overlapping files; separate worktree/branch per worker, no shared uncommitted changes. Branch from latest `feature/silvester-release`, e.g. `feature/ayr-wp02-economy`.
+2. Read `aal-you-ready/HANDOFF.md`, `EXECUTION_BATCHES.md`, `CLAUDE_NEXT_TASK.md`, `WORK_PACKAGES.md` and `SILVESTER_RELEASE.md`. The current handoff and batch assignment win over historical status.
+3. Pick one large execution batch (it can span multiple numbered WPs) and update the handoff claim via a small commit/PR, coordinate with the other agent. Execute the full batch continuously until its gate or genuine blocker; do not request approval for routine work choices. Do not work on overlapping files; separate worktree/branch per worker, no shared uncommitted changes. Branch from latest `feature/silvester-release`, e.g. `feature/ayr-wp02-economy`.
 4. Before integration, rebase or merge the current release head without overwriting peer work; review diff and test. Normal fast-forward or reviewed PR only. No force pushes, main merge, release deployment or production DB mutations without explicit owner approval.
 
 ## Engineering
+- Approved public title: **After Hour Takeover**. Remove the old name and subtitle in new game UI, titles, instructions and results; retain legacy technical identifiers, classic fallback and production routing unchanged. No replacement artwork or final logo commissioned yet.
 - Current app entry: `aal-you-ready/play/index.html`; Babylon.js 7.54.3. Keep existing HTML/JS runtime, do not introduce React/Vite/another engine merely to use an external repo.
 - Authoritative backend (Supabase) owns room, current player, action, ownership, cash, XP, duel result. Client renders snapshots. Validate membership, phase, ownership, server price, funds and replay-safe action IDs; atomic state changes; RLS and least privileges. Never publish credentials or tokens.
 - Existing SQL migration history and repo SQL are not necessarily identical. Inspect live read-only; snapshot/backup and separate test DB required before schema changes. Production restore is already performed. PR #12 SQL modifies function text and requires exact matching definitions; never blindly apply.

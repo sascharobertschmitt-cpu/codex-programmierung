@@ -1,9 +1,11 @@
-# Silvester implementation specification
+# After Hour Takeover — detailed implementation specification
+
+Use EXECUTION_BATCHES.md for larger deliveries. The WP numbers are acceptance gates, not separate chat turns. Local/offline work may run ahead of WP01; never interpret that as production readiness.
 
 Product direction: original 3D nightlife property party game, 2–8 local party participants via phones, own personal character card per participant, bars → clubs, interactive minigames. Use existing Classic mode as fallback. Target 45–75 minutes is proposed, not tested. Freeze Dec 28.
 
 ## WP01 — foundation (P0)
-Owner: unclaimed; state: in progress. See HANDOFF.
+State: blocked on secure owner backup and isolated server test. Read-only review completed. See HANDOFF.
 - Read-only live schema/functions/issue review, secure backup, isolated test environment (no automatic paid branch), two-client smoke test. Keep production unchanged.
 - Compare PR #12 with DB, test only on isolated instance. Verify WebGL fallback and browser build/version identity. Do not replace old entry entirely.
 Gate: documented backup, two clients join/start/roll/reload; staging deployment separated from production; source/SQL compatibility documented.
@@ -13,7 +15,7 @@ Gate: documented backup, two clients join/start/roll/reload; staging deployment 
 - Suggested fields: start, property, activity, SLF, event, skill/minigame, battle. Property owners buy unowned sites, upgrade site → bar → club. Visit fees depend on tier; optional equipment upgrades with club value. Multiple properties per player. Existing Classic separate.
 - Provisional prices in virtual currency, balance before locking, no real payments. Explicit opt-in buy; decline is allowed, no debt by default; insufficient funds must not deadlock turns. Suggested win condition: highest net asset value after equal turns; tie break by cash/XP only after owner review.
 - Server authorizes all mutations; action UUID/idempotency and expected version, row locks/transaction, deterministic result event. No duplicate cash, negative balances or user-supplied prices; rejoin snapshots and no stale state overwrite.
-- Suggested modules `play/js/board-rules.js`, `economy.js`, `game-state.js`, plus migrations after gate. Keep pure functions unit-testable before wiring. Do not implement irreversible rules without specifying.
+- Suggested modules `play/js/board-rules.js`, `economy.js`, `game-state.js`, plus migrations after gate. In Batch A, start these as standalone local modules and build a test lab rather than touching the existing production entry. Keep pure functions unit-testable before wiring. Do not implement irreversible rules without specifying.
 Gate: automated tests for buy/decline, upgrades, ownership, rent, insufficient money, replay, round wrap, deterministic winner; complete two-client game later.
 
 ## WP03 — 3D (P0)
@@ -25,7 +27,7 @@ Gate: scene field positions align with server; model load failure fallback, no s
 - One persistent character per player in a party, not a random card deck. Use private supplied art via approved delivery; preserve names/styles on device after access confirmed. Synthetic data committed only.
 - Five common mechanically normalized attributes on 0–100 scale: themed resistance, clarity (inverse confusion), stamina, cognition, shield. Start with balanced 300-point budget; individual profiles retain distinct strengths. Extra original attributes map to abilities rather than disadvantaging missing stats. All names are fictional game stats, not real-world claims.
 - Proposal: levels 1–5, each level +6 allocatable points; per-stat upgrade cap +8; fixed-level max bonus +24. XP from participation and modest winner bonus, separate from cash, no XP farming through repeated same-opponent challenge within a board round. Final thresholds, XP values, stat assignment and effect mapping require balancing review.
-- Battle 1v1; best of three unique categories sampled without replacement. Both roll server-side dice, compare normalized category score and capped special modifier. Magie and Defizit preserve unique flavor with bounded comparable expected impacts (no permanent penalties or knockout from a single effect); once per duel magic. Fixed deadline, reconnection, tie handling bounded, reward once. Detailed formula not yet chosen: use deterministic seeded simulator/test before finalizing.
+- Battle 1v1; best of three unique categories sampled without replacement. Both roll server-side dice, compare normalized category score and capped special modifier. Magie and Defizit preserve unique flavor with bounded comparable expected impacts (no permanent penalties or knockout from a single effect); once per duel magic. Fixed deadline, reconnection, tie handling bounded, reward once. Choose a documented provisional formula and implement deterministic seeded simulator/test; do not wait for routine balancing approval. In the local simulator outcomes are not server-authoritative; future backend must validate/derive them.
 - Balance target equal-level comparable skill roughly 45–55% win probability across pairings; test at least 10k simulated duels/pair and report with ties and skill assumptions. High levels have genuine but bounded advantage. Review dominant strategies and avoid snowball.
 Gate: equal budgets, level cap, no negative or duplicate reward, deterministic replay, timeout, 10k simulation, test actual cards only after approved private assets, two-client duel.
 
