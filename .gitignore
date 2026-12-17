@@ -2,3 +2,7 @@ tools/avatar/node_modules/
 tools/avatar/package-lock.json
 aal-you-ready/play/labs/assets/district-v3/kit/
 .ayt-data/
+deploy/ayt-test/public/
+deploy/ayt-test/.dev.vars
+deploy/ayt-test/.wrangler/
+deploy/ayt-test/node_modules/

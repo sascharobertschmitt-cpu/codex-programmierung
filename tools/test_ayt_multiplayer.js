@@ -174,7 +174,7 @@ async function clientStep(c, r, stats) {
 
 async function playMatch(n, opts) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ayt-'));
-  let app = createApp({ dataDir: dir, seed: 'match' + n, deadlines: opts.deadlines });
+  let app = createApp({ dataDir: dir, seed: 'match' + n, deadlines: opts.deadlines, perTokenPerWindow: 1e9 });
   let server = await listen(app);
   const base = () => `http://127.0.0.1:${server.address().port}/api/ayt/`;
   const mk = st => Net.createClient({ base: base(), fetch, storage: st, retries: 1 });
@@ -197,7 +197,7 @@ async function playMatch(n, opts) {
     // Server-Neustart mitten im Spiel: Zustand muss aus der Datei kommen
     if (opts.restart && stats.steps === 60) {
       await new Promise(r => server.close(r));
-      app = createApp({ dataDir: dir, seed: 'egal', deadlines: opts.deadlines }); server = await listen(app);
+      app = createApp({ dataDir: dir, seed: 'egal', deadlines: opts.deadlines, perTokenPerWindow: 1e9 }); server = await listen(app);
       clients = clients.map((c, i) => { const nc = mk(storages[i]); nc.resume(); return nc; });
       stats.restarted++;
     }

@@ -79,7 +79,7 @@
       throw last;
     }
 
-    async function create(name, avatarId) { session = await rpc('create', { name, avatarId }); save(); await refresh(true); return session; }
+    async function create(name, avatarId, key) { session = await rpc('create', { name, avatarId, key }); save(); await refresh(true); return session; }
     async function join(code, name, avatarId) { session = await rpc('join', { code: String(code).toUpperCase().trim(), name, avatarId }); save(); await refresh(true); return session; }
     async function setAvatar(avatarId) { await rpc('avatar', { code: session.code, token: session.token, avatarId }); return refresh(true); }
     async function setPreset(preset) { await rpc('preset', { code: session.code, hostToken: session.hostToken, preset }); return refresh(true); }
