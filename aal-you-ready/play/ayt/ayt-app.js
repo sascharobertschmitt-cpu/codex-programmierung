@@ -8,6 +8,7 @@
   const q = new URLSearchParams(location.search);
   const API = q.get('api') || (location.origin + '/api/ayt/');
   const net = window.AytNet.createClient({ base: API, storage: window.localStorage });
+  window.AYT_NET = net;   // für Tests/Diagnose (nur lesend genutzt)
   const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ERR = { room_not_found: 'Lobby nicht gefunden', room_full: 'Lobby ist voll (8 Spieler)', game_running: 'Spiel läuft bereits', name_taken: 'Name ist schon vergeben',
     invalid_name: 'Name: 1 bis 24 Zeichen', avatar_taken: 'Avatar ist schon vergeben', not_enough_players: 'Mindestens 2 Spieler', host_only: 'Nur der Host kann das',
@@ -15,6 +16,27 @@
     no_access: 'Kein Zugang zu dieser Lobby', already_submitted: 'Schon abgegeben' };
   const say = e => ERR[e && e.code] || (e && e.code) || 'Verbindung unterbrochen, bitte nochmal';
   let busy = false, react = null, lastLogRev = -1;
+  // ---------- 3D-Ansicht (Standard) mit 2D-Brett als Rückfall ----------
+  const SCRIPTS = ['https://cdn.jsdelivr.net/npm/babylonjs@7.54.3/babylon.js', 'https://cdn.jsdelivr.net/npm/babylonjs-loaders@7.54.3/babylonjs.loaders.min.js',
+    '../labs/js/dv3-kit.js', '../labs/js/dv3-venues.js', '../labs/js/dv3-venues2.js', '../labs/js/dv3-ref.js', '../labs/js/dv3-ref2.js', '../labs/js/dv3-lots.js',
+    '../labs/js/dv3-camera.js', '../labs/js/dv3-avatars.js', 'ayt-3d.js'];
+  let want3d = (q.get('view') || localStorage.getItem('afterhours-view') || '3d') === '3d', view3d = null, loading3d = null;
+  function loadScript(src) { return new Promise((ok, bad) => { if (document.querySelector('script[data-src="' + src + '"]')) return ok(); const el = document.createElement('script'); el.src = src; el.dataset.src = src; el.onload = ok; el.onerror = () => bad(new Error('Skript fehlt: ' + src)); document.head.append(el); }); }
+  function webgl() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+  function load3d() {
+    if (loading3d) return loading3d;
+    loading3d = (async () => {
+      if (!webgl()) throw new Error('kein WebGL');
+      for (const src of SCRIPTS) await loadScript(src);
+      view3d = await window.AYT3D.mount($('c3'), { tier: q.get('tier') || undefined, maxFps: +q.get('maxfps') || 0, cull: q.get('cull') !== '0', onStatus: t => { $('v3status').textContent = t; } });
+      window.AYT_VIEW = view3d;
+      if (net.snap) { view3d.render(net.snap); render(net.snap); }
+    })().catch(e => { console.error(e); toast('3D-Ansicht nicht verfügbar, 2D-Brett aktiv'); want3d = false; view3d = null; render(net.snap); });
+    return loading3d;
+  }
+  $('viewtoggle').onclick = () => { want3d = !want3d; localStorage.setItem('afterhours-view', want3d ? '3d' : '2d'); if (view3d) view3d.pause(!want3d); render(net.snap); };
+  $('b3over').onclick = () => view3d && view3d.setView('overview');
+  $('b3follow').onclick = () => view3d && view3d.setView('follow');
 
   function notice(t) { $('notice').textContent = t || ''; $('notice').classList.toggle('hide', !t); }
   function show(id) { ['entry', 'lobby', 'game'].forEach(s => $(s).classList.toggle('hide', s !== id)); }
@@ -130,6 +152,10 @@
     $('round').textContent = g.phase === 'finished' ? 'Spielende' : `Runde ${Math.min(g.round, g.rounds)}/${g.rounds}`;
     $('turnname').textContent = g.current ? (g.current === me ? 'Du bist dran' : g.players[g.current].name) : '';
     $('me').innerHTML = `<b style="color:${colorOf(my.avatarId)}">${esc(my.name)}</b> · ${my.cash} ¢ · Level ${my.level} · XP ${my.xp} · Feld ${my.pos}`;
+    $('v3').classList.toggle('hide', !want3d);
+    $('board').classList.toggle('hide', want3d && !!view3d);
+    $('viewtoggle').textContent = want3d ? '2D' : '3D';
+    if (want3d) { if (!view3d) load3d(); else view3d.render(s); }
     renderBoard(s); panel(s);
     const conn = {}; s.members.forEach(m => { if (m.playerId) conn[m.playerId] = m.connected; });
     $('players').innerHTML = g.order.map(pid => { const p = g.players[pid]; return `<div style="border-color:${colorOf(p.avatarId)}"><i class="dot ${conn[pid] ? 'on' : ''}"></i>${esc(p.name)}${pid === g.current ? ' ▶' : ''}<br>${p.cash} ¢ · Lv ${p.level}</div>`; }).join('');
