@@ -102,7 +102,8 @@
       b.put('Gen_Ivy_Tall', -6.0, .2, FZ - .38, 0); b.put('Gen_Ivy_Tall', 6.0, .2, FZ - .38, 0, { sx: -1 }); b.put('Gen_Ivy_Low', -6.34, .2, FZ + 1.0, LW);
       b.put('Gen_Planter', -5.3, GY, -4.6, 0); b.put('Gen_Shrub_A', -5.3, GY + .72, -4.6, 0); b.put('Gen_Planter', 5.3, GY, -4.6, 0); b.put('Gen_Shrub_B', 5.3, GY + .72, -4.6, 60);
       // the queue
-      const q = [[-1.8, -4.9, 'Stand_A', 190], [-.9, -4.4, 'Talk_D', 170], [.3, -4.8, 'Stand_B', 185], [1.3, -4.3, 'Talk_A', 165], [2.2, -4.9, 'Stand_C', 180]];
+      const q = [[-2.3, -4.9, 'Stand_A', 190], [-1.4, -4.5, 'Talk_D', 165], [-.5, -4.9, 'Stand_B', 185], [.5, -4.4, 'Talk_A', 170], [1.4, -4.9, 'Stand_D', 180], [2.3, -4.5, 'Talk_E', 195], [3.3, -5.0, 'Stand_C', 175], [-3.5, -4.4, 'Cheer_A', 160]];
+      b.put('Gen_Person_Lean_A', -4.7, GY, FZ - .34, 180); b.put('Gen_Person_Lean_B', 4.9, GY, FZ - .34, 180); // guests leaning on the wall
       for (const [x, z, p, yaw] of q) b.put('Gen_Person_' + p, x, GY, z, yaw);
       lamp(b, -7.3, -5.4); lamp(b, 7.3, -5.4);
       bollards(b, [-6.3, -4.5, -2.7, 2.7, 4.5, 6.3], -8.7);

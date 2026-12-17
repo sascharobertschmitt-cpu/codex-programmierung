@@ -488,6 +488,8 @@ def write_textures(out, size=512):
     gentex.glow_pool().save(tex / 'GEN_GlowPool.png', optimize=True)
     gentex.glow_cone().save(tex / 'GEN_GlowCone.png', optimize=True)
     gentex.glow_wash().save(tex / 'GEN_GlowWash.png', optimize=True)
+    import genpeople
+    genpeople.palette_image().save(tex / 'GEN_Folk.png', optimize=True)
     mats['GEN_GlowWarm'] = {'emissive': True, 'additive': True, 'albedo': 'GEN_GlowPool.png', 'base': [1.0, 0.62, 0.30, 1.0], 'k': 0.34, 'blend': False}
     mats['GEN_GlowWarmWash'] = {'emissive': True, 'additive': True, 'albedo': 'GEN_GlowWash.png', 'base': [1.0, 0.52, 0.2, 1.0], 'k': 0.75, 'blend': False}
     mats['GEN_GlowWarmCone'] = {'emissive': True, 'additive': True, 'albedo': 'GEN_GlowCone.png', 'base': [1.0, 0.66, 0.34, 1.0], 'k': 0.42, 'blend': False}
@@ -507,6 +509,7 @@ def write_textures(out, size=512):
     for nm, col in (('GEN_Skin', [0.42, 0.27, 0.2]), ('GEN_HairDark', [0.03, 0.025, 0.025]), ('GEN_HairLight', [0.32, 0.22, 0.1]), ('GEN_Pants', [0.05, 0.055, 0.08]),
                     ('GEN_JacketA', [0.10, 0.11, 0.16]), ('GEN_JacketB', [0.36, 0.08, 0.08]), ('GEN_JacketC', [0.14, 0.22, 0.2]), ('GEN_JacketD', [0.55, 0.42, 0.22])):
         mats[nm] = {'base': col + [1.0], 'metal': 0.0, 'rough': 0.85, 'blend': False}
+    mats['GEN_Folk'] = {'albedo': 'GEN_Folk.png', 'base': [1.0, 1.0, 1.0, 1.0], 'metal': 0.0, 'rough': 0.85, 'blend': False}
     mats['GEN_Cloth'] = {'base': [0.30, 0.10, 0.10, 1.0], 'metal': 0.0, 'rough': 0.9, 'blend': False}
     return mats
 

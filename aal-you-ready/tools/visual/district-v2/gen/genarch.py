@@ -430,51 +430,7 @@ def puddle(P):
     return M
 
 
-def person(P):
-    """stylised low-poly guest (~200 tris): capsule limbs, shaped torso, round head with hair cap. Faces -z. pose: stand | talk (one arm raised with a glass) | sit (on a 0.46 m seat).
-    jacket / pants / hair are material names so the same mesh makes visibly different people; no photographic likeness, no personal data."""
-    M = Mesh(UVS)
-    pose = P.get('pose', 'stand')
-    jk, pt, hr = P.get('jacket', 'GEN_JacketA'), P.get('pants', 'GEN_Pants'), P.get('hair', 'GEN_HairDark')
-    sk = 'GEN_Skin'
-    sit = pose == 'sit'
-    hy = 0.46 if sit else 0.0   # seat height lifts the upper body
-    hip = hy + (0.0 if sit else 0.92)
-    # legs
-    if sit:
-        for sx in (-1, 1):
-            rod(M, pt, (sx * 0.09, hip + 0.02, 0.0), (sx * 0.1, hip + 0.04, -0.42), 0.075, 7)   # thigh
-            rod(M, pt, (sx * 0.1, hip + 0.04, -0.42), (sx * 0.1, 0.06, -0.44), 0.062, 7)       # shin
-            M.box('GEN_Rubber', sx * 0.1 - 0.05, sx * 0.1 + 0.05, 0.0, 0.07, -0.58, -0.40, 'fkltr')
-    else:
-        for sx in (-1, 1):
-            rod(M, pt, (sx * 0.095, hip, 0.0), (sx * 0.1, 0.07, 0.0), 0.072, 7)
-            M.box('GEN_Rubber', sx * 0.1 - 0.05, sx * 0.1 + 0.05, 0.0, 0.07, -0.16, 0.05, 'fkltr')
-    # torso: hip block + chest
-    rod(M, jk, (0, hip + 0.02, 0), (0, hip + 0.52, 0), 0.155, 9)
-    rod(M, jk, (-0.19, hip + 0.56, 0), (0.19, hip + 0.56, 0), 0.085, 8)   # shoulders
-    rod(M, sk, (0, hip + 0.58, 0), (0, hip + 0.68, 0), 0.04, 6)           # neck
-    # head + hair cap
-    hc = (0, hip + 0.80, 0)
-    lathe(M, sk, [(0.0, hc[1] - 0.115), (0.07, hc[1] - 0.09), (0.098, hc[1] - 0.02), (0.1, hc[1] + 0.03), (0.08, hc[1] + 0.09), (0.0, hc[1] + 0.115)], 9, 0, 0)
-    lathe(M, hr, [(0.103, hc[1] + 0.0), (0.108, hc[1] + 0.06), (0.08, hc[1] + 0.11), (0.0, hc[1] + 0.125)], 9, 0, 0.012)
-    # arms
-    for sx in (-1, 1):
-        sh = (sx * 0.2, hip + 0.55, 0)
-        if pose == 'talk' and sx == 1:
-            el = (sx * 0.27, hip + 0.38, -0.1)
-            hd = (sx * 0.16, hip + 0.58, -0.28)
-            rod(M, jk, sh, el, 0.05, 7)
-            rod(M, jk, el, hd, 0.045, 7)
-            lathe(M, sk, [(0.0, hd[1] - 0.04), (0.04, hd[1]), (0.0, hd[1] + 0.04)], 6, hd[0], hd[2])
-            lathe(M, 'GEN_Bulb', [(0.03, hd[1] + 0.03), (0.035, hd[1] + 0.12)], 6, hd[0], hd[2] - 0.03)
-        else:
-            el = (sx * 0.235, hip + 0.28, 0.0 if not sit else -0.12)
-            hd = (sx * 0.22, hip + 0.04, -0.02 if not sit else -0.3)
-            rod(M, jk, sh, el, 0.05, 7)
-            rod(M, jk, el, hd, 0.045, 7)
-            lathe(M, sk, [(0.0, hd[1] - 0.05), (0.038, hd[1]), (0.0, hd[1] + 0.03)], 6, hd[0], hd[2])
-    return M
+from genpeople import person  # noqa: E402  (v2 generator lives in genpeople.py)
 
 
 GENS = {'person': person, 'roof_vent': roof_vent, 'puddle': puddle, 'canopy': canopy, 'chimney': chimney, 'lamp_street': lamp_street, 'lamp_wall': lamp_wall, 'fence_panel': fence_panel, 'gate_leaf': gate_leaf,

@@ -1716,33 +1716,59 @@
    "gen": "person",
    "params": {
     "pose": "stand",
-    "jacket": "GEN_JacketA"
+    "outfit": "jacket",
+    "top": "charcoal",
+    "pants": "black",
+    "skin": "skin2",
+    "hair": "hair_black",
+    "hairstyle": "short",
+    "acc": "none"
    }
   },
   {
    "name": "Gen_Person_Stand_B",
    "gen": "person",
    "params": {
-    "pose": "stand",
-    "jacket": "GEN_JacketB",
-    "hair": "GEN_HairLight"
+    "pose": "cross",
+    "outfit": "hoodie",
+    "top": "burgundy",
+    "pants": "denim",
+    "skin": "skin1",
+    "hair": "hair_blond",
+    "hairstyle": "long",
+    "acc": "none",
+    "s": 0.96
    }
   },
   {
    "name": "Gen_Person_Stand_C",
    "gen": "person",
    "params": {
-    "pose": "stand",
-    "jacket": "GEN_JacketC"
+    "pose": "pocket",
+    "outfit": "coat",
+    "top": "olive",
+    "pants": "black",
+    "skin": "skin3",
+    "hair": "hair_brown",
+    "hairstyle": "short",
+    "acc": "scarf",
+    "s": 1.03
    }
   },
   {
-   "name": "Gen_Person_Talk_D",
+   "name": "Gen_Person_Stand_D",
    "gen": "person",
    "params": {
-    "pose": "talk",
-    "jacket": "GEN_JacketD",
-    "hair": "GEN_HairLight"
+    "pose": "stand",
+    "outfit": "dress",
+    "top": "violet",
+    "pants": "black",
+    "skin": "skin4",
+    "hair": "hair_black",
+    "hairstyle": "bun",
+    "acc": "crossbody",
+    "s": 0.95,
+    "shoes": "shoe_black"
    }
   },
   {
@@ -1750,7 +1776,102 @@
    "gen": "person",
    "params": {
     "pose": "talk",
-    "jacket": "GEN_JacketA"
+    "outfit": "jacket",
+    "top": "mustard",
+    "pants": "navy",
+    "skin": "skin1",
+    "hair": "hair_red",
+    "hairstyle": "bob",
+    "acc": "none"
+   }
+  },
+  {
+   "name": "Gen_Person_Talk_D",
+   "gen": "person",
+   "params": {
+    "pose": "phone",
+    "outfit": "hoodie",
+    "top": "teal",
+    "pants": "khaki",
+    "skin": "skin3",
+    "hair": "hair_black",
+    "hairstyle": "beanie",
+    "acc": "none",
+    "s": 1.02
+   }
+  },
+  {
+   "name": "Gen_Person_Talk_E",
+   "gen": "person",
+   "params": {
+    "pose": "talk",
+    "outfit": "coat",
+    "top": "cream",
+    "pants": "charcoal",
+    "skin": "skin2",
+    "hair": "hair_grey",
+    "hairstyle": "short",
+    "acc": "glasses",
+    "s": 1.04
+   }
+  },
+  {
+   "name": "Gen_Person_Cheer_A",
+   "gen": "person",
+   "params": {
+    "pose": "cheer",
+    "outfit": "jacket",
+    "top": "rose",
+    "pants": "black",
+    "skin": "skin2",
+    "hair": "hair_pink",
+    "hairstyle": "long",
+    "acc": "none",
+    "s": 0.97
+   }
+  },
+  {
+   "name": "Gen_Person_Cheer_B",
+   "gen": "person",
+   "params": {
+    "pose": "cheer",
+    "outfit": "hoodie",
+    "top": "white",
+    "pants": "denim",
+    "skin": "skin4",
+    "hair": "hair_black",
+    "hairstyle": "mohawk",
+    "acc": "none"
+   }
+  },
+  {
+   "name": "Gen_Person_Lean_A",
+   "gen": "person",
+   "params": {
+    "pose": "lean",
+    "outfit": "jacket",
+    "top": "denim",
+    "pants": "black",
+    "skin": "skin3",
+    "hair": "hair_brown",
+    "hairstyle": "short",
+    "acc": "bag",
+    "shoes": "shoe_brown"
+   }
+  },
+  {
+   "name": "Gen_Person_Lean_B",
+   "gen": "person",
+   "params": {
+    "pose": "lean",
+    "outfit": "hoodie",
+    "top": "orange",
+    "pants": "charcoal",
+    "skin": "skin1",
+    "hair": "hair_teal",
+    "hairstyle": "bob",
+    "acc": "none",
+    "s": 0.98
    }
   },
   {
@@ -1758,24 +1879,57 @@
    "gen": "person",
    "params": {
     "pose": "sit",
-    "jacket": "GEN_JacketB"
+    "outfit": "jacket",
+    "top": "red",
+    "pants": "black",
+    "skin": "skin2",
+    "hair": "hair_black",
+    "hairstyle": "short",
+    "acc": "none"
    }
   },
   {
    "name": "Gen_Person_Sit_C",
    "gen": "person",
    "params": {
-    "pose": "sit",
-    "jacket": "GEN_JacketC",
-    "hair": "GEN_HairLight"
+    "pose": "sit_cup",
+    "outfit": "hoodie",
+    "top": "sage",
+    "pants": "denim",
+    "skin": "skin3",
+    "hair": "hair_blond",
+    "hairstyle": "bun",
+    "acc": "none",
+    "s": 0.97
    }
   },
   {
    "name": "Gen_Person_Sit_D",
    "gen": "person",
    "params": {
+    "pose": "sit_lean",
+    "outfit": "coat",
+    "top": "navy",
+    "pants": "black",
+    "skin": "skin1",
+    "hair": "hair_white",
+    "hairstyle": "short",
+    "acc": "glasses"
+   }
+  },
+  {
+   "name": "Gen_Person_Sit_E",
+   "gen": "person",
+   "params": {
     "pose": "sit",
-    "jacket": "GEN_JacketD"
+    "outfit": "dress",
+    "top": "pine",
+    "pants": "black",
+    "skin": "skin4",
+    "hair": "hair_black",
+    "hairstyle": "long",
+    "acc": "none",
+    "s": 0.96
    }
   }
  ]
