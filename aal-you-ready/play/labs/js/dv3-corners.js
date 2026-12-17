@@ -19,7 +19,7 @@
     // ---- field tiles ----
     world.fields.forEach((f, i) => {
       const lab = f.kind === 'lot' ? DV.VENUES[f.venue].short : f.label;
-      const m = B.MeshBuilder.CreateGround('tile_' + f.id, { width: 3.3, height: 3.3 }, scene), mat = new B.StandardMaterial('tileM_' + f.id, scene);
+      const m = B.MeshBuilder.CreateGround('tile_' + f.id, { width: 2.7, height: 2.7 }, scene), mat = new B.StandardMaterial('tileM_' + f.id, scene);
       const tx = tileTexture(scene, f, lab, i); mat.diffuseTexture = tx; mat.opacityTexture = tx; mat.emissiveTexture = tx; mat.emissiveColor = C3(.9, .9, .9); mat.disableLighting = true; mat.specularColor = C3(0, 0, 0); mat.zOffset = -3;
       m.material = mat; m.position.set(f.pos[0], .19, f.pos[1]); m.rotation.y = Math.PI / 4; m.parent = world.root; m.metadata = { field: f.id };
       const rg = B.MeshBuilder.CreateGround('own_' + f.id, { width: 4.8, height: 4.8 }, scene), rm = new B.StandardMaterial('ownM_' + f.id, scene);

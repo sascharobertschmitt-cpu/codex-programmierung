@@ -45,14 +45,14 @@
     },
     bar(kit, key, S) {
       const E = h.edges(V.kessel), b = kit.build(key + '_s1', n => S[n] || kit.mats[n]), TOP = 4.95, R = { x0: -8, x1: 8, z0: -6.6, z1: 7.4 };
-      ground(b, S, E); shellOf(b, TOP); sideBays(b, 1); roofOf(b, S, TOP, R);
+      ground(b, S, E); shellOf(b, TOP); sideBays(b, 1); h.roofTiles(b, R, TOP - .15, 0); h.parapet(b, R, TOP, 'trim');
       // rooftop terrace: marble deck (kit floor, default material), low railing from Trim_Wall_Guard modules inside the cornice
       const deck = kit.mats.MI_InteriorFloor.clone('terraceDeck'); deck.albedoColor = new B.Color3(.55, .5, .46);
       for (let x = -6; x < 6; x += 4) for (let z = -5.4; z < 6; z += 4) b.put('Floor_4x4', x + 2, TOP + .04, z + 2, 0, { mat: { MI_InteriorFloor: deck } });
       for (let x = -6.8; x < 6.8; x += 2) { b.put('Trim_Wall_Guard', x + 1, TOP, -6.0, 0); b.put('Trim_Wall_Guard', x + 1, TOP, 6.6, 180); }
       for (let z = -6.0; z < 6.6; z += 2) { b.put('Trim_Wall_Guard', -7.0, TOP, z + 1, 90); b.put('Trim_Wall_Guard', 7.0, TOP, z + 1, -90); }
       plants(b, [[-6.1, E.z0 - 1.2, .12], [5.5, E.z0 - 1.2, .12]]);
-      b.put('Own_Sofa', -2.4, TOP + .1, 1.2, 0, { s: 1.5 }); b.put('Own_Sofa', 2.4, TOP + .1, 1.2, 180, { s: 1.5 }); b.put('Prop_ACUnit', 6.2, TOP + .15, 6, 180); plants(b, [[-6.2, 1.5, TOP + .15], [6.2, 1.5, TOP + .15], [-6.2, 5.5, TOP + .15]]);
+      const sofa = kit.mats.Own_Sofa_sofa_02.clone('sofaLight'); sofa.albedoColor = new B.Color3(3.2, 2.4, 1.8); b.put('Own_Sofa', -2.4, TOP + .1, 1.2, 0, { s: 1.5, mat: { Own_Sofa_sofa_02: sofa } }); b.put('Own_Sofa', 2.4, TOP + .1, 1.2, 180, { s: 1.5, mat: { Own_Sofa_sofa_02: sofa } }); b.put('Prop_ACUnit', 6.2, TOP + .15, 6, 180); plants(b, [[-6.2, 1.5, TOP + .15], [6.2, 1.5, TOP + .15], [-6.2, 5.5, TOP + .15]]);
       return b.emit(null);
     },
     club(kit, key, S) {
