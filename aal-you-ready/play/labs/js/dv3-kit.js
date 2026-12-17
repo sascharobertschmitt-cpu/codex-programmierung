@@ -71,6 +71,7 @@
   function Build(kit, name, styleFor) { this.kit = kit; this.name = name; this.styleFor = styleFor || (n => kit.mats[n]); this.groups = new Map(); this.tris = 0; this.count = 0; }
   // place module `n` at x,y,z with yaw in degrees, optional uniform/xyz scale, optional per-placement material override map {MI_x: Material}
   // tint descriptor: {__t:1, base: Material, c:[r,g,b]} -> ONE shared vertex-coloured clone of `base` per base material; the venue tint is baked as (linear) vertex colour
+  Kit.prototype.env = function () { return genEnv(this); }; // shared generated night-sky reflection cube (null without canvas)
   Kit.prototype.tint = function (base, c) { return { __t: 1, base, c }; };
   Kit.prototype.vcMat = function (base) { const k = (this._vc = this._vc || new Map()); let m = k.get(base); if (!m) { m = base.clone(base.name + '_vc'); k.set(base, m); } return m; };
   Build.prototype._add = function (mat, vd) { // resolve procedural descriptors to shared vertex-coloured materials

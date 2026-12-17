@@ -43,8 +43,12 @@
     const lp = B.MeshBuilder.CreateGround('land', { width: bw, height: bdz }, scene); lp.position.set(cx, 0, cz); lp.parent = root; lp.material = land; lp.receiveShadows = true; lp.isPickable = false; world.land = lp;
     const walk = mats.MI_Concrete.clone('walkM'); walk.albedoColor = new B.Color3(.95, .95, 1.0); const lane = 0.16;
     // ---- ring road: 6 m asphalt tiles, closed rectangle; lane paint ----
-    for (let x = -26; x <= 26; x += 6) for (const z of [-HZ, HZ]) g.put('Street_Asphalt_6x6', x, lane, z, 0);
-    for (let k = 0; k < 6; k++) { const z = -10 + k * 4.0; for (const x of [-HX, HX]) g.put('Street_Asphalt_6x6', x, lane + k * .0006, z, 0); }
+    // wet look (global, ?off=wet restores the dry road): slightly darker, glossier asphalt that reflects the generated night sky, a few shallow puddles and soft lamp reflections
+    const WET = DV.FLAGS.on('wet'); let roadO = null;
+    if (WET) { const rm = mats.MI_Asphalt.clone('roadWet'); rm.metallic = 0; rm.roughness = .55; rm.albedoColor = new B.Color3(.8, .82, .9); const e = kit.env(); if (e) { rm.reflectionTexture = e; rm.environmentIntensity = .5; } roadO = { mat: { MI_Asphalt: rm } }; }
+    for (let x = -26; x <= 26; x += 6) for (const z of [-HZ, HZ]) g.put('Street_Asphalt_6x6', x, lane, z, 0, roadO);
+    for (let k = 0; k < 6; k++) { const z = -10 + k * 4.0; for (const x of [-HX, HX]) g.put('Street_Asphalt_6x6', x, lane + k * .0006, z, 0, roadO); }
+    if (WET) for (const [x, z, yaw, k] of [[-14, -17.6, 0, 'A'], [3, -14.6, 40, 'B'], [17, -17.4, 90, 'A'], [-5, 14.5, 20, 'B'], [11, 17.6, 0, 'A'], [-20, 17.3, 60, 'B'], [-27.6, -6, 90, 'A'], [-24.5, 6, 20, 'B'], [27.6, -2, 0, 'B'], [24.6, 9, 80, 'A']]) g.put('Gen_Puddle_' + k, x, lane + .035, z, yaw);
     for (let x = -22; x <= 22; x += 6) for (const z of [-HZ, HZ]) g.put('Decal_BrokenLine_Straight', x, lane + .02, z, 0);
     for (let z = -10; z <= 10; z += 6) for (const x of [-HX, HX]) g.put('Decal_BrokenLine_Straight', x, lane + .02, z, 90);
     // ---- sidewalks: outer ring (|x|=30.5,|z|=20.5) and inner ring (|x|=21.5,|z|=11.5); corners = flat squares ----
@@ -74,6 +78,17 @@
       const m = new B.StandardMaterial('lampPoolM', scene); m.diffuseTexture = t; m.opacityTexture = t; m.emissiveColor = new B.Color3(1, .68, .34); m.disableLighting = true; m.alphaMode = B.Engine.ALPHA_ADD; m.alpha = .2; m.specularColor = new B.Color3(0, 0, 0); m.zOffset = -2;
       const src = B.MeshBuilder.CreateGround('lpoolSrc', { width: 7, height: 7 }, scene); src.material = m; src.isPickable = false; src.parent = root; src.position.y = -50;
       lamps.forEach((p, i) => { const ins = src.createInstance('lpool' + i); ins.parent = root; ins.position.set(p[0], .2, p[1]); ins.isPickable = false; });
+    }
+    if (WET) { // soft warm lamp reflections on the wet road: long additive streaks that run from the lamp towards the road centre line (instanced, one draw)
+      const t = new B.DynamicTexture('lampRefl', { width: 64, height: 256 }, scene, true), c = t.getContext(), gr = c.createLinearGradient(0, 0, 0, 256), gx = c.createLinearGradient(0, 0, 64, 0);
+      gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 256);
+      gx.addColorStop(0, 'rgba(0,0,0,1)'); gx.addColorStop(.5, 'rgba(0,0,0,0)'); gx.addColorStop(1, 'rgba(0,0,0,1)'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = gx; c.fillRect(0, 0, 64, 256); t.update(); t.hasAlpha = true;
+      const m = new B.StandardMaterial('lampReflM', scene); m.diffuseTexture = t; m.opacityTexture = t; m.emissiveColor = new B.Color3(1, .7, .38); m.disableLighting = true; m.alphaMode = B.Engine.ALPHA_ADD; m.alpha = .16; m.specularColor = new B.Color3(0, 0, 0); m.zOffset = -3;
+      const src = B.MeshBuilder.CreateGround('lreflSrc', { width: 1.1, height: 5.2 }, scene); src.material = m; src.isPickable = false; src.parent = root; src.position.y = -50;
+      const roads = [[0, -HZ, 'z'], [0, HZ, 'z'], [-HX, 0, 'x'], [HX, 0, 'x']]; let n = 0;
+      for (const [px, pz] of lamps) { let best = null; for (const [rx, rz, ax] of roads) { const d = ax === 'z' ? Math.abs(pz - rz) : Math.abs(px - rx), inside = ax === 'z' ? Math.abs(px) < 29 : Math.abs(pz) < 19; if (inside && d < 5.5 && d > 1.5 && (!best || d < best.d)) best = { d, ax, s: ax === 'z' ? Math.sign(rz - pz) : Math.sign(rx - px) }; }
+        if (!best) continue; const ins = src.createInstance('lrefl' + (n++)); ins.parent = root; ins.isPickable = false; const along = best.s * (Math.min(best.d, 4) / 2 + .8);
+        if (best.ax === 'z') { ins.position.set(px, lane + .05, pz + along); } else { ins.position.set(px + along, lane + .05, pz); ins.rotation.y = Math.PI / 2; } if (best.s < 0) ins.rotation.y += Math.PI; }
     }
     // ---- central plaza dressing: chimney landmark + benches + planters ----
     const dk = mats.MI_Trim_Dark, plz = kit.build('plaza', n => mats[n]);
