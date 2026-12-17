@@ -4364,6 +4364,326 @@
     "interior_depth": 0.32,
     "openings": []
    }
+  },
+  {
+   "name": "HL_Front_Club",
+   "gen": "facade",
+   "params": {
+    "W": 10.4,
+    "eave": 5.4,
+    "pilasters": [
+     -4.95,
+     -2.9,
+     2.9,
+     4.95
+    ],
+    "pilaster_w": 0.45,
+    "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "openings": [
+     {
+      "hole": true,
+      "cx": 0,
+      "ow": 4.3,
+      "y0": 0.0,
+      "spring": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "name": "HL_Side_Club",
+   "gen": "facade",
+   "params": {
+    "W": 6.4,
+    "eave": 5.4,
+    "pilasters": [
+     -2.95,
+     -0.98,
+     0.98,
+     2.95
+    ],
+    "pilaster_w": 0.36,
+    "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "openings": [
+     {
+      "lit": true,
+      "cx": -1.96,
+      "ow": 1.45,
+      "y0": 1.5,
+      "spring": 4.4,
+      "interior": "amber"
+     },
+     {
+      "lit": true,
+      "cx": 0,
+      "ow": 1.45,
+      "y0": 1.5,
+      "spring": 4.4,
+      "interior": "warm"
+     },
+     {
+      "lit": true,
+      "cx": 1.96,
+      "ow": 1.45,
+      "y0": 1.5,
+      "spring": 4.4,
+      "interior": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "HL_Roof_Club",
+   "gen": "sawtooth_roof",
+   "params": {
+    "W": 10.4,
+    "D": 6.4,
+    "eave": 5.4,
+    "rise": 1.5,
+    "teeth": 4
+   }
+  },
+  {
+   "name": "HL_Front_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 9.0,
+    "eave": 4.0,
+    "profile": [
+     [
+      -4.5,
+      4.0
+     ],
+     [
+      0,
+      4.713
+     ],
+     [
+      4.5,
+      4.0
+     ]
+    ],
+    "pilasters": [
+     -4.28,
+     4.28
+    ],
+    "pilaster_w": 0.42,
+    "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "openings": [
+     {
+      "hole": true,
+      "cx": 1.2,
+      "ow": 3.9,
+      "y0": 0.0,
+      "spring": 2.8
+     },
+     {
+      "lit": true,
+      "cx": -2.55,
+      "ow": 2.3,
+      "y0": 0.9,
+      "spring": 2.8,
+      "interior": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "HL_Side_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 6.0,
+    "eave": 4.0,
+    "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "openings": [
+     {
+      "lit": true,
+      "cx": -1.2,
+      "ow": 1.2,
+      "y0": 1.7,
+      "spring": 3.0,
+      "interior": "amber"
+     },
+     {
+      "lit": true,
+      "cx": 1.2,
+      "ow": 1.2,
+      "y0": 1.7,
+      "spring": 3.0,
+      "interior": "warm"
+     }
+    ]
+   }
+  },
+  {
+   "name": "HL_Roof_Bar",
+   "gen": "roof_gable",
+   "params": {
+    "W": 9.0,
+    "D": 6.0,
+    "pitch": 9,
+    "eave": 4.0,
+    "overhang": 0.2,
+    "z0": 0.3,
+    "skylights": [
+     {
+      "side": 1,
+      "z": 3.0,
+      "a": 2.6,
+      "s": 2.3,
+      "b": 1.7
+     }
+    ]
+   }
+  },
+  {
+   "name": "HL_Gate_Club",
+   "gen": "roller_gate",
+   "params": {
+    "w": 4.3,
+    "h": 3.4,
+    "open": 0.78,
+    "behind": "violet",
+    "crowd": true
+   }
+  },
+  {
+   "name": "HL_Gate_Bar",
+   "gen": "roller_gate",
+   "params": {
+    "w": 3.9,
+    "h": 2.8,
+    "open": 0.76,
+    "behind": "amber",
+    "crowd": true
+   }
+  },
+  {
+   "name": "HL_Dock_Club",
+   "gen": "loading_dock",
+   "params": {
+    "L": 6.0,
+    "D": 1.6,
+    "h": 0.7,
+    "stairs": "left",
+    "rail": true
+   }
+  },
+  {
+   "name": "HL_Dock_Bar",
+   "gen": "loading_dock",
+   "params": {
+    "L": 4.4,
+    "D": 1.4,
+    "h": 0.7,
+    "stairs": "left",
+    "rail": true
+   }
+  },
+  {
+   "name": "HL_Dock_Plot",
+   "gen": "loading_dock",
+   "params": {
+    "L": 7.2,
+    "D": 1.35,
+    "h": 0.6
+   }
+  },
+  {
+   "name": "HL_Wall_Back",
+   "gen": "facade",
+   "params": {
+    "W": 13.5,
+    "eave": 2.7,
+    "pilasters": [
+     -6.5,
+     -2.2,
+     2.2,
+     6.5
+    ],
+    "pilaster_w": 0.4,
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "openings": []
+   }
+  },
+  {
+   "name": "HL_Wall_Side",
+   "gen": "facade",
+   "params": {
+    "W": 6.4,
+    "eave": 2.3,
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "openings": []
+   }
+  },
+  {
+   "name": "HL_Door_Plot",
+   "gen": "crate",
+   "params": {
+    "w": 2.2,
+    "d": 0.1,
+    "h": 2.0,
+    "slats": 9
+   }
+  },
+  {
+   "name": "HL_Canopy_Plot",
+   "gen": "awning",
+   "params": {
+    "w": 4.6,
+    "d": 1.25,
+    "y": 3.0,
+    "drop": 0.4,
+    "color": "corr"
+   }
   }
  ]
 }

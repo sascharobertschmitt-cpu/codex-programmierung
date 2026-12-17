@@ -76,6 +76,7 @@ class Opening:
         self.foyer = d.get('foyer', 'foyer')    # interior kind seen through the door zone
         self.crowd = d.get('crowd')             # None | 'club' | 'bar' : alpha-cut silhouettes in a layer in front of the back wall
         self.crowd_y = d.get('crowd_y')
+        self.hole = d.get('hole', False)        # wall cut only (a roller gate module fills it)
         self.lit = d.get('lit', False)          # warm-lit window: no dimming glass pane, card shows the bright lower part of the interior
         c = self.ow / 2
         self.c = c
@@ -378,7 +379,8 @@ def _facade(P):
     for o in ops:
         reveal(M, o, 0.0, T, B)
         stone_surround(M, o)
-        glazing(M, o, T * 0.5, T, zc, P.get('frame'))
+        if not o.hole:
+            glazing(M, o, T * 0.5, T, zc, P.get('frame'))
     for px in P.get('pilasters', []):
         pilaster(M, px, top(px) - 0.18, P.get('pilaster_w', 0.8), mat=P.get('wall', 'brick'))
     pw_ = P.get('pier_w', 0.6)
