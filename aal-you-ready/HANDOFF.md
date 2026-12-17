@@ -25,3 +25,7 @@
 
 ## Session log format
 Date / agent / branch / starting SHA; claimed batch and files; commits; actual commands/test evidence; local vs staging vs production; blockers/decisions; next specific action; readiness (not claimed until proven).
+
+## Branch-specific update — premium venue pilot and Claude skills (17 December 2026)
+- Base branch `feature/ayr-premium-venues`, pilot commit `935a07ae4b83577705c229dd9f517b35edeefa31`: two authored GLBs, isolated new asset lab, Blender build/provenance and real NullEngine import/stage tests. Actual WebGL/mobile visual gate is still OPEN. Read `aal-you-ready/tools/visual/README.md`. The independent Batch A assignment above still applies to its own branch; on this visual branch use the pilot work package instead.
+- Added eight scoped Claude Code skills in `.claude/skills/`, root CLAUDE.md skill selection instructions and `aal-you-ready/tools/visual/SKILLS_WORKFLOW.md` with scorecard, evidence and branch-specific procedure. No new runtime dependencies or permissions. Current change is documentation only; no new gameplay, render, browser or device tests performed for this change. Next action: open actual asset lab, perform WebGL quality audit then implement the visual package with matching skills. No release merge, private input publication, paid resource or production writes.
