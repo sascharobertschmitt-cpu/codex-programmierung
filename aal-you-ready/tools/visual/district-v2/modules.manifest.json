@@ -1222,10 +1222,14 @@
      {
       "cx": 0,
       "ow": 3.8,
-      "y0": 0.2,
+      "y0": 0.0,
       "spring": 5.9,
       "rise": 1.9,
-      "interior": "violet"
+      "interior": "violet",
+      "door": 3.2,
+      "foyer": "foyer",
+      "crowd": "club",
+      "crowd_y": 3.35
      },
      {
       "cx": -4.325,
@@ -1233,7 +1237,8 @@
       "y0": 0.9,
       "spring": 5.2,
       "rise": 0.85,
-      "interior": "violet"
+      "interior": "blue",
+      "crowd": "club"
      },
      {
       "cx": 4.325,
@@ -1241,13 +1246,14 @@
       "y0": 0.9,
       "spring": 5.2,
       "rise": 0.85,
-      "interior": "violet"
+      "interior": "magenta",
+      "crowd": "club"
      },
      {
       "cx": 0,
       "kind": "round",
-      "r": 0.55,
-      "cy": 9.75,
+      "r": 0.5,
+      "cy": 10.2,
       "interior": "amber"
      }
     ]
@@ -1288,7 +1294,7 @@
       "ow": 1.15,
       "y0": 4.45,
       "spring": 6.4,
-      "interior": "amber"
+      "interior": "warm"
      },
      {
       "cx": 0,
@@ -1302,7 +1308,7 @@
       "ow": 1.15,
       "y0": 4.45,
       "spring": 6.4,
-      "interior": "amber"
+      "interior": "warm"
      }
     ]
    }
@@ -1318,19 +1324,449 @@
     "skylights": [
      {
       "side": -1,
-      "z": 4.6,
-      "s": 3.4,
-      "a": 3.4,
-      "b": 1.5
+      "z": 4.4,
+      "s": 3.5,
+      "a": 3.8,
+      "b": 1.8
      },
      {
       "side": 1,
-      "z": 4.6,
-      "s": 3.4,
-      "a": 3.4,
-      "b": 1.5
+      "z": 5.0,
+      "s": 3.9,
+      "a": 2.2,
+      "b": 1.2
      }
     ]
+   }
+  },
+  {
+   "name": "Gen_Front_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 10.6,
+    "eave": 4.3,
+    "pediment": [
+     6.6,
+     1.4
+    ],
+    "pilasters": [
+     -5.0,
+     5.0
+    ],
+    "pilaster_w": 0.6,
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 2.6,
+      "y0": 0.0,
+      "spring": 3.0,
+      "rise": 0.55,
+      "interior": "amber",
+      "door": 2.4,
+      "foyer": "foyer"
+     },
+     {
+      "cx": -3.5,
+      "ow": 1.9,
+      "y0": 0.75,
+      "spring": 2.55,
+      "rise": 0.75,
+      "interior": "amber",
+      "crowd": "bar"
+     },
+     {
+      "cx": 3.5,
+      "ow": 1.9,
+      "y0": 0.75,
+      "spring": 2.55,
+      "rise": 0.75,
+      "interior": "amber",
+      "crowd": "bar"
+     }
+    ],
+    "corbel": {
+     "courses": 2,
+     "h": 0.07,
+     "prot0": 0.11,
+     "step": 0.04,
+     "coping_w": 0.15
+    }
+   }
+  },
+  {
+   "name": "Gen_Side_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 7.0,
+    "eave": 4.3,
+    "pitch": 25,
+    "openings": [
+     {
+      "cx": -1.7,
+      "ow": 1.0,
+      "y0": 0.9,
+      "spring": 2.7,
+      "interior": "warm"
+     },
+     {
+      "cx": 1.7,
+      "ow": 1.0,
+      "y0": 0.9,
+      "spring": 2.7,
+      "interior": "warm"
+     }
+    ],
+    "corbel": {
+     "courses": 2,
+     "h": 0.07,
+     "prot0": 0.11,
+     "step": 0.04,
+     "coping_w": 0.15
+    }
+   }
+  },
+  {
+   "name": "Gen_Roof_Bar",
+   "gen": "roof_gable",
+   "params": {
+    "W": 7.0,
+    "D": 11.0,
+    "pitch": 25,
+    "eave": 4.3,
+    "overhang": 0.4,
+    "z0": -0.3,
+    "skylights": [
+     {
+      "side": 1,
+      "z": 5.4,
+      "s": 2.4,
+      "a": 5.0,
+      "b": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "name": "Gen_Chimney",
+   "gen": "chimney",
+   "params": {
+    "h": 10.5,
+    "r0": 0.78,
+    "r1": 0.6
+   }
+  },
+  {
+   "name": "Gen_Vent",
+   "gen": "roof_vent",
+   "params": {
+    "w": 0.9,
+    "h": 0.9
+   }
+  },
+  {
+   "name": "Gen_Canopy_Club",
+   "gen": "canopy",
+   "params": {
+    "W": 7.2,
+    "D": 2.4,
+    "y": 3.9,
+    "drop": 0.5,
+    "posts": [
+     -3.35,
+     3.35
+    ],
+    "bulbs": 16
+   }
+  },
+  {
+   "name": "Gen_Canopy_Bar",
+   "gen": "canopy",
+   "params": {
+    "W": 4.4,
+    "D": 1.9,
+    "y": 3.7,
+    "drop": 0.35,
+    "posts": [
+     -2.0,
+     2.0
+    ],
+    "bulbs": 10
+   }
+  },
+  {
+   "name": "Gen_Lamp_Street",
+   "gen": "lamp_street",
+   "params": {
+    "h": 4.8,
+    "arm": 0.95
+   }
+  },
+  {
+   "name": "Gen_Lamp_Wall",
+   "gen": "lamp_wall",
+   "params": {}
+  },
+  {
+   "name": "Gen_Cone_Wall",
+   "gen": "decal",
+   "params": {
+    "kind": "cone",
+    "w": 2.6,
+    "h": 3.4
+   }
+  },
+  {
+   "name": "Gen_Pool_Floor",
+   "gen": "decal",
+   "params": {
+    "kind": "pool",
+    "w": 5.0,
+    "h": 5.0
+   }
+  },
+  {
+   "name": "Gen_Pool_Violet",
+   "gen": "decal",
+   "params": {
+    "kind": "pool",
+    "w": 6.0,
+    "h": 6.0,
+    "violet": true
+   }
+  },
+  {
+   "name": "Gen_Fence_2p4",
+   "gen": "fence_panel",
+   "params": {
+    "w": 2.4,
+    "h": 2.1
+   }
+  },
+  {
+   "name": "Gen_Gate_2p2",
+   "gen": "gate_leaf",
+   "params": {
+    "w": 2.2,
+    "h": 2.1
+   }
+  },
+  {
+   "name": "Gen_Ground_Slabs_2x2",
+   "gen": "ground_tile",
+   "params": {
+    "mat": "paving"
+   }
+  },
+  {
+   "name": "Gen_Ground_Concrete_2x2",
+   "gen": "ground_tile",
+   "params": {
+    "mat": "concrete"
+   }
+  },
+  {
+   "name": "Gen_Ground_Asphalt_2x2",
+   "gen": "ground_tile",
+   "params": {
+    "mat": "asphalt"
+   }
+  },
+  {
+   "name": "Gen_Curb_2m",
+   "gen": "curb",
+   "params": {}
+  },
+  {
+   "name": "Gen_Drum",
+   "gen": "cable_drum",
+   "params": {}
+  },
+  {
+   "name": "Gen_Pipes",
+   "gen": "pipe_stack",
+   "params": {
+    "rows": 3,
+    "L": 2.6,
+    "r": 0.2
+   }
+  },
+  {
+   "name": "Gen_Footing",
+   "gen": "rebar_footing",
+   "params": {
+    "w": 1.2,
+    "d": 1.2,
+    "h": 0.45
+   }
+  },
+  {
+   "name": "Gen_Cone",
+   "gen": "traffic_cone",
+   "params": {}
+  },
+  {
+   "name": "Gen_Table",
+   "gen": "bistro_table",
+   "params": {}
+  },
+  {
+   "name": "Gen_Chair",
+   "gen": "bistro_chair",
+   "params": {}
+  },
+  {
+   "name": "Gen_Planter",
+   "gen": "planter",
+   "params": {}
+  },
+  {
+   "name": "Gen_Shrub_A",
+   "gen": "shrub",
+   "params": {
+    "r": 0.5,
+    "h": 0.8,
+    "seed": 4,
+    "n": 46,
+    "blades": 8
+   }
+  },
+  {
+   "name": "Gen_Shrub_B",
+   "gen": "shrub",
+   "params": {
+    "r": 0.36,
+    "h": 0.55,
+    "seed": 7,
+    "n": 30,
+    "blades": 6
+   }
+  },
+  {
+   "name": "Gen_Weeds",
+   "gen": "shrub",
+   "params": {
+    "r": 0.4,
+    "h": 0.3,
+    "seed": 12,
+    "n": 0,
+    "blades": 14
+   }
+  },
+  {
+   "name": "Gen_Ivy_Tall",
+   "gen": "ivy",
+   "params": {
+    "w": 1.3,
+    "h": 6.2,
+    "seed": 8
+   }
+  },
+  {
+   "name": "Gen_Ivy_Low",
+   "gen": "ivy",
+   "params": {
+    "w": 1.0,
+    "h": 3.6,
+    "seed": 9
+   }
+  },
+  {
+   "name": "Gen_Puddle_A",
+   "gen": "puddle",
+   "params": {
+    "r": 0.9,
+    "seed": 2
+   }
+  },
+  {
+   "name": "Gen_Puddle_B",
+   "gen": "puddle",
+   "params": {
+    "r": 0.6,
+    "seed": 3
+   }
+  },
+  {
+   "name": "Gen_SignFrame_Bar",
+   "gen": "sign_frame",
+   "params": {
+    "w": 3.6,
+    "h": 0.6
+   }
+  },
+  {
+   "name": "Gen_SignFrame_Club",
+   "gen": "sign_frame",
+   "params": {
+    "w": 4.4,
+    "h": 0.72
+   }
+  },
+  {
+   "name": "Gen_Person_Stand_A",
+   "gen": "person",
+   "params": {
+    "pose": "stand",
+    "jacket": "GEN_JacketA"
+   }
+  },
+  {
+   "name": "Gen_Person_Stand_B",
+   "gen": "person",
+   "params": {
+    "pose": "stand",
+    "jacket": "GEN_JacketB",
+    "hair": "GEN_HairLight"
+   }
+  },
+  {
+   "name": "Gen_Person_Stand_C",
+   "gen": "person",
+   "params": {
+    "pose": "stand",
+    "jacket": "GEN_JacketC"
+   }
+  },
+  {
+   "name": "Gen_Person_Talk_D",
+   "gen": "person",
+   "params": {
+    "pose": "talk",
+    "jacket": "GEN_JacketD",
+    "hair": "GEN_HairLight"
+   }
+  },
+  {
+   "name": "Gen_Person_Talk_A",
+   "gen": "person",
+   "params": {
+    "pose": "talk",
+    "jacket": "GEN_JacketA"
+   }
+  },
+  {
+   "name": "Gen_Person_Sit_B",
+   "gen": "person",
+   "params": {
+    "pose": "sit",
+    "jacket": "GEN_JacketB"
+   }
+  },
+  {
+   "name": "Gen_Person_Sit_C",
+   "gen": "person",
+   "params": {
+    "pose": "sit",
+    "jacket": "GEN_JacketC",
+    "hair": "GEN_HairLight"
+   }
+  },
+  {
+   "name": "Gen_Person_Sit_D",
+   "gen": "person",
+   "params": {
+    "pose": "sit",
+    "jacket": "GEN_JacketD"
    }
   }
  ]

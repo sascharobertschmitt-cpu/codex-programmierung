@@ -18,25 +18,26 @@
     }
     const kit = new G.DV3.Kit(scene, 'assets/district-v3/'); await kit.load();
     const root = new B.TransformNode('root', scene);
-    // ground: generated warm paving, wet-ish
-    const gm = kit.mats['GEN_Paving'].clone('pave'); for (const t of [gm.albedoTexture, gm.bumpTexture, gm.metallicTexture]) if (t) { t.uScale = 20; t.vScale = 20; } gm.roughness = .6; gm.metallic = 0;
-    const gnd = B.MeshBuilder.CreateGround('g', { width: 40, height: 40, subdivisions: 1 }, scene); gnd.material = gm; gnd.position.set(0, 0, 2); gnd.parent = root;
     // find the yaw that turns a module front (-z) toward -x
     const probe = yaw => B.Vector3.TransformNormal(new B.Vector3(0, 0, -1), B.Matrix.RotationY(yaw * Math.PI / 180));
     const yawL = Math.abs(probe(90).x + 1) < .01 ? 90 : -90;
     const b = kit.build('proto');
-    b.put('Gen_Front_Hall3', 0, 0, 0, 0);
-    b.put('Gen_Side_Hall9', -6.3, 0, 4.5, yawL);
-    b.put('Gen_Roof_Gable_12p6x9_P32', 0, 0, 0, 0);
+    for (let x = -12; x <= 12; x += 2) for (let z = -8; z <= 14; z += 2) b.put(z < -4.2 ? 'Gen_Ground_Asphalt_2x2' : 'Gen_Ground_Slabs_2x2', x, .02, z, 0);
+    const FZ = -3.0;
+    b.put('Gen_Front_Hall3', 0, 0, FZ, 0);
+    b.put('Gen_Side_Hall9', -6.3, 0, FZ + 4.5, yawL);
+    b.put('Gen_Roof_Gable_12p6x9_P32', 0, 0, FZ, 0);
+    b.put('Gen_Canopy_Club', 0, 0, FZ, 0);
+    b.put('Gen_Chimney', 3.4, 8.9, FZ + 6.5, 0);
+    for (const [x, y, z] of [[1.2, 10.2, FZ + 5.2], [2.6, 9.7, FZ + 6.0]]) b.put('Gen_Vent', x, y, z, 0);
+    // local light: wall lamps on the pilasters with cone decals (no scene lights, no streaks)
+    if (num('wash', 1)) for (const x of [-5.9, 5.9, -2.75, 2.75]) { b.put('Gen_Lamp_Wall', x, 3.6, FZ - .36, 0); b.put('Gen_Cone_Wall', x, 3.6, FZ - .372, 0); b.put('Gen_Pool_Floor', x, .05, FZ - 1.8, 0, { s: .55 }); }
+    b.put('Gen_Pool_Violet', 0, .05, FZ - 3.6, 0);
+    b.put('Gen_Lamp_Street', -6.8, 0, -5.2, 0); b.put('Gen_Lamp_Street', 6.8, 0, -5.2, 0); b.put('Gen_Pool_Floor', -6.8, .05, -5.2, 0); b.put('Gen_Pool_Floor', 6.8, .05, -5.2, 0);
+    b.put('Gen_Planter', -6.0, .02, -1.4, 0); b.put('Gen_Shrub_A', -6.0, .75, -1.4, 0); b.put('Gen_Planter', 6.0, .02, -1.4, 0); b.put('Gen_Shrub_B', 6.0, .75, -1.4, 0);
+    b.put('Gen_Ivy_Tall', -6.45, .2, FZ - .03, 0);
     b.emit(root).forEach(m => { if ((q.get('hide') || '').split(',').some(h => h && m.name.indexOf(h) >= 0)) m.setEnabled(false); });
-    // optional warm wash decals on the pilasters + light pools (emissive additive gradients, no scene lights)
-    const tex = new B.DynamicTexture('wash', { width: 128, height: 256 }, scene, true), g = tex.getContext();
-    const gr = g.createLinearGradient(0, 256, 0, 0); gr.addColorStop(0, 'rgba(255,150,70,.30)'); gr.addColorStop(.55, 'rgba(255,135,60,.12)'); gr.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 256);
-    g.globalCompositeOperation = 'destination-in'; const hx = g.createLinearGradient(0, 0, 128, 0); hx.addColorStop(0, 'rgba(0,0,0,0)'); hx.addColorStop(.5, 'rgba(0,0,0,1)'); hx.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = hx; g.fillRect(0, 0, 128, 256);
-    tex.update(); tex.hasAlpha = true;
-    const wm = new B.StandardMaterial('washM', scene); wm.disableLighting = true; wm.emissiveTexture = tex; wm.opacityTexture = tex; wm.diffuseColor = B.Color3.Black(); wm.specularColor = B.Color3.Black(); wm.alphaMode = B.Engine.ALPHA_ADD; wm.backFaceCulling = false; wm.emissiveColor = new B.Color3(1, 1, 1);
-    if (num('wash', 1)) for (const x of [-5.9, -2.75, 2.75, 5.9]) { const p = B.MeshBuilder.CreatePlane('w', { width: 1.5, height: 4.2 }, scene); p.position.set(x, 2.1, -.4); p.rotation.y = 0; p.material = wm; p.parent = root; p.isPickable = false; }
-    if (num('light', 1)) for (const [x, z] of [[-7.5, -5.5], [7.5, -5.5]]) { const l = new B.PointLight('lamp', new B.Vector3(x, 4.2, z), scene); l.diffuse = new B.Color3(1, .62, .32); l.intensity = num("lampk", 28); l.range = 15; l.falloffType = B.Light.FALLOFF_STANDARD; }
+    if (num('light', 0)) for (const [x, z] of [[-7.5, -5.5], [7.5, -5.5]]) { const l = new B.PointLight('lamp', new B.Vector3(x, 4.2, z), scene); l.diffuse = new B.Color3(1, .62, .32); l.intensity = num("lampk", 14); l.range = 15; l.falloffType = B.Light.FALLOFF_PHYSICAL; }
     // camera: orthographic like the game
     const cam = new B.ArcRotateCamera('cam', num('alpha', -2.356), num('beta', .97), 80, q.has('at') ? new B.Vector3(...q.get('at').split(',').map(Number)) : new B.Vector3(0, 4.5, 3), scene);
     cam.mode = B.Camera.ORTHOGRAPHIC_CAMERA; cam.minZ = 1; cam.maxZ = 300;

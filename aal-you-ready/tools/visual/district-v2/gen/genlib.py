@@ -176,7 +176,7 @@ def to_img(a):
 
 # ----------------------------------------------------------------------------------------------- masonry textures
 def masonry(size, rows, cols, mortar_x, mortar_y, palette, mortar_rgb, seed, bevel=0.35, stagger=True, wear=0.10, rough_b=0.82, rough_m=0.94,
-            stain=0.10, speck=0.06, jitter=0.10):
+            stain=0.10, speck=0.06, jitter=0.10, macro=0.0, soot=0.0, efflor=0.0, mortar_dirt=0.0):
     """tileable masonry. rows x cols units per tile; mortar widths are fractions of the unit; palette = list of (rgb, weight).
     Returns (albedo, normal, orm) float arrays."""
     rng = np.random.default_rng(seed)
@@ -209,21 +209,34 @@ def masonry(size, rows, cols, mortar_x, mortar_y, palette, mortar_rgb, seed, bev
     n1 = fbm(size, 24, rng, 3, 0.55)
     n2 = fbm(size, 6, rng, 3, 0.5)
     col = col * (1 + (n1[..., None] - 0.5) * 2 * speck) * (1 + (n2[..., None] - 0.5) * 2 * wear)
+    if macro:  # large-scale colour drift (weathering, different brick batches): lightness plus a warm/cool hue swing
+        m1 = fbm(size, 3, rng, 3, 0.55)
+        m2 = fbm(size, 2, rng, 2, 0.5)
+        col = col * (1 + (m1[..., None] - 0.5) * 2 * macro)
+        col = col * np.stack([1 + (m2 - 0.5) * macro * 0.9, np.ones_like(m2), 1 - (m2 - 0.5) * macro * 0.9], -1)
+    if soot:  # vertical run-off streaks (rain water carrying dirt)
+        sk = fbm(size, 4, rng, 3, 0.6, ratio=(1, 5))
+        col = col * (1 - soot * smooth(sk, 0.45, 0.85)[..., None])
     inside = d > 0
     bev = smooth(d, 0.0, bevel * 0.012)
     h = np.where(inside, 0.25 + 0.75 * bev ** 0.7, 0.0) + (n1 - 0.5) * 0.06 * inside
     mort = np.array(mortar_rgb, float) / 255.0 * (1 + (n1[..., None] - 0.5) * 0.35)
+    if mortar_dirt:
+        mort = mort * (1 - mortar_dirt * fbm(size, 4, rng, 3, 0.5)[..., None])
     alb = np.where(inside[..., None], col, mort)
     # edge darkening of brick against the joint, stains
     alb = alb * (1 - 0.18 * (1 - bev)[..., None] * inside[..., None])
     st = fbm(size, 3, rng, 4, 0.55)
     alb = alb * (1 - stain * smooth(st, 0.55, 0.85)[..., None])
+    if efflor:  # pale salt bloom on a few patches
+        ef = smooth(fbm(size, 4, rng, 4, 0.55), 0.66, 0.82) * smooth(n1, 0.4, 0.7)
+        alb = alb + (np.array([0.62, 0.6, 0.56]) - alb) * (efflor * ef)[..., None] * inside[..., None]
     ao = np.where(inside, 0.72 + 0.28 * bev, 0.5 + 0.2 * n1)
     rough = np.where(inside, rough_b + (n2 - 0.5) * 0.12, rough_m)
     return np.clip(alb, 0, 1), to_normal(h, 5.5), pack_orm(ao, np.clip(rough, 0, 1), np.zeros_like(ao))
 
 
-def roof_seam(size, seed, pans=2, base=(72, 82, 104)):
+def roof_seam(size, seed, pans=2, base=(46, 52, 66)):
     """standing seam sheet metal, tile = 1 m x 1 m, `pans` pans across (u). Seams run along v."""
     rng = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:size, 0:size]
@@ -265,8 +278,9 @@ def sandstone(size, seed):
 
 
 def brick(size, seed):
-    pal = [((158, 64, 40), 5), ((140, 54, 36), 4), ((176, 80, 48), 3), ((112, 44, 34), 3), ((190, 100, 58), 1), ((88, 38, 32), 1)]
-    return masonry(size, 20, 6, 0.045, 0.15, pal, (196, 182, 160), seed, bevel=0.8, wear=0.22, stain=0.22, speck=0.09, jitter=0.17)
+    """dark, weathered clinker: reddish-brown to near-black burnt bricks, brick-to-brick variance, batch drift, soot streaks, salt bloom"""
+    pal = [((128, 54, 38), 5), ((108, 46, 34), 5), ((144, 64, 42), 3), ((90, 40, 32), 4), ((70, 34, 30), 3), ((140, 72, 48), 1), ((104, 70, 54), 2), ((58, 30, 28), 1)]
+    return masonry(size, 20, 6, 0.045, 0.15, pal, (138, 128, 114), seed, bevel=0.8, wear=0.20, stain=0.26, speck=0.11, jitter=0.20, macro=0.32, soot=0.22, efflor=0.30, mortar_dirt=0.30)
 
 
 # ----------------------------------------------------------------------------------------------- emissive interior cards

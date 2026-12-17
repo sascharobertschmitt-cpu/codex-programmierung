@@ -7,11 +7,13 @@ projected so modules tile seamlessly. Front looks -Z, depth +Z, y up, x centred.
 import math
 import pathlib
 import numpy as np
-from genlib import Mesh, V, brick, sandstone, roof_seam, paving, interior_card, to_img
+from genlib import Mesh, V, brick, sandstone, roof_seam, to_img
+import gentex
 
-MAT = {'brick': 'GEN_Brick', 'stone': 'GEN_Stone', 'roof': 'GEN_RoofSeam', 'steel': 'GEN_Steel', 'glass': 'GEN_Glass', 'paving': 'GEN_Paving',
-       'violet': 'GEN_EmiViolet', 'amber': 'GEN_EmiAmber', 'dark_violet': 'GEN_EmiDark_violet', 'dark_amber': 'GEN_EmiDark_amber'}
-UVS = {MAT['brick']: 0.5, MAT['stone']: 0.5, MAT['paving']: 0.5, MAT['roof']: 1.0}
+MAT = {'brick': 'GEN_Brick', 'stone': 'GEN_Stone', 'roof': 'GEN_RoofSeam', 'steel': 'GEN_Steel', 'glass': 'GEN_Glass', 'paving': 'GEN_Slabs',
+       'asphalt': 'GEN_Asphalt', 'concrete': 'GEN_Concrete', 'corr': 'GEN_Corrugated', 'interior': 'GEN_Interior', 'crowd': 'GEN_Crowd',
+       'warm_glow': 'GEN_GlowWarm', 'violet_glow': 'GEN_GlowViolet', 'foliage': 'GEN_Foliage', 'wood': 'GEN_Wood', 'sign': 'GEN_SignGold'}
+UVS = {MAT['brick']: 0.5, MAT['stone']: 0.5, MAT['paving']: 1 / 3., MAT['roof']: 1.0, MAT['asphalt']: 1 / 3., MAT['concrete']: 0.5, MAT['corr']: 1.0}
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -69,6 +71,10 @@ class Opening:
         self.interior = d.get('interior', 'violet')
         self.r = d.get('r', 0.5)
         self.cy = d.get('cy', 0.0)
+        self.door = d.get('door', 0.0)          # height of the door zone (glass double door + transom) at the bottom of the opening, 0 = none
+        self.foyer = d.get('foyer', 'foyer')    # interior kind seen through the door zone
+        self.crowd = d.get('crowd')             # None | 'club' | 'bar' : alpha-cut silhouettes in a layer in front of the back wall
+        self.crowd_y = d.get('crowd_y')
         c = self.ow / 2
         self.c = c
         self.n = max(10, int(round(c * 9))) if self.rise > 0 else 1
@@ -137,7 +143,12 @@ def reveal(M, op, z0, z1, mat, uvmode='brick'):
         l = math.hypot(b[0] - a[0], b[1] - a[1])
         mid = V((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0)
         hint = V(cx - mid[0], cy - mid[1], 0)
-        uv = ((s * .5, z0 * .5), (s * .5, z1 * .5), ((s + l) * .5, z1 * .5), ((s + l) * .5, z0 * .5)) if uvmode == 'brick' else None
+        if uvmode == 'brick':
+            uv = ((s * .5, z0 * .5), (s * .5, z1 * .5), ((s + l) * .5, z1 * .5), ((s + l) * .5, z0 * .5))
+        elif uvmode:  # interior kind: gradient swatch, dark at the glass, brighter deep inside
+            uv = (gentex.atlas_uv(uvmode, .5, 0, True), gentex.atlas_uv(uvmode, .5, 1, True), gentex.atlas_uv(uvmode, .5, 1, True), gentex.atlas_uv(uvmode, .5, 0, True))
+        else:
+            uv = None
         M.quad(mat, V(a[0], a[1], z0), V(a[0], a[1], z1), V(b[0], b[1], z1), V(b[0], b[1], z0), hint, uv)
         s += l
 
@@ -184,56 +195,102 @@ def stone_surround(M, op):
     sweep(M, 'stone', (op.cx - op.c - 0.12, op.y0 - 0.14), (op.cx + op.c + 0.12, op.y0 - 0.14), [(0, 0.0), (0, -0.17), (0.11, -0.17), (0.14, -0.14), (0.14, 0.0)])
 
 
+def clip_poly(poly, y, below):
+    out = []
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        ia = (a[1] <= y) if below else (a[1] >= y)
+        ib = (b[1] <= y) if below else (b[1] >= y)
+        if ia:
+            out.append(a)
+        if ia != ib:
+            t = (y - a[1]) / (b[1] - a[1])
+            out.append((a[0] + t * (b[0] - a[0]), y))
+    return out
+
+
 def glazing(M, op, zf, T, zc, sty):
-    """steel frame + glass + interior box for a lit window"""
+    """steel frame, glass, and a LAYERED interior: back wall card (atlas), side reveal swatches, optional crowd layer in front of the back wall,
+    optional glass door zone with a differently lit foyer behind it"""
     w1, w2, d = 0.095, 0.042, 0.085
     c, cx = op.c, op.cx
+    S = MAT['steel']
     if op.kind == 'round':
-        M.arc_bar(MAT['steel'], op.cx, op.cy, op.r - 0.05, 0, 2 * math.pi, 0.09, d, zf, 24)
-        M.bar(MAT['steel'], (op.cx - op.r + 0.04, op.cy), (op.cx + op.r - 0.04, op.cy), w2, d, zf)
-        M.bar(MAT['steel'], (op.cx, op.cy - op.r + 0.04), (op.cx, op.cy + op.r - 0.04), w2, d, zf)
-        M.arc_bar(MAT['steel'], op.cx, op.cy, op.r * 0.55, 0, 2 * math.pi, w2, d, zf, 16)
+        M.arc_bar(S, op.cx, op.cy, op.r - 0.05, 0, 2 * math.pi, 0.09, d, zf, 24)
+        M.bar(S, (op.cx - op.r + 0.04, op.cy), (op.cx + op.r - 0.04, op.cy), w2, d, zf)
+        M.bar(S, (op.cx, op.cy - op.r + 0.04), (op.cx, op.cy + op.r - 0.04), w2, d, zf)
+        M.arc_bar(S, op.cx, op.cy, op.r * 0.55, 0, 2 * math.pi, w2, d, zf, 16)
     else:
         y0, sp = op.y0, op.sp
-        M.bar(MAT['steel'], (cx - c + 0.047, y0), (cx - c + 0.047, sp), w1, d + 0.02, zf - 0.01)
-        M.bar(MAT['steel'], (cx + c - 0.047, y0), (cx + c - 0.047, sp), w1, d + 0.02, zf - 0.01)
-        M.bar(MAT['steel'], (cx - c, y0 + 0.047), (cx + c, y0 + 0.047), w1, d + 0.02, zf - 0.01)
+        yg = y0 + op.door  # bottom of the grid glazing (above the door zone)
+        M.bar(S, (cx - c + 0.047, y0), (cx - c + 0.047, sp), w1, d + 0.02, zf - 0.01)
+        M.bar(S, (cx + c - 0.047, y0), (cx + c - 0.047, sp), w1, d + 0.02, zf - 0.01)
+        M.bar(S, (cx - c, y0 + 0.047), (cx + c, y0 + 0.047), w1, d + 0.02, zf - 0.01)
         fanned = op.rise >= 0.55 * c and op.rise > 0.7
         if op.rise > 0:
             a0 = math.atan2(sp - op.ccy, -c)
             a1 = math.atan2(sp - op.ccy, c)
-            M.arc_bar(MAT['steel'], cx, op.ccy, op.R - 0.047, a0, a1, w1, d + 0.02, zf - 0.01, op.n)
+            M.arc_bar(S, cx, op.ccy, op.R - 0.047, a0, a1, w1, d + 0.02, zf - 0.01, op.n)
         else:
-            M.bar(MAT['steel'], (cx - c, sp - 0.047), (cx + c, sp - 0.047), w1, d + 0.02, zf - 0.01)
+            M.bar(S, (cx - c, sp - 0.047), (cx + c, sp - 0.047), w1, d + 0.02, zf - 0.01)
         ncell = max(2, int(round(op.ow / 0.6)))
         for k in range(1, ncell):
             x = cx - c + op.ow * k / ncell
             ytop = sp if (op.rise > 0 and fanned) else (op.top(x) - 0.03 if op.rise > 0 else sp - 0.03)
-            M.bar(MAT['steel'], (x, y0 + 0.04), (x, ytop), w2, d, zf)
-        nh = max(1, int(round((sp - y0) / 0.78)))
+            M.bar(S, (x, yg + 0.04), (x, ytop), w2, d, zf)
+        nh = max(1, int(round((sp - yg) / 0.78)))
         for j in range(1, nh + 1):
-            y = y0 + (sp - y0) * j / nh
+            y = yg + (sp - yg) * j / nh
             if j == nh and op.rise == 0:
                 continue
-            M.bar(MAT['steel'], (cx - c + 0.03, y), (cx + c - 0.03, y), w2, d, zf)
+            M.bar(S, (cx - c + 0.03, y), (cx + c - 0.03, y), w2, d, zf)
+        if op.door:  # glass double door: kick plates, stiles, push bars, thick transom rail
+            M.bar(S, (cx - c + 0.03, yg), (cx + c - 0.03, yg), 0.13, d + 0.03, zf - 0.015)
+            for xx in (cx - 0.045, cx + 0.045):
+                M.bar(S, (xx, y0 + 0.05), (xx, yg), 0.07, d + 0.02, zf - 0.01)
+            for xx in (cx - c * 0.5, cx + c * 0.5):
+                M.bar(S, (xx, y0 + 0.05), (xx, yg), 0.05, d, zf)
+            M.bar(S, (cx - c + 0.05, y0 + 0.42), (cx + c - 0.05, y0 + 0.42), 0.08, d, zf)
+            M.box(S, cx - c + 0.06, cx - 0.06, y0 + 0.06, y0 + 0.42, zf + 0.02, zf + 0.06, 'f')  # kick plates
+            M.box(S, cx + 0.06, cx + c - 0.06, y0 + 0.06, y0 + 0.42, zf + 0.02, zf + 0.06, 'f')
+            for xx in (cx - 0.16, cx + 0.16):
+                M.bar(S, (xx, y0 + 0.95), (xx, y0 + 1.75), 0.03, 0.07, zf - 0.07)
         if op.rise > 0 and fanned:
             nr = max(3, int(round((a0 - a1) / math.radians(15))))
             for k in range(1, nr):
                 t = a0 + (a1 - a0) * k / nr
-                M.bar(MAT['steel'], (cx + 0.16 * math.cos(t), op.ccy + 0.16 * math.sin(t)), (cx + (op.R - 0.047) * math.cos(t), op.ccy + (op.R - 0.047) * math.sin(t)), w2, d, zf)
+                M.bar(S, (cx + 0.16 * math.cos(t), op.ccy + 0.16 * math.sin(t)), (cx + (op.R - 0.047) * math.cos(t), op.ccy + (op.R - 0.047) * math.sin(t)), w2, d, zf)
             for fr in (0.5, 0.76):
-                M.arc_bar(MAT['steel'], cx, op.ccy, op.R * fr, a0, a1, w2, d, zf, op.n)
+                M.arc_bar(S, cx, op.ccy, op.R * fr, a0, a1, w2, d, zf, op.n)
     poly = op.outline()
-    # glass pane and interior box
     zg = zf + 0.10
     fan(M, MAT['glass'], poly, zg, V(0, 0, -1))
-    bx0 = min(p[0] for p in poly)
-    bx1 = max(p[0] for p in poly)
-    by0 = min(p[1] for p in poly)
-    by1 = max(p[1] for p in poly)
-    uv = lambda x, y: ((x - bx0) / (bx1 - bx0), (by1 - y) / (by1 - by0))
-    reveal(M, op, T, zc, MAT['dark_' + op.interior], uvmode=None)
-    fan(M, MAT[op.interior], poly, zc, V(0, 0, -1), uv)
+    bx0, bx1 = min(p[0] for p in poly), max(p[0] for p in poly)
+    by0, by1 = min(p[1] for p in poly), max(p[1] for p in poly)
+    kind = op.interior
+    def card(pl, kd, z):
+        if len(pl) >= 3:
+            fan(M, MAT['interior'], pl, z, V(0, 0, -1), lambda x, y: gentex.atlas_uv(kd, (x - bx0) / (bx1 - bx0), (by1 - y) / (by1 - by0)))
+    reveal(M, op, T, zc, MAT['interior'], uvmode=kind)
+    if op.door and op.kind != 'round':
+        yd = op.y0 + op.door
+        card(clip_poly(poly, yd, False), kind, zc)
+        card(clip_poly(poly, yd, True), op.foyer, zc - 0.25)   # the foyer is shallower than the hall behind it
+        # foyer side walls closing the door zone
+        for sx in (-1, 1):
+            xx = cx + sx * c
+            M.quad(MAT['interior'], V(xx, op.y0, T), V(xx, yd, T), V(xx, yd, zc - 0.25), V(xx, op.y0, zc - 0.25), V(-sx, 0, 0), tuple(gentex.atlas_uv(op.foyer, .5, v, True) for v in (0, 0, 1, 1)))
+    else:
+        card(poly, kind, zc)
+    if op.crowd and op.kind != 'round':  # near crowd layer: alpha-cut silhouettes standing between glass and back wall (parallax at 45 deg)
+        wC = min(op.ow * 0.9, 3.6)
+        hC = wC * 0.75
+        yC = op.crowd_y if op.crowd_y is not None else op.y0 + op.door + 0.1
+        u0 = 0.0 if op.crowd == 'club' else 0.5
+        zz = zc - 0.55
+        M.quad(MAT['crowd'], V(cx - wC / 2, yC, zz), V(cx - wC / 2, yC + hC, zz), V(cx + wC / 2, yC + hC, zz), V(cx + wC / 2, yC, zz), V(0, 0, -1),
+               ((u0, 1), (u0, 0), (u0 + .5, 0), (u0 + .5, 1)))
 
 
 # ------------------------------------------------------------------------------------------------ facade
@@ -255,17 +312,29 @@ def pilaster(M, cx, ytop, w=0.8, base_h=0.75, cap_h=0.62):
 
 
 def facade(P):
+    """brick facade module. top edge = `profile` [(x, y), ...] (gable, flat or pediment) or the legacy W/eave/pitch pair."""
     M = Mesh(UVS)
     W = P['W']
     eave = P['eave']
-    tp = math.tan(math.radians(P['pitch'])) if P.get('pitch') else 0.0
+    if P.get('profile'):
+        prof = [tuple(p) for p in P['profile']]
+    elif P.get('pitch'):
+        tp0 = math.tan(math.radians(P['pitch']))
+        prof = [(-W / 2, eave), (0.0, eave + W / 2 * tp0), (W / 2, eave)]
+    elif P.get('pediment'):
+        pw, pr = P['pediment']
+        prof = [(-W / 2, eave), (-pw / 2, eave), (0.0, eave + pr), (pw / 2, eave), (W / 2, eave)]
+    else:
+        prof = [(-W / 2, eave), (W / 2, eave)]
+    def top(x):
+        for (xa, ya), (xb, yb) in zip(prof[:-1], prof[1:]):
+            if xa - 1e-9 <= x <= xb + 1e-9:
+                return ya + (yb - ya) * (x - xa) / max(xb - xa, 1e-9)
+        return prof[-1][1]
     T = P.get('reveal', 0.42)
     zc = T + P.get('interior_depth', 0.7)
     ops = [Opening(o) for o in P['openings']]
-    top = lambda x: eave + (W / 2 - abs(x)) * tp
-    xs = {-W / 2, W / 2}
-    if tp:
-        xs.add(0.0)
+    xs = {-W / 2, W / 2} | {p[0] for p in prof}
     for o in ops:
         xs.update(o.xs())
     xs = sorted(xs)
@@ -281,7 +350,6 @@ def facade(P):
             if (b0 - a0) < 1e-4 and (b1 - a1) < 1e-4:
                 continue
             M.quad(B, V(x0, a0, 0), V(x0, b0, 0), V(x1, b1, 0), V(x1, a1, 0), V(0, 0, -1))
-    # plinth course (skip where openings reach the floor)
     cut = sorted([(o.cx - o.c - 0.15, o.cx + o.c + 0.15) for o in ops if o.kind != 'round' and o.y0 < 0.7])
     x = -W / 2
     for a, b in cut + [(W / 2, W / 2)]:
@@ -292,22 +360,55 @@ def facade(P):
         reveal(M, o, 0.0, T, B)
         stone_surround(M, o)
         glazing(M, o, T * 0.5, T, zc, P.get('frame'))
-    # pilasters follow the roof line
     for px in P.get('pilasters', []):
         pilaster(M, px, top(px) - 0.18, P.get('pilaster_w', 0.8))
-    # cornice / rake
-    if tp:
-        corbel_line(M, (-W / 2 - 0.02, top(-W / 2) + 0.0), (0.0, top(0.0)))
-        corbel_line(M, (0.0, top(0.0)), (W / 2 + 0.02, top(W / 2)))
-        vbox(M, 'stone', 0.0, top(0.0) - 0.05, top(0.0) + 0.42, 0.34, -0.12, 0.4, 0.04)
-    else:
-        corbel_line(M, (-W / 2 - 0.02, eave), (W / 2 + 0.02, eave))
-        if P.get('belt'):
-            sweep(M, 'stone', (-W / 2, P['belt']), (W / 2, P['belt']), [(-0.06, 0.0), (-0.06, -0.10), (0.06, -0.10), (0.09, -0.07), (0.09, 0.0)])
+    # cornice / rake along every profile segment (stepped brick corbel under a stone coping)
+    cb = P.get('corbel', {})
+    for (xa, ya), (xb, yb) in zip(prof[:-1], prof[1:]):
+        ea = -0.02 if xa == prof[0][0] else 0.0
+        eb = 0.02 if xb == prof[-1][0] else 0.0
+        corbel_line(M, (xa + ea, ya), (xb + eb, yb), **cb)
+    if P.get('finial', len(prof) == 3 and P.get('pitch')):
+        ym = max(p[1] for p in prof)
+        vbox(M, 'stone', 0.0, ym - 0.05, ym + 0.42, 0.34, -0.12, 0.4, 0.04)
+    if P.get('belt'):
+        sweep(M, 'stone', (-W / 2, P['belt']), (W / 2, P['belt']), [(-0.06, 0.0), (-0.06, -0.10), (0.06, -0.10), (0.09, -0.07), (0.09, 0.0)])
     return M
 
 
-# ------------------------------------------------------------------------------------------------ roof
+def skylight(M, org, ex, ey, ez, sb, sa, curb=0.14, depth=0.95):
+    """realistic roof light: opening in the roof plane (cut by the caller), a lit attic shaft below, a flashed curb, aluminium-framed glazing bars and a
+    glass pane. org = corner on the roof plane; ex = up-slope, ey = slope normal (up), ez = along the ridge; sb/sa = size up-slope / along ridge."""
+    S = MAT['steel']
+    dn = -ey
+    # shaft walls (lit attic), seen through the glass from above at ~45 deg
+    for (p, q, n) in ((org, org + ez * sa, ex), (org + ex * sb, org + ex * sb + ez * sa, -ex), (org, org + ex * sb, ez), (org + ez * sa, org + ez * sa + ex * sb, -ez)):
+        uvs = tuple(gentex.atlas_uv('attic', .5, v, True) for v in (0, 0, 1, 1))
+        M.quad(MAT['interior'], p, q, q + dn * depth, p + dn * depth, n, uvs)
+    # back card: attic floor/ceiling with rafters, seen straight down
+    c0 = org + dn * depth
+    M.quad(MAT['interior'], c0, c0 + ex * sb, c0 + ex * sb + ez * sa, c0 + ez * sa, ey,
+           (gentex.atlas_uv('attic', 0, 0), gentex.atlas_uv('attic', 1, 0), gentex.atlas_uv('attic', 1, 1), gentex.atlas_uv('attic', 0, 1)))
+    # curb (raised frame, sloped top) and flashing apron below the lower edge
+    fw = 0.09
+    obox(M, S, org + ex * -fw - ez * fw, ex, ey, ez, fw, curb, sa + 2 * fw)
+    obox(M, S, org + ex * sb - ez * fw, ex, ey, ez, fw, curb + 0.04, sa + 2 * fw)
+    obox(M, S, org - ez * fw, ex, ey, ez, sb, curb, fw)
+    obox(M, S, org + ez * sa, ex, ey, ez, sb, curb, fw)
+    # lower apron: thin plate lying on the roof in front of the curb
+    obox(M, S, org - ex * 0.42 - ez * (fw + 0.04), ex, ey, ez, 0.42, 0.012, sa + 2 * fw + 0.08)
+    # glazing: pane + thin chamfered glazing bars (aluminium look)
+    gy = curb - 0.02
+    g0 = org + ey * gy
+    M.quad(MAT['glass'], g0, g0 + ex * sb, g0 + ex * sb + ez * sa, g0 + ez * sa, ey)
+    nzs = max(2, int(round(sa / 0.7)))
+    nxs = max(2, int(round(sb / 0.7)))
+    for k in range(0, nzs + 1):
+        obox(M, S, g0 + ez * (sa * k / nzs - 0.018 if 0 < k < nzs else (0 if k == 0 else sa - 0.036)) , ex, ey, ez, sb, 0.045, 0.036)
+    for k in range(0, nxs + 1):
+        obox(M, S, g0 + ex * (sb * k / nxs - 0.018 if 0 < k < nxs else (0 if k == 0 else sb - 0.036)), ex, ey, ez, 0.036, 0.045, sa)
+
+
 def roof_gable(P):
     M = Mesh(UVS)
     W, D, pitch = P['W'], P['D'], math.radians(P['pitch'])
@@ -324,19 +425,24 @@ def roof_gable(P):
         xr = 0.0
         yr = eave + (W / 2) * tp + 0.02
         L = math.hypot(xr - xe, yr - ye)
-        # outward (up) normal of the slope: left slope rises toward +x => normal (-sin, cos); right slope => (+sin, cos)
         n_up = V(-sn if sgn < 0 else sn, cs, 0)
-        a = V(xe, ye, z0)
-        b = V(xr, yr, z0)
-        c = V(xr, yr, D)
-        d = V(xe, ye, D)
-        M.quad(R, a, b, c, d, n_up, ((z0, 0.0), (z0, L), (D, L), (D, 0.0)))
-        # thickness: eave edge, front edge
+        tdir = V((xr - xe) / L, (yr - ye) / L, 0)
+        sks = [sk for sk in P.get('skylights', []) if sk['side'] == sgn]
+        # roof plane as a grid of cells with the skylight openings left out (a real hole, not a decal)
+        zs = sorted({z0, D} | {sk['z'] + d * sk['a'] / 2 for sk in sks for d in (-1, 1)})
+        ss = sorted({0.0, L} | {sk['s'] + d * sk['b'] / 2 for sk in sks for d in (-1, 1)})
+        for za, zb in zip(zs[:-1], zs[1:]):
+            for sa_, sb_ in zip(ss[:-1], ss[1:]):
+                zm, sm = (za + zb) / 2, (sa_ + sb_) / 2
+                if any(abs(zm - sk['z']) < sk['a'] / 2 and abs(sm - sk['s']) < sk['b'] / 2 for sk in sks):
+                    continue
+                P_ = lambda s_, z_: V(xe, ye, 0) + tdir * s_ + V(0, 0, z_)
+                M.quad(R, P_(sa_, za), P_(sb_, za), P_(sb_, zb), P_(sa_, zb), n_up, ((za, sa_), (za, sb_), (zb, sb_), (zb, sa_)))
+        a = V(xe, ye, z0); b = V(xr, yr, z0); c = V(xr, yr, D); d = V(xe, ye, D)
         a2, b2, c2, d2 = (a - n_up * t_, b - n_up * t_, c - n_up * t_, d - n_up * t_)
         M.quad(MAT['steel'], a2, a, d, d2, V(sgn, -0.0, 0) + V(0, -0.3, 0))
         M.quad(MAT['steel'], a2, b2, b, a, V(0, 0, -1))
         M.quad(MAT['steel'], d2, c2, c, d, V(0, 0, 1))
-        # fascia + half-round gutter along the eave (z axis)
         fh = 0.15
         M.quad(MAT['steel'], V(xe, ye - fh, z0), V(xe, ye, z0), V(xe, ye, D), V(xe, ye - fh, D), V(sgn, 0, 0))
         gr, gn = 0.085, 8
@@ -346,32 +452,9 @@ def roof_gable(P):
             t1 = math.pi * (i + 1) / gn
             p = lambda t, z: V(gx + sgn * gr * math.cos(t), ye - fh * 0.6 - gr * math.sin(t), z)
             M.quad(MAT['steel'], p(t0, z0), p(t1, z0), p(t1, D), p(t0, D), V(sgn * math.cos((t0 + t1) / 2), -math.sin((t0 + t1) / 2), 0) * -1)
-        # skylights
-        for sk in P.get('skylights', []):
-            if sk['side'] != sgn:
-                continue
-            sz, ss, sa, sb = sk['z'], sk['s'], sk['a'], sk['b']  # centre z, distance up-slope from eave, size along z, size up-slope
-            tdir = V((xr - xe) / L, (yr - ye) / L, 0)
-            org = V(xe, ye, 0) + tdir * ss
-            ez = V(0, 0, 1)
-            ey = n_up
-            ex = tdir
-            curb, fw = 0.11, 0.10
-            base = org + ex * (-sb / 2) + ez * (sz - sa / 2)
-            obox(M, MAT['steel'], base, ex, ey, ez, sb, curb, fw)
-            obox(M, MAT['steel'], base + ez * (sa - fw), ex, ey, ez, sb, curb, fw)
-            obox(M, MAT['steel'], base, ex, ey, ez, fw, curb, sa)
-            obox(M, MAT['steel'], base + ex * (sb - fw), ex, ey, ez, fw, curb, sa)
-            nzs = max(2, int(round(sa / 0.62)))
-            nxs = max(2, int(round(sb / 0.62)))
-            for k in range(1, nzs):
-                obox(M, MAT['steel'], base + ez * (sa * k / nzs - 0.02) + ey * 0.04, ex, ey, ez, sb, 0.065, 0.04)
-            for k in range(1, nxs):
-                obox(M, MAT['steel'], base + ex * (sb * k / nxs - 0.02) + ey * 0.04, ex, ey, ez, 0.04, 0.065, sa)
-            gb = base + ey * 0.07
-            gA, gB, gC, gD = gb, gb + ex * sb, gb + ex * sb + ez * sa, gb + ez * sa
-            M.quad(MAT['dark_amber'], gA, gB, gC, gD, ey)
-    # ridge cap
+        for sk in sks:
+            org = V(xe, ye, 0) + tdir * (sk['s'] - sk['b'] / 2) + V(0, 0, sk['z'] - sk['a'] / 2)
+            skylight(M, org, tdir, n_up, V(0, 0, 1), sk['b'], sk['a'])
     for sgn in (-1, 1):
         a = V(sgn * 0.26, (eave + (W / 2) * tp) - 0.26 * tp + 0.095, z0)
         b = V(0, eave + (W / 2) * tp + 0.16, z0)
@@ -384,22 +467,45 @@ def roof_gable(P):
 
 # ------------------------------------------------------------------------------------------------ textures + emit
 def write_textures(out, size=512):
+    """all generated textures + material descriptors (kit.json format). Consolidated: one interior atlas, one crowd atlas, one foliage atlas,
+    two additive glow materials share one glow texture each."""
     tex = pathlib.Path(out) / 'textures'
     tex.mkdir(parents=True, exist_ok=True)
     mats = {}
-    for key, fn, seed in (('Brick', brick, 11), ('Stone', sandstone, 23), ('RoofSeam', roof_seam, 31), ('Paving', paving, 41)):
-        a, n, o = fn(size, seed)
+    for key, fn, seed, sz in (('Brick', brick, 11, size), ('Stone', sandstone, 23, size), ('RoofSeam', roof_seam, 31, size), ('Slabs', gentex.slabs, 41, size),
+                              ('Asphalt', gentex.asphalt, 47, size), ('Concrete', gentex.concrete, 53, size), ('Corrugated', gentex.corrugated, 59, size)):
+        a, n, o = fn(sz, seed)
         for suf, arr in (('BaseColor', a), ('Normal', n), ('ORM', o)):
             to_img(arr).save(tex / f'GEN_{key}_{suf}.jpg', quality=88, optimize=True)
         mats['GEN_' + key] = {'albedo': f'GEN_{key}_BaseColor.jpg', 'orm': f'GEN_{key}_ORM.jpg', 'normal': f'GEN_{key}_Normal.jpg', 'base': None, 'metal': None, 'rough': None, 'blend': False}
     mats['GEN_RoofSeam']['metal'] = 0.55
-    for kind, name in (('violet', 'GEN_EmiViolet'), ('amber', 'GEN_EmiAmber')):
-        to_img(interior_card(384, 768 if kind == 'violet' else 512, kind, 5 if kind == 'violet' else 6)).save(tex / f'{name}.jpg', quality=88, optimize=True)
-        mats[name] = {'emissive': True, 'albedo': f'{name}.jpg', 'k': 0.8, 'blend': False}
-    mats['GEN_EmiDark_violet'] = {'emissive': True, 'base': [0.20, 0.07, 0.36, 1.0], 'blend': False}
-    mats['GEN_EmiDark_amber'] = {'emissive': True, 'base': [0.55, 0.26, 0.08, 1.0], 'blend': False}
-    mats['GEN_Steel'] = {'base': [0.050, 0.054, 0.064, 1.0], 'metal': 0.85, 'rough': 0.42, 'blend': False}
-    mats['GEN_Glass'] = {'base': [0.55, 0.68, 0.9, 0.06], 'metal': 0.0, 'rough': 0.06, 'blend': True}
+    mats['GEN_Asphalt'].update({'metal': 0.0, 'env': 0.9})
+    mats['GEN_Slabs'].update({'metal': 0.0, 'env': 0.5})
+    gentex.interior_atlas().save(tex / 'GEN_Interior.jpg', quality=90, optimize=True)
+    mats['GEN_Interior'] = {'emissive': True, 'albedo': 'GEN_Interior.jpg', 'k': 0.75, 'blend': False}
+    gentex.crowd_atlas().save(tex / 'GEN_Crowd.png', optimize=True)
+    mats['GEN_Crowd'] = {'emissive': True, 'alphatest': True, 'albedo': 'GEN_Crowd.png', 'k': 0.8, 'blend': False}
+    gentex.glow_pool().save(tex / 'GEN_GlowPool.png', optimize=True)
+    gentex.glow_cone().save(tex / 'GEN_GlowCone.png', optimize=True)
+    mats['GEN_GlowWarm'] = {'emissive': True, 'additive': True, 'albedo': 'GEN_GlowPool.png', 'base': [1.0, 0.62, 0.30, 1.0], 'k': 0.34, 'blend': False}
+    mats['GEN_GlowWarmCone'] = {'emissive': True, 'additive': True, 'albedo': 'GEN_GlowCone.png', 'base': [1.0, 0.66, 0.34, 1.0], 'k': 0.42, 'blend': False}
+    mats['GEN_GlowViolet'] = {'emissive': True, 'additive': True, 'albedo': 'GEN_GlowPool.png', 'base': [0.62, 0.28, 1.0, 1.0], 'k': 0.30, 'blend': False}
+    gentex.foliage().save(tex / 'GEN_Foliage.png', optimize=True)
+    mats['GEN_Foliage'] = {'alphatest': True, 'albedo': 'GEN_Foliage.png', 'base': [1.0, 1.0, 1.0, 1.0], 'metal': 0.0, 'rough': 0.8, 'blend': False}
+    mats['GEN_Steel'] = {'base': [0.050, 0.054, 0.064, 1.0], 'metal': 0.85, 'rough': 0.42, 'blend': False, 'env': 0.6}
+    mats['GEN_Glass'] = {'base': [0.55, 0.68, 0.9, 0.10], 'metal': 0.0, 'rough': 0.05, 'blend': True, 'env': 0.9}
+    mats['GEN_Wood'] = {'base': [0.16, 0.085, 0.045, 1.0], 'metal': 0.0, 'rough': 0.62, 'blend': False}
+    mats['GEN_Bulb'] = {'emissive': True, 'base': [1.0, 0.78, 0.46, 1.0], 'k': 1.5, 'blend': False}
+    mats['GEN_SignGold'] = {'base': [0.55, 0.40, 0.14, 1.0], 'metal': 0.9, 'rough': 0.35, 'blend': False}
+    mats['GEN_ConeOrange'] = {'base': [0.85, 0.28, 0.06, 1.0], 'metal': 0.0, 'rough': 0.6, 'blend': False}
+    mats['GEN_ConeWhite'] = {'base': [0.78, 0.78, 0.74, 1.0], 'metal': 0.0, 'rough': 0.6, 'blend': False}
+    mats['GEN_Rubber'] = {'base': [0.04, 0.04, 0.045, 1.0], 'metal': 0.0, 'rough': 0.8, 'blend': False}
+    mats['GEN_Soil'] = {'base': [0.07, 0.05, 0.04, 1.0], 'metal': 0.0, 'rough': 0.95, 'blend': False}
+    mats['GEN_Puddle'] = {'base': [0.03, 0.045, 0.08, 0.82], 'metal': 0.0, 'rough': 0.04, 'blend': True, 'env': 1.0}
+    for nm, col in (('GEN_Skin', [0.42, 0.27, 0.2]), ('GEN_HairDark', [0.03, 0.025, 0.025]), ('GEN_HairLight', [0.32, 0.22, 0.1]), ('GEN_Pants', [0.05, 0.055, 0.08]),
+                    ('GEN_JacketA', [0.10, 0.11, 0.16]), ('GEN_JacketB', [0.36, 0.08, 0.08]), ('GEN_JacketC', [0.14, 0.22, 0.2]), ('GEN_JacketD', [0.55, 0.42, 0.22])):
+        mats[nm] = {'base': col + [1.0], 'metal': 0.0, 'rough': 0.85, 'blend': False}
+    mats['GEN_Cloth'] = {'base': [0.30, 0.10, 0.10, 1.0], 'metal': 0.0, 'rough': 0.9, 'blend': False}
     return mats
 
 
@@ -407,6 +513,8 @@ GENS = {'facade': facade, 'roof_gable': roof_gable}
 
 
 def build_all(spec, out):
+    import genarch
+    GENS.update(genarch.GENS)
     mats = write_textures(out)
     mods = {}
     for s in spec:

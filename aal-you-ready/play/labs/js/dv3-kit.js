@@ -19,27 +19,41 @@
   Kit.prototype.metal = function (hex) { const c = B.Color3.FromHexString(hex); return { __d: 1, metal: true, c: [c.r, c.g, c.b] }; };
   Kit.prototype.glow = function (hex, k) { const c = B.Color3.FromHexString(hex); return { __d: 1, glow: true, c: [c.r * (k || 1), c.g * (k || 1), c.b * (k || 1)] }; };
 
+  // tiny generated night-sky cube (navy sky, warm horizon band): used ONLY as per-material reflection of generated materials (glass, steel, metal roof,
+  // wet ground), never as scene environment, so the other lots keep their look
+  function genEnv(kit) {
+    if (kit._env || typeof document === 'undefined') return kit._env || null; // no canvas (headless NullEngine): no reflection
+    const mk = (stops) => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 64); for (const [o, col] of stops) gr.addColorStop(o, col); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c.toDataURL(); };
+    const side = mk([[0, '#1b2358'], [.55, '#2b3470'], [.82, '#a0603c'], [1, '#3a2428']]), up = mk([[0, '#10163d'], [1, '#10163d']]), dn = mk([[0, '#2a1d22'], [1, '#2a1d22']]);
+    kit._env = B.CubeTexture.CreateFromImages([side, side, up, dn, side, side], kit.scene); return kit._env;
+  }
   function makeMat(kit, name, d) {
-    const sc = kit.scene, tex0 = (u) => { const t = new B.Texture(kit.base + 'textures/' + u, sc, false, false); t.anisotropicFilteringLevel = kit.aniso; kit.stats.textures++; return t; };
-    if (d.emissive) { // unlit card (lit windows, skylights): PBR unlit ignores scene lights AND the environment, albedo is gamma-correct
-      const e = new B.PBRMaterial(name, sc); e.unlit = true; e.backFaceCulling = false; const k = d.k == null ? 1 : d.k;
-      if (d.albedo) { e.albedoTexture = tex0(d.albedo); e.albedoColor = new B.Color3(k, k, k); } else e.albedoColor = new B.Color3(d.base[0] * k, d.base[1] * k, d.base[2] * k);
+    const sc = kit.scene, tex0 = (u, alpha) => { const t = new B.Texture(kit.base + 'textures/' + u, sc, false, false); t.anisotropicFilteringLevel = kit.aniso; if (alpha) t.hasAlpha = true; kit.stats.textures++; return t; };
+    if (d.emissive) { // unlit card (lit windows, crowd cut-outs, bulbs, additive light decals): PBR unlit ignores scene lights AND the environment
+      const e = new B.PBRMaterial(name, sc); e.unlit = true; e.backFaceCulling = false; const k = d.k == null ? 1 : d.k, bc = d.base || [1, 1, 1];
+      e.albedoColor = new B.Color3(bc[0] * k, bc[1] * k, bc[2] * k);
+      if (d.albedo) e.albedoTexture = tex0(d.albedo, d.alphatest || d.additive);
+      if (d.alphatest) { e.useAlphaFromAlbedoTexture = true; e.transparencyMode = B.PBRMaterial.PBRMATERIAL_ALPHATEST; e.alphaCutOff = .5; }
+      if (d.additive) { e.useAlphaFromAlbedoTexture = true; e.transparencyMode = B.PBRMaterial.PBRMATERIAL_ALPHABLEND; e.alphaMode = B.Engine.ALPHA_ADD; e.disableDepthWrite = true; e.zOffset = -2; e.needDepthPrePass = false; }
       return e;
     }
-    const m = new B.PBRMaterial(name, sc), tex = (u, alpha) => { const t = new B.Texture(kit.base + 'textures/' + u, sc, false, false); t.anisotropicFilteringLevel = kit.aniso; if (alpha) t.hasAlpha = true; kit.stats.textures++; return t; };
+    const m = new B.PBRMaterial(name, sc), tex = (u, alpha) => tex0(u, alpha);
     m.albedoColor = d.base ? new B.Color3(d.base[0], d.base[1], d.base[2]) : new B.Color3(1, 1, 1); m.backFaceCulling = false;
-    if (d.albedo) { m.albedoTexture = tex(d.albedo, d.blend); }
-    if (d.blend) { m.useRadianceOverAlpha = false; m.useSpecularOverAlpha = false; m.alpha = d.base ? d.base[3] : 1; m.transparencyMode = B.PBRMaterial.PBRMATERIAL_ALPHABLEND; if (d.albedo) m.useAlphaFromAlbedoTexture = true; }
+    if (d.albedo) { m.albedoTexture = tex(d.albedo, d.blend || d.alphatest); }
+    if (d.alphatest) { m.useAlphaFromAlbedoTexture = true; m.transparencyMode = B.PBRMaterial.PBRMATERIAL_ALPHATEST; m.alphaCutOff = .5; }
+    if (d.blend) { m.useRadianceOverAlpha = !!d.env; m.useSpecularOverAlpha = !!d.env; m.alpha = d.base ? d.base[3] : 1; m.transparencyMode = B.PBRMaterial.PBRMATERIAL_ALPHABLEND; if (d.albedo) m.useAlphaFromAlbedoTexture = true; }
     if (d.orm) { m.metallicTexture = tex(d.orm); m.useRoughnessFromMetallicTextureGreen = true; m.useMetallnessFromMetallicTextureBlue = true; m.useAmbientOcclusionFromMetallicTextureRed = true; m.metallic = d.metal == null ? 1 : d.metal; m.roughness = d.rough == null ? 1 : d.rough; }
     else { m.metallic = d.metal == null ? 1 : d.metal; m.roughness = d.rough == null ? 1 : d.rough; }
     if (d.normal) { m.bumpTexture = tex(d.normal); m.invertNormalMapX = true; m.invertNormalMapY = false; }
+    if (d.env) { const e = genEnv(kit); if (e) { m.reflectionTexture = e; m.environmentIntensity = d.env; } }
     return m;
   }
   // load the packed kit (one JSON + one BIN + shared textures): geometry is already in Babylon's frame, module front looks -Z (yaw 0 = south)
   Kit.prototype.load = async function () {
     const [meta, buf] = await Promise.all([fetch(this.base + 'kit.json').then(r => r.json()), fetch(this.base + 'kit.bin').then(r => r.arrayBuffer())]);
     this.meta = meta; this.stats.bytes = buf.byteLength;
-    for (const n in meta.materials) this.mats[n] = makeMat(this, n, meta.materials[n]);
+    // materials are created on first use (a kit entry nobody references costs no material and no texture): measured 302 -> far fewer
+    for (const n in meta.materials) { const d = meta.materials[n]; let m = null; Object.defineProperty(this.mats, n, { enumerable: true, configurable: true, get: () => m || (m = makeMat(this, n, d)), set: v => { m = v; } }); }
     for (const n in meta.meshes) {
       this.src[n] = meta.meshes[n].map(p => {
         const vd = new B.VertexData(); vd.positions = new Float32Array(buf.slice(p.p, p.p + p.v * 12)); vd.normals = new Float32Array(buf.slice(p.n, p.n + p.v * 12)); vd.uvs = new Float32Array(buf.slice(p.u, p.u + p.v * 8));

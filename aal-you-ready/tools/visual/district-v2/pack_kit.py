@@ -82,6 +82,6 @@ for f in sorted(texfiles):
     else:im.convert('RGB').save(out/'textures'/(f[:-4]+'.jpg'),quality=86,optimize=True)
 for m in materials.values():
     for k in ('albedo','orm','normal'):
-        if k in m and m[k]!='T_Street_Decals.png':m[k]=m[k][:-4]+'.jpg'
+        if k in m and m[k]!='T_Street_Decals.png' and not m[k].startswith('GEN_'):m[k]=m[k][:-4]+'.jpg'
 (out/'kit.bin').write_bytes(bytes(blob));(out/'kit.json').write_text(json.dumps({'source':manifest['repo']+'@'+manifest['commit'],'license':manifest['license'],'meshes':meshes,'materials':materials},separators=(',',':')))
 print('modules',len(meshes),'bin',len(blob),'materials',len(materials),'textures',len(texfiles))

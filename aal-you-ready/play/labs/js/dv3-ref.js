@@ -1,73 +1,117 @@
-/* AFTERHOURS District — HYBRID REFERENCE LOCATION (Kesselhaus, f08).
- * Prefab Quaternius building (Building_Medium_2_001, trimmed to the stage's height) is the shell; modular facade/roof/entrance pieces and
- * imported props (Quaternius, Kenney CC0, repo-own GLBs) complete it. No procedural boxes are used as visible detail.
- * Only Kesselhaus uses this path until the owner approves the look; other lots keep the previous builders. ?legacy=1 restores the old one. */
+/* AFTERHOURS District — REFERENCE LOCATION V4 (Kesselhaus, f08), built from the generated architecture kit (tools/visual/district-v2/gen).
+ * Concept: three stages of one brick boiler-house plot (see GAP_ANALYSIS_KESSELHAUS_V4.md; the owner's concept images are not in the public repo):
+ *   stage 0 plot  — corrugated-steel hoarding with open gate, foundations with rebar, cable drum, pipes, cones, puddles, weeds
+ *   stage 1 bar   — one-storey clinker bar, central pediment with name plaque, pent canopy, arched windows, standing-seam roof with roof light, bistro terrace
+ *   stage 2 club  — gabled hall with three arched windows, oculus, canopy, roof lights, tall chimney, queue
+ * All parts are generated modules (Gen_*), no primitive boxes as visible detail. Game mechanics are untouched: the stage/equipment API of the lot
+ * controller is unchanged. Only venue `kessel` uses this path; other lots keep their builders. ?legacy=1 restores the old generic builders. */
 (function (G) {
   'use strict';
   const B = G.BABYLON, DV = G.DV3, h = DV._h, V = DV.VENUES, legacy = /[?&]legacy=1/.test(G.location.search);
   const orig = { bar: DV.build.bar, club: DV.build.club, equip: DV.build.equip, plot: h.buildPlot };
   const REF = {};
-  const PRE = 'Building_Medium_2_001', SKIP = ['MI_InteriorFloor', 'MI_Asphalt'], FZ = -6.0 /* prefab front line = lot front */, DOORX = -0.3;
-  const kn = s => ({ s }); // Kenney models are authored at 1 unit = one road tile; scale up to metres
+  const LW = 90, LE = -90;          // yaw that turns a module front toward west (-x) / east (+x)
+  const FZ = -3.0;                   // club front plane (lot-local z; lot front edge is z = -6)
+  const BZ = -1.8;                   // bar front plane (bigger terrace)
+  const GY = .13;                    // lot ground top
+  const rad = d => d * Math.PI / 180;
 
-  function shellOf(b, topY) { b.put(PRE, 0, 0, FZ, 0, { clipY: topY, skip: SKIP }); }
-  // the prefab's side walls are blank panels: clad them with real window bays (same trim family as the facade) so the corner reads from the iso camera
-  function sideBays(b, floors) {
-    for (let f = 0; f < floors; f++) for (const x of [-7.6, 7.6]) b.put('Trim_Column_Center', x, f * 3, -6.4, 0); // corner pilasters hide the seam between prefab and cladding
-    const e = { x0: -7.58, x1: 7.58, z0: -6.3, z1: 6 };
-    for (let f = 0; f < floors; f++) {
-      const row = f === 0 ? ['Trim_Window', 'Trim_Plain_3', 'Trim_Window', 'Trim_Window', 'Trim_Plain_3', 'Trim_Window'] : ['Brick_Window_Trim_Single', 'Brick_Plain_3', 'Brick_Window_Trim_Single', 'Brick_Window_Trim_Single', 'Brick_Plain_3', 'Brick_Window_Trim_Single']; // stone base, red-brick upper floors like the facade
-      h.run(b, e, 'W', f * 3, row); h.run(b, e, 'E', f * 3, row);
+  // ground: 2x2 m tiles of one generated material over the lot, plus the public sidewalk strip in front of it (3 m deep) in the same stone
+  function ground(b, mat, withWalk) {
+    const m = mat === 'concrete' ? 'Gen_Ground_Concrete_2x2' : 'Gen_Ground_Slabs_2x2';
+    for (let x = -6; x <= 6; x += 2) for (let z = -5; z <= 5; z += 2) b.put(m, x, GY, z, 0);
+    if (withWalk) for (let x = -6; x <= 6; x += 2) for (const z of [-8, -6]) b.put('Gen_Ground_Slabs_2x2', x, GY + .07, z, 0);
+  }
+  function bollards(b, xs, z) { for (const x of xs) b.put('Prop_Bollard', x, GY + .07, z, 0); }
+  function lamp(b, x, z, y) { b.put('Gen_Lamp_Street', x, y == null ? GY : y, z, 0); b.put('Gen_Pool_Floor', x, GY + .03, z + .5, 0); }
+  function sit(b, tx, tz, spec) { // table with chairs around it; spec = [[angleDeg, person]...] (angle 0 = +x of table)
+    b.put('Gen_Table', tx, GY, tz, 0);
+    for (const [a, p] of spec) {
+      const cx = tx + Math.cos(rad(a)) * .66, cz = tz + Math.sin(rad(a)) * .66, yaw = yawToward(-Math.cos(rad(a)), -Math.sin(rad(a))); // seat faces the table
+      b.put('Gen_Chair', cx, GY, cz, yaw);
+      if (p) b.put('Gen_Person_' + p, cx, GY, cz, yaw);
     }
   }
-  function roofOf(b, S, topY, R) { h.roofTiles(b, R, topY - .15, 0); h.parapet(b, R, topY, 'brick'); }
-  function ground(b, S, E) { h.slab(b, S, E, .12); }
-  function plants(b, list) { for (const [x, z, y, k] of list) { b.put('Prop_Planter_Single', x, y, z, 0, { s: .9 }); b.put('Pl_Fern', x, y + .35, z, (x * 37) % 90, { s: .2 }); } }
-  // flat canopy built from kit modules: roof slabs + metal cornice fascia + metal columns (cx centre, z0 = wall side, depth d, width w, y underside)
-  function canopy(b, cx, w, d, y, zFront) {
-    const x0 = cx - w / 2, z0 = zFront; // zFront: wall-side edge, canopy extends toward -z
-    for (let x = x0; x < x0 + w - .01; x += 2) b.put('Roof_2x2', x + 1, y + .15, z0 - d / 2, 0, { sz: d / 2 }); // one row of slabs, depth scaled to d (d <= 2)
-    for (let x = x0; x < x0 + w - .01; x += 2) b.put('Cornice_Metal_Center', x + 1, y - .55, z0 - d, 0, { s: 1 });
-    for (const x of [x0 + .3, x0 + w - .3]) b.put('Prop_Bollard', x, .12, z0 - d + .3, 0, { sx: 1.1, sy: y / .89 - .12, sz: 1.1 });
-  }
+  // module front is -z: yaw that makes it face direction (dx, dz)
+  function yawToward(dx, dz) { return Math.atan2(-dx, -dz) * 180 / Math.PI; }
+  function wallLights(b, xs, z, y) { for (const x of xs) { b.put('Gen_Lamp_Wall', x, y, z - .36, 0); b.put('Gen_Cone_Wall', x, y, z - .375, 0); b.put('Gen_Pool_Floor', x, GY + .03, z - 1.8, 0, { s: .55 }); } }
 
   REF.kessel = {
-    sign: { club: [DOORX, 4.55, -.7, 4.4, .72], bar: [DOORX, 4.3, -.7, 3.6, .6] },
+    fx: { beam: .06, laser: .10 },   // owner feedback: far less glow; beams/lasers of the equipment levels stay but are subtle
+    sign: { club: [0, 8.75, FZ + 6 - .06, 4.4, .72], bar: [0, 4.72, BZ + 6 - .08, 3.1, .55] },
+
+    // ---------------------------------------------------------------- stage 0: plot
     plot(kit, key, S, seed) {
-      const E = h.edges(V.kessel), b = kit.build(key + '_s0', n => S[n] || kit.mats[n]);
-      ground(b, S, E);
-      for (let x = -7; x <= 7; x += 2) if (Math.abs(x + 1 - DOORX) > 2.2) b.put('Kn_Barrier', x + 1, .1, E.z0 + .5, 0, kn(9));
-      for (const [x, z] of [[-6.5, E.z0 + .5], [6.5, E.z0 + .5], [-2.4, E.z0 + .5], [1.8, E.z0 + .5]]) b.put('Kn_Cone', x, .1, z, 0, kn(9));
-      for (const x of [-7.2, 7.2]) b.put('Prop_Bollard', x, .1, E.z0 + 1.6, 0);
-      for (const [x, z, a, k] of [[-4, 1, 20, .3], [5, 3, 70, .24], [-1, 4.5, 140, .2], [3.2, -1, 10, .18]]) b.put('Pl_Fern', x, .1, z, a, { s: k });
-      b.put('Prop_ManholeCover', 1, .13, 2, 0); b.put('Prop_Drain', -5, .13, -3, 0);
+      const b = kit.build(key + '_s0', n => S[n] || kit.mats[n]);
+      ground(b, 'concrete', true);
+      const fz = -5.5, fx = 6.7, bz = 5.7;
+      // hoarding on four sides, two gate leaves swung open at the street
+      for (const x of [-5.8, -3.4, 3.4, 5.8]) b.put('Gen_Fence_2p4', x, GY, fz, 0);
+      b.put('Gen_Gate_2p2', -2.2, GY, fz, -62); b.put('Gen_Gate_2p2', 2.2, GY, fz, -118);
+      for (const z of [-3.6, -1.2, 1.2, 3.6, 5.2]) { b.put('Gen_Fence_2p4', -fx, GY, z, LW); b.put('Gen_Fence_2p4', fx, GY, z, LE); }
+      for (let i = 0; i < 6; i++) b.put('Gen_Fence_2p4', -5.83 + i * 2.333, GY, bz, 180, { sx: .972 });
+      // foundations with rebar, cable drum, pipes, cones
+      for (const [x, z] of [[-4.6, -.6], [-1.4, -.6], [-4.6, 2.6], [-1.4, 2.6], [1.6, 1.0]]) b.put('Gen_Footing', x, GY, z, (x * 13) % 20 - 10);
+      b.put('Gen_Drum', 4.6, GY, -1.4, 0); b.put('Gen_Pipes', 4.6, GY, 3.0, 90);
+      b.put('Gen_Cone', -3.2, GY, -4.2, 0); b.put('Gen_Cone', 3.2, GY, -4.8, 0);
+      b.put('Gen_Puddle_A', -3.0, GY, 3.8, 0); b.put('Gen_Puddle_B', 2.6, GY, -2.4, 0); b.put('Gen_Puddle_B', 3.8, GY, 4.4, 70);
+      for (const [x, z, a] of [[-6.3, -4.5, 0], [-6.3, 1.0, 40], [-6.3, 4.8, 80], [6.3, -4.0, 20], [6.3, 2.0, 60], [5.0, 5.2, 10], [-4.0, 5.2, 30], [-1.0, -5.0, 0], [1.2, -5.0, 90], [0, 5.2, 50]]) b.put('Gen_Weeds', x, GY, z, a);
+      lamp(b, -7.3, -5.4); lamp(b, 7.3, -5.4);
+      bollards(b, [-6.3, -4.5, -2.7, -0.9, 0.9, 2.7, 4.5, 6.3], -8.7);
       return b.emit(null);
     },
+
+    // ---------------------------------------------------------------- stage 1: bar
     bar(kit, key, S) {
-      const E = h.edges(V.kessel), b = kit.build(key + '_s1', n => S[n] || kit.mats[n]), TOP = 4.95, R = { x0: -8, x1: 8, z0: -6.6, z1: 7.4 };
-      ground(b, S, E); shellOf(b, TOP); sideBays(b, 1); h.roofTiles(b, R, TOP - .15, 0); h.parapet(b, R, TOP, 'trim');
-      // rooftop terrace: marble deck (kit floor, default material), low railing from Trim_Wall_Guard modules inside the cornice
-      const deck = kit.mats.MI_InteriorFloor.clone('terraceDeck'); deck.albedoColor = new B.Color3(.55, .5, .46);
-      for (let x = -6; x < 6; x += 4) for (let z = -5.4; z < 6; z += 4) b.put('Floor_4x4', x + 2, TOP + .04, z + 2, 0, { mat: { MI_InteriorFloor: deck } });
-      for (let x = -6.8; x < 6.8; x += 2) { b.put('Trim_Wall_Guard', x + 1, TOP, -6.0, 0); b.put('Trim_Wall_Guard', x + 1, TOP, 6.6, 180); }
-      for (let z = -6.0; z < 6.6; z += 2) { b.put('Trim_Wall_Guard', -7.0, TOP, z + 1, 90); b.put('Trim_Wall_Guard', 7.0, TOP, z + 1, -90); }
-      plants(b, [[-6.1, E.z0 - 1.2, .12], [5.5, E.z0 - 1.2, .12]]);
-      const sofa = kit.mats.Own_Sofa_sofa_02.clone('sofaLight'); sofa.albedoColor = new B.Color3(3.2, 2.4, 1.8); b.put('Own_Sofa', -2.4, TOP + .1, 1.2, 0, { s: 1.5, mat: { Own_Sofa_sofa_02: sofa } }); b.put('Own_Sofa', 2.4, TOP + .1, 1.2, 180, { s: 1.5, mat: { Own_Sofa_sofa_02: sofa } }); b.put('Prop_ACUnit', 6.2, TOP + .15, 6, 180); plants(b, [[-6.2, 1.5, TOP + .15], [6.2, 1.5, TOP + .15], [-6.2, 5.5, TOP + .15]]);
+      const b = kit.build(key + '_s1', n => S[n] || kit.mats[n]);
+      ground(b, 'slabs', true);
+      b.put('Gen_Front_Bar', 0, 0, BZ, 0);
+      b.put('Gen_Side_Bar', -5.3, 0, BZ + 3.5, LW); b.put('Gen_Side_Bar', 5.3, 0, BZ + 3.5, LE);
+      b.put('Gen_Roof_Bar', -5.3, 0, BZ + 3.5, 90);
+      b.put('Gen_Canopy_Bar', 0, 0, BZ, 0);
+      b.put('Gen_Chimney', 2.3, 4.85, BZ + 5.3, 0, { s: .42 }); b.put('Gen_Vent', -2.0, 5.0, BZ + 5.0, 0, { s: .8 }); b.put('Gen_Vent', 3.9, 5.15, BZ + 4.6, 0, { s: .7 });
+      wallLights(b, [-5.0, 5.0], BZ, 2.9);
+      b.put('Gen_Lamp_Wall', 0, 5.4, BZ - .06, 0);       // gooseneck over the name plaque (R1)
+      // terrace: two bistro tables with guests, planters with shrubs, lamps, bollards
+      sit(b, -3.6, -4.1, [[200, 'Sit_B'], [320, 'Sit_C'], [80, 'Sit_D']]);
+      sit(b, 3.7, -4.3, [[340, 'Sit_D'], [215, 'Sit_B']]);
+      b.put('Gen_Pool_Floor', -3.6, GY + .03, -4.1, 0, { s: .8 }); b.put('Gen_Pool_Floor', 3.7, GY + .03, -4.3, 0, { s: .8 });
+      b.put('Gen_Planter', -5.9, GY, -3.6, 0); b.put('Gen_Shrub_A', -5.9, GY + .72, -3.6, 0); b.put('Gen_Planter', 5.9, GY, -3.4, 0); b.put('Gen_Shrub_B', 5.9, GY + .72, -3.4, 30);
+      b.put('Gen_Ivy_Low', -5.0, .2, BZ - .38, 0);
+      lamp(b, -7.3, -5.4); lamp(b, 7.3, -5.4);
+      bollards(b, [-6.3, -4.5, -2.7, -0.9, 0.9, 2.7, 4.5, 6.3], -8.7);
       return b.emit(null);
     },
+
+    // ---------------------------------------------------------------- stage 2: club
     club(kit, key, S) {
-      const E = h.edges(V.kessel), b = kit.build(key + '_s2', n => S[n] || kit.mats[n]), TOP = 9.2, R = { x0: -8, x1: 8, z0: -6.6, z1: 7.4 };
-      ground(b, S, E); shellOf(b, TOP); sideBays(b, 3); h.parapet(b, R, TOP, 'brick'); h.mansard(b, R, TOP + .2);
-      plants(b, [[-5.2, E.z0 - 1.2, .12], [4.6, E.z0 - 1.2, .12]]);
-      for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) b.put('Prop_Bollard', DOORX + sx * 3.4, .12, E.z0 - 3.4 - i * 1.5, 0);
-      b.put('Prop_ACUnit', 3.0, TOP + 3.4, 2.5, 180); b.put('Prop_ACUnit', -3.0, TOP + 3.4, 3.0, 160);
+      const b = kit.build(key + '_s2', n => S[n] || kit.mats[n]);
+      ground(b, 'slabs', true);
+      b.put('Gen_Front_Hall3', 0, 0, FZ, 0);
+      b.put('Gen_Side_Hall9', -6.3, 0, FZ + 4.5, LW); b.put('Gen_Side_Hall9', 6.3, 0, FZ + 4.5, LE);
+      b.put('Gen_Roof_Gable_12p6x9_P32', 0, 0, FZ, 0);
+      b.put('Gen_Canopy_Club', 0, 0, FZ, 0);
+      b.put('Gen_Chimney', 3.5, 8.95, FZ + 6.6, 0);
+      b.put('Gen_Vent', 1.1, 10.25, FZ + 5.4, 0); b.put('Gen_Vent', 2.5, 9.85, FZ + 6.2, 0, { s: .85 });
+      wallLights(b, [-5.9, 5.9, -2.75, 2.75], FZ, 3.6);
+      b.put('Gen_Pool_Violet', 0, GY + .03, FZ - 3.3, 0);
+      // ivy at the corners (reusable strips), planters with shrubs
+      b.put('Gen_Ivy_Tall', -6.0, .2, FZ - .38, 0); b.put('Gen_Ivy_Tall', 6.0, .2, FZ - .38, 0, { sx: -1 }); b.put('Gen_Ivy_Low', -6.34, .2, FZ + 1.0, LW);
+      b.put('Gen_Planter', -5.3, GY, -4.6, 0); b.put('Gen_Shrub_A', -5.3, GY + .72, -4.6, 0); b.put('Gen_Planter', 5.3, GY, -4.6, 0); b.put('Gen_Shrub_B', 5.3, GY + .72, -4.6, 60);
+      // the queue
+      const q = [[-1.8, -4.9, 'Stand_A', 190], [-.9, -4.4, 'Talk_D', 170], [.3, -4.8, 'Stand_B', 185], [1.3, -4.3, 'Talk_A', 165], [2.2, -4.9, 'Stand_C', 180]];
+      for (const [x, z, p, yaw] of q) b.put('Gen_Person_' + p, x, GY, z, yaw);
+      lamp(b, -7.3, -5.4); lamp(b, 7.3, -5.4);
+      bollards(b, [-6.3, -4.5, -2.7, -0.9, 0.9, 2.7, 4.5, 6.3], -8.7);
       return b.emit(null);
     },
+
+    // ---------------------------------------------------------------- equipment (game mechanic: speakers -> subs -> full PA)
     equip(kit, key, S, level) {
-      const E = h.edges(V.kessel), b = kit.build(key + '_eq' + level, n => S[n] || kit.mats[n]);
-      if (level === 1) for (const x of [-3.1, 2.5]) b.put('Own_SpeakerPA', x, .12, E.z0 - 1.5, 0, { s: 1.7 });
-      if (level === 2) for (const x of [-4.4, 3.8]) b.put('Own_Sub', x, .12, E.z0 - 1.5, 0, { s: 1.5 });
-      if (level === 3) for (const x of [-6.6, 6.0]) b.put('Own_SpeakerPA', x, .12, E.z0 - 1.5, 180, { s: 1.7 });
+      const b = kit.build(key + '_eq' + level, n => S[n] || kit.mats[n]);
+      if (level === 1) for (const x of [-3.9, 3.9]) b.put('Own_SpeakerPA', x, GY, -4.2, 0, { s: 1.5 });
+      if (level === 2) for (const x of [-5.0, 5.0]) b.put('Own_Sub', x, GY, -4.0, 0, { s: 1.35 });
+      if (level === 3) for (const x of [-6.2, 6.2]) b.put('Own_SpeakerPA', x, GY, -3.0, 180, { s: 1.6 });
       return b.emit(null);
     }
   };

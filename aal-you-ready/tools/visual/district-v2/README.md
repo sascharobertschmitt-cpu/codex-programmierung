@@ -91,3 +91,45 @@ Zweck: prüfen, ob deterministische Python-Generatoren (numpy + Pillow, kein Ble
 - **Messung (Headless, Zählwerte):** 14 aktive Meshes, 4864 Dreiecke, 11 Materialien, 4 Lichter (2 global, 2 Punktlichter). Der Draw-Call-Zähler der Engine ist hier nicht belastbar interpretierbar.
 - **Tests:** `test_club_rules.js` 8/8, `test_state.cjs` ok, `test_reference.cjs` ok (Kit nun 119 Module), `node --check` aller `dv3-*.js`/`dvp-proto.js` ok.
 - **Bekannte Schwächen des Prototyps:** Dachmaterial zu blau/flach, Klinker ohne Patina-Makrovariation, Publikums-Silhouetten grob (eckige Torsi), Boden/Beleuchtung noch weit von R1, keine Tür/Vordach/Schornstein, kein Efeu. Kein Gerätetest.
+
+## Kesselhaus V4 — vollständiges Referenz-Lot aus dem Generator-Baukasten (17.12.2026)
+**Status: Owner-Abnahme (visuelle Referenztreue) steht aus. Kein Rollout auf andere Lots.** Ersetzt die Fertigbau-Variante (Revision 1–3) für Lot f08. Nur Venue `kessel` nutzt diesen Pfad; `?legacy=1` stellt die alten generischen Builder wieder her. Spielmechanik (`dv3-state.js`, Zugschleife, HUD, Lot-Stufen-API) unverändert.
+
+### Die fünf freigegebenen Anpassungen aus dem Prototyp-Review
+1. **Klinker:** dunkler, verwittert (Palette gebrannt-rot bis fast schwarz, Stein-zu-Stein-Varianz, Chargen-Drift über `macro`, Regenstreifen `soot`, Salzausblühungen `efflor`, verschmutzter Mörtel). `gen/genlib.py:brick`.
+2. **Fassadenlicht:** keine Waschstreifen und keine Punktlichter mehr. Stattdessen lokale Wandleuchten (`Gen_Lamp_Wall`) mit **Lichtkegel-Decal** an der Wand (`Gen_Cone_Wall`) und weichem Lichtfleck am Boden (`Gen_Pool_Floor`), additiv, ohne zusätzliche Szenenlichter. Globales Budget bleibt bei 3 Lichtern.
+3. **Fenster:** geschichteter Innenraum. Rückwand-Karte aus **einem** Atlas (`GEN_Interior`, 7 Lichtstimmungen: violett/magenta/blau für den Club, amber/warm/foyer für Bar und Foyer, attic für Dachfenster), Seitenlaibung mit passendem Verlauf, **Publikumsschicht** davor (`GEN_Crowd`, Alpha-Cut, Parallaxe im 45°-Blick), Glasscheibe, Tür-Zone mit eigenem warmem Foyer. Jedes Fenster ist unterschiedlich beleuchtet (Mitte violett, links blau, rechts magenta, Seitenwand gedämpft warm).
+4. **Dachfenster:** echtes Loch in der Dachfläche, beleuchteter Schacht (0,95 m) mit Sparren-Karte, aufgekanteter Rahmen mit Anschlussblech, Glas plus dünne Sprossen. Kein flaches orangefarbenes Quad mehr.
+5. **Boden:** große warme Natursteinplatten (`GEN_Slabs`) auf Vorplatz und Gehsteigstreifen, rissiger Beton (`GEN_Concrete`) für das Grundstück, nasser Asphalt (`GEN_Asphalt`, im Baukasten vorhanden, **noch nicht** in der Straße verbaut, siehe offen).
+
+### Gebaut (alles generierte, wiederverwendbare Module, `gen/gen_modules.py`, `gen/genarch.py`, `gen/gentex.py`)
+- **Architektur:** `facade` (jetzt mit frei definierbarem Dachprofil: Giebel, flach, Fronton; Rundbogen-/Rechteck-/Rundfenster, Tür-Zone), `roof_gable`, `canopy` (Pultdach auf Stahlstützen mit Lichterkette), `chimney` (Drehkörper, Klinker, Kragkrone), `roof_vent`, `lamp_street`, `lamp_wall`, `sign_frame`.
+- **Grundstück:** `fence_panel`, `gate_leaf`, `rebar_footing`, `cable_drum`, `pipe_stack`, `traffic_cone`, `puddle`.
+- **Terrasse/Vegetation:** `bistro_table`, `bistro_chair`, `planter`, `shrub` (Blattkarten), `ivy` (Blattkarten, auf jede Wand anwendbar), `person` (stilisierte Statisten ~200–320 Dreiecke, rein synthetisch).
+- **Boden:** `ground_tile`, `curb`, `decal`.
+- Kit jetzt 161 Module (116 Quaternius unverändert + 45 generiert), `kit.bin` 4,2 MB. Reproduzierbar (Pack zweimal byte-identisch, siehe Prüfung unten).
+
+### Aufbau je Stufe (Lot-lokal, Front bei z = −6)
+- **Grundstück (7,6k Dreiecke):** Wellblechzaun auf vier Seiten, zwei offene Torflügel, Fundamente mit Bewehrung, Kabeltrommel, Rohrstapel, Pfützen, Unkraut, Leitkegel, Laternen, Poller.
+- **Bar (10,9k):** eingeschossiger Klinkerbau, Fronton mit Namensschild, Pultvordach, zwei Rundbogenfenster, Stehfalz-Satteldach (First entlang x) mit Dachfenster, Kamin, zwei Aufsätze, Bistro-Terrasse mit Gästen, Pflanzkübel, Gooseneck-Leuchte über dem Schild.
+- **Club (12,9k):** Giebelhalle 12,6 × 9 m mit drei Rundbogenfenstern, Okulus, Namensschild im Giebel, Vordach mit Lichterkette, Seitenwand mit zwei Fensterreihen, Satteldach mit zwei Dachfenstern, Klinkerschornstein (≈ 19 m), zwei Dachaufsätze, Efeu, Pflanzkübel, Warteschlange (5 Statisten).
+- **Ausbaustufen (Spielanforderung, in der Referenz nicht abgebildet):** Lautsprecher, Subs, volle PA am Vorplatz; Strahlen/Laser des Lot-Controllers sind für dieses Lot über `REF.kessel.fx` stark abgeschwächt.
+
+### Änderungen an geteiltem Code (alle Lots betroffen, sonst nur Kesselhaus)
+- `dv3-kit.js`: Materialien werden **bei erster Nutzung** erzeugt; neue Materialarten (unlit-PBR mit Alpha-Test, additiv, per-Material-Reflexion); `GEN_*`-Reflexionswürfel nur an generierten Materialien, nicht szenenweit.
+- `dv3-lots.js`: Schildgröße aus `REF.<lot>.sign` (nur falls gesetzt) und `REF.<lot>.fx`. Andere Lots haben keine solchen Einträge. Pixelvergleich der anderen Lots wurde **nicht** durchgeführt.
+
+### Screenshots (Headless-Chromium/SwiftShader, kein Gerät) in `screenshots/kh4-*.jpg`
+Drei Stufen aus identischer Kamera: `kh4-1-grundstueck-`, `kh4-2-bar-`, `kh4-3-club-` jeweils `spielwinkel` (45°, wie im Spiel) und `referenzwinkel` (alpha −1,97 wie R1), plus `nahaufnahme-eingang`; außerdem `kh4-club-nahaufnahme-fenster`, `kh4-club-nahaufnahme-dach`, `kh4-club-ausbau-1..3`. Die älteren `ref-*`/`proto-*` Bilder gehören zu verworfenen Ständen.
+
+### Messung und Prüfung (Headless, **keine** Gerätewerte)
+- Dreiecke je Stufe (NullEngine, `test_reference.cjs`): plot 7.558 · bar 10.867 · club 12.931 (vorher Fertigbau-Variante 2,5k / 23,0k / 26,9k). Ausrüstung je Stufe 6,2–7,3k (unverändert).
+- Spielszene (Übersicht, Club Stufe 3, Chromium/SwiftShader): 249,6k aktive Dreiecke (vorher 263,5k), 417 aktive Meshes, 313 Materialien, 361 Texturen, 3 Lichter. Draw-Call-Zähler weiterhin nicht belastbar (Mehrfachpass).
+- **Materialien/Texturen (Auftrag 5):** Von 313 Materialien sind in der Übersicht 230 an aktive Meshes gebunden; von 361 Textur-Objekten verweisen nur 151 auf verschiedene Bilddateien (Rest sind Klone). Größte Gruppen: `MI_*` 99 (Pro-Venue-Tönungsklone in `styleFor`), `GEN_*` 29, `Own_*` 18, je Lot ~6 Einzelmaterialien (Schild, Brett, Fahne, Pool, Strahl, Laser, Feldplatte, Ring). 30 verschiedene Shader-Varianten. Die lazy Materialerzeugung hat den Kit-Teil bereinigt; die eigentlichen Hebel liegen in `styleFor` (Tönung per Vertex-Farbe statt Klon) und in den lot-weisen Einzelmaterialien. Das betrifft **alle** Lots und wurde bewusst nicht umgebaut. Die tatsächliche Performancewirkung ist ohne Gerät nicht belegt.
+- Tests: `node tools/test_club_rules.js` 8/8; `test_state.cjs` ok; `test_reference.cjs` ok (Budgetprüfung club ≤ 60k, Generatormodule vorhanden); `node --check` aller `dv3-*.js` ok.
+
+### Abnahme getrennt (nach Auftrag 4)
+**A. Visuelle Referenztreue (Autor-Einschätzung, nicht die Owner-Abnahme):** übereinstimmend: Giebelhalle mit drei Rundbogenfenstern und violettem Innenlicht mit Silhouetten, Okulus, Klinker mit Natursteinkappen, dunkles Stehfalzdach mit Dachfenstern, Schornstein, Vordach mit Lichterkette, Efeu, Warteschlange, Zaun-Grundstück mit Tor, Bar mit Fronton, Terrasse. Abweichend oder fehlend: Treppengiebel (hier Schrägprofil mit Konsolen), Fenstersprossung feiner als R1, Boden nur gerasterte Platten statt unregelmäßiger Steine, nasser Asphalt/Spiegelungen auf der Straße, Schornstein nicht orange angestrahlt, deutlich weniger Pflanzen und Kleindetails, Menschen als stilisierte Figuren, Straße/Nachbar-Lots im alten Stil (harter Übergang am Lot-Rand).
+**B. Technische Qualität:** Tests grün (siehe oben), Pack reproduzierbar, Module wiederverwendbar parametrisiert, keine Boxen als sichtbare Details außer Betonpflanzkübel und Fundamentblöcke (bewusst Betonteile).
+**C. Mobile Performance:** nicht gemessen (kein Gerät). Budget bleibt vorläufig.
+**8-Punkte-Scorecard (Autor, keine Freigabe):** World composition 1 · Architecture 2 · Materials 2 · Lighting 2 · Character identity 1 (nicht neu geprüft) · Game readability 2 · Quality and fit 1 · Interface 1 (nicht neu geprüft) = **12/16**, unter 14/16. Eine gute Scorecard ersetzt keine Freigabe.
