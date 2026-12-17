@@ -1,0 +1,23 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AFTERHOURS · District V2</title>
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#151c28;color:#f3f5f8;font:15px system-ui}canvas{width:100%;height:100%;display:block;touch-action:none}header{position:absolute;top:0;left:0;right:0;padding:16px 18px;background:linear-gradient(#121824dd,transparent);pointer-events:none}h1{font-size:21px;letter-spacing:.13em;margin:0}small{color:#c3ef79;letter-spacing:.22em}footer{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 12px max(16px,env(safe-area-inset-bottom));background:#151c28cc}button{background:#26334a;color:white;border:1px solid #53667c;padding:12px 16px;border-radius:8px;font:inherit;cursor:pointer}#field{min-width:120px;text-align:center}#status{position:absolute;right:16px;top:16px;font-size:12px;max-width:48%;text-align:right;color:#b4c6df}button:disabled{opacity:.5}</style></head>
+<body><canvas id="view"></canvas><header><h1>AFTERHOURS</h1><small>OWN THE NIGHT.</small></header><div id="status">Visual-Lab · lädt…</div><footer><button id="prev" disabled>‹</button><span id="field">01 · Start</span><button id="next" disabled>›</button><button id="reset" disabled>Übersicht</button></footer>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs@7.54.3/babylon.js"></script><script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@7.54.3/babylonjs.loaders.min.js"></script>
+<script>
+(async()=>{const B=BABYLON,canvas=document.querySelector('#view'),status=document.querySelector('#status'),field=document.querySelector('#field');
+const engine=new B.Engine(canvas,true),scene=new B.Scene(engine);scene.clearColor=new B.Color4(.09,.12,.17,1);
+const target=new B.Vector3(0,2.5,0),cam=new B.ArcRotateCamera('overview',-Math.PI/3,0.65,120,target,scene);cam.mode=B.Camera.ORTHOGRAPHIC_CAMERA;cam.attachControl(canvas,true);cam.lowerBetaLimit=.35;cam.upperBetaLimit=1.04;cam.panningSensibility=0;
+function fit(){engine.resize();const ratio=engine.getRenderWidth()/engine.getRenderHeight();const h=ratio<1?94/ratio:94;cam.orthoTop=h/2;cam.orthoBottom=-h/2;cam.orthoLeft=-h*ratio/2;cam.orthoRight=h*ratio/2;}fit();window.addEventListener('resize',fit);
+const hemi=new B.HemisphericLight('sky',new B.Vector3(.2,1,-.2),scene);hemi.intensity=1.15;hemi.groundColor=new B.Color3(.16,.18,.24);
+const sun=new B.DirectionalLight('key',new B.Vector3(-.6,-1,.45),scene);sun.intensity=1.6;sun.diffuse=new B.Color3(1,.86,.72);
+scene.imageProcessingConfiguration.toneMappingEnabled=true;scene.imageProcessingConfiguration.toneMappingType=B.ImageProcessingConfiguration.TONEMAPPING_ACES;scene.imageProcessingConfiguration.exposure=1.25;
+const data=await B.SceneLoader.ImportMeshAsync('','assets/district-v2/','district.gltf',scene);
+const labels=['Start','Warehouse','Bar','Duel','Factory','Event','Club','After','Minigame','Loft','Market','Reset'],tiles=labels.map((_,i)=>data.meshes.find(m=>m.name===`field_${String(i+1).padStart(2,'0')}`));
+if(tiles.some(m=>!m))throw Error('Missing field in imported district');
+let current=0;const marker=B.MeshBuilder.CreateTorus('selection',{diameter:2.5,thickness:.15,tessellation:40},scene);marker.isPickable=false;
+const mat=new B.StandardMaterial('selected',scene);mat.emissiveColor=new B.Color3(.55,1,.12);marker.material=mat;
+function select(i){current=(i+12)%12;const t=tiles[current];t.computeWorldMatrix(true);marker.position.copyFrom(t.getBoundingInfo().boundingBox.centerWorld);marker.position.y=.79;field.textContent=String(current+1).padStart(2,'0')+' · '+labels[current];}
+document.querySelector('#prev').onclick=()=>select(current-1);document.querySelector('#next').onclick=()=>select(current+1);document.querySelector('#reset').onclick=()=>{cam.alpha=-Math.PI/3;cam.beta=.65;fit();};document.querySelectorAll('button').forEach(b=>b.disabled=false);
+scene.onPointerObservable.add(info=>{if(info.type===B.PointerEventTypes.POINTERPICK){const i=tiles.indexOf(info.pickInfo?.pickedMesh);if(i>=0)select(i);}});select(0);
+engine.runRenderLoop(()=>scene.render());status.textContent='Visual-Lab · 12 Testfelder';window.TEST_RESULT={ok:true,fields:tiles.length,meshes:data.meshes.length,mode:'art study, no game state'};
+})().catch(e=>{document.querySelector('#status').textContent='Fehler: '+e.message;window.TEST_RESULT={ok:false,error:String(e)};console.error(e);});
+</script></body></html>

@@ -1,0 +1,166 @@
+{
+  "repo": "tilakpatell/tilakverse-assets",
+  "commit": "85064399bbdacc0e8cc50807179490314bc4ff1c",
+  "source_files": [
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Small_1.gltf",
+      "sha": "37eaa76383487c3ea11ac52d38c24242b917d0c7",
+      "bytes": 27435
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Medium_2_001.gltf",
+      "sha": "392268fe925825bd876bff7904d11ed81dfc671e",
+      "bytes": 25244
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Large_2.gltf",
+      "sha": "ff04cd5b6c1afecbde2cc7b0e54d6132f50962cc",
+      "bytes": 22880
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_2Lane.gltf",
+      "sha": "66f621653d48c9b9f5289e15b3292681561cebcd",
+      "bytes": 6364
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_4WayIntersection.gltf",
+      "sha": "aa1fc83136794e2bc45ec45abc8267753ce76c2e",
+      "bytes": 6432
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Straight_3m.gltf",
+      "sha": "e69c4e095e0374041c753fac9541bd217c711cb8",
+      "bytes": 2586
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Large_2.bin",
+      "sha": "59b7d5a55257302a437e6376d49594b10928d292",
+      "bytes": 3345228
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Medium_2_001.bin",
+      "sha": "28cb721ec67dfc01f4a32f92b740fb01e7ecdde5",
+      "bytes": 2443288
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Small_1.bin",
+      "sha": "c91185b4907e9e8df46beb792ac857488ffdde73",
+      "bytes": 1556100
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Straight_3m.bin",
+      "sha": "b8d3390004bc06ff857652f64184b63bfbe62f45",
+      "bytes": 4296
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_2Lane.bin",
+      "sha": "4aa0dab53d868faf12588a56776542148ddeb102",
+      "bytes": 15912
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_4WayIntersection.bin",
+      "sha": "b25e2ed05080c7c7ded1fbdf178a44991176f994",
+      "bytes": 54360
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Concrete_Asphalt_BaseColor.png",
+      "sha": "6a720a685d937e706a8e1d2d623b70ce6640c8b6",
+      "bytes": 988093
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Concrete_BaseColor.png",
+      "sha": "dbbf8677c55ab7ee038356220c4b95c0b5cfa014",
+      "bytes": 1341594
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Concrete_Normal.png",
+      "sha": "62e2293257bdd91713a87e3b3e3c9d16b328ee09",
+      "bytes": 4416770
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Concrete_ORM.png",
+      "sha": "d0653c08621d747e5e29a86fb8726eba7ac53978",
+      "bytes": 896797
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MarbleFloor_BaseColor.png",
+      "sha": "825db7d51af710ce20922b946b4083bdb2ce9a76",
+      "bytes": 1095714
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MarbleFloor_Normal.png",
+      "sha": "9fee9b2cea292903abd639a4be94647ecde0ca50",
+      "bytes": 1382828
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MarbleFloor_ORM.png",
+      "sha": "b68e373914fedc3b5f5c4bedab175add058b55d6",
+      "bytes": 567860
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MetalConcrete_BaseColor.png",
+      "sha": "2c365c825248feb37897d24fa29f3104f28a29c2",
+      "bytes": 1488628
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MetalConcrete_Normal.png",
+      "sha": "e817464e7283a3d632a00d84a914c649ff50fb72",
+      "bytes": 4815924
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MetalConcrete_ORM.png",
+      "sha": "077e994f98efa6635aa606cc60285907fd0ddefc",
+      "bytes": 1857257
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_RedBrick_BaseColor.png",
+      "sha": "d0fa9686dd6294db4605e87c9d888d860a96eba3",
+      "bytes": 1732063
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_RedBrick_Normal.png",
+      "sha": "efeba9f9fa59bce1b025f709bb5b8100afc8a1c2",
+      "bytes": 7273659
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_RedBrick_ORM.png",
+      "sha": "a0fe375d811d39983077c5e79b740c10307a9815",
+      "bytes": 2346959
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Street_Decals.png",
+      "sha": "03b56befd1966d8628979ab0ec77dc8712d51bd7",
+      "bytes": 2233893
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Trim_BaseColor.png",
+      "sha": "dc75f8a7493d6939d23651413f7e9b789d9f4441",
+      "bytes": 4421593
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Trim_Normal.png",
+      "sha": "3d3432f204b440d93dcfc0acba2767d19cc46835",
+      "bytes": 4104873
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Trim_ORM.png",
+      "sha": "e9bcb9ab7def35efbe674084e83fca600d908ee7",
+      "bytes": 2538116
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_dark_interior.png",
+      "sha": "797d32c56141e9ac260f0933762ee41d6e2e8caa",
+      "bytes": 325090
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_lit_interior_1.png",
+      "sha": "3100e7763a20672ef3abe2fab7f4ed4d6ff853d2",
+      "bytes": 395226
+    },
+    {
+      "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_lit_interior_2.png",
+      "sha": "9530a2cde7975dc24352bee4859390fb4959f2a9",
+      "bytes": 316427
+    }
+  ]
+}
