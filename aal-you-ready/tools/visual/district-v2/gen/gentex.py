@@ -69,7 +69,7 @@ def corrugated(size, seed):
 
 
 # ----------------------------------------------------------------------------------------------- interiors (lit windows)
-KINDS = ['violet', 'magenta', 'blue', 'amber', 'warm', 'foyer', 'attic']
+KINDS = ['violet', 'magenta', 'blue', 'amber', 'warm', 'foyer', 'attic', 'cyan']
 PAL = {  # top / mid / low gradient + light-beam colours + rim light colour. Intensity differs per kind on purpose (differentiated interior light)
     'violet': ((10, 4, 26), (58, 14, 110), (130, 44, 176), [(196, 100, 255), (255, 90, 210), (130, 170, 255)], (214, 140, 255)),
     'magenta': ((20, 4, 20), (96, 14, 80), (190, 48, 128), [(255, 90, 190), (255, 140, 90), (190, 90, 255)], (255, 150, 200)),
@@ -77,7 +77,8 @@ PAL = {  # top / mid / low gradient + light-beam colours + rim light colour. Int
     'amber': ((26, 12, 6), (116, 56, 18), (214, 128, 48), [(255, 196, 96), (255, 150, 60)], (255, 206, 130)),
     'warm': ((20, 12, 8), (74, 42, 22), (136, 84, 42), [(255, 186, 110)], (255, 200, 140)),
     'foyer': ((34, 18, 10), (150, 78, 30), (236, 150, 66), [(255, 214, 140), (255, 170, 80)], (255, 220, 160)),
-    'attic': ((22, 12, 6), (96, 52, 22), (200, 124, 52), [(255, 200, 110)], (255, 210, 140))}
+    'attic': ((22, 12, 6), (96, 52, 22), (200, 124, 52), [(255, 200, 110)], (255, 210, 140)),
+    'cyan': ((4, 12, 16), (10, 46, 58), (32, 100, 110), [(100, 210, 222), (140, 190, 220)], (140, 214, 224))}  # dim teal accent for the industrial lots
 
 
 def interior_card(w, h, kind, seed):
@@ -155,7 +156,7 @@ def interior_card(w, h, kind, seed):
 
 
 def interior_atlas(seed=5):
-    """1024x1024: 4x2 cards of 256x448 (the 7 kinds) + a bottom band of 8 side-wall gradient swatches (128x128) so reveal walls match their card"""
+    """1024x1024: 4x2 cards of 256x448 (the 8 kinds) + a bottom band of 8 side-wall gradient swatches (128x128) so reveal walls match their card"""
     from PIL import Image
     A = Image.new('RGB', (1024, 1024), (0, 0, 0))
     for i, k in enumerate(KINDS):
@@ -313,7 +314,7 @@ def panel(size, seed):
     rng2 = np.random.default_rng(seed + 7)
     yy = (y * 2) % 1.0
     run = smooth(fbm(size, 9, rng2, 3, 0.55, ratio=(1, 6)), 0.55, 0.85) * smooth(yy, 0.0, 0.1) * (1 - smooth(yy, 0.1, 0.35))
-    base = np.array([168, 160, 146], float) / 255
+    base = np.array([180, 164, 140], float) / 255
     col = base[None, None] * (0.86 + 0.22 * fine[..., None]) * (0.84 + 0.3 * mid[..., None])
     col = col * (1 - 0.28 * pore[..., None]) * (1 - 0.5 * joint[..., None]) * (1 - 0.10 * run[..., None])
     col = col + np.array([0.05, 0.02, 0.0])[None, None] * run[..., None]

@@ -30,9 +30,9 @@ def roof_flat(P):
     for sgn in (-1, 1):
         x = sgn * W / 2
         M.box(MAT[pm], min(x, x - sgn * t), max(x, x - sgn * t), y, y + ph, z0, D, 'lrt')
-        M.box(MAT['stone'], x - 0.22 if sgn > 0 else x - 0.04, x + 0.04 if sgn > 0 else x + 0.22, y + ph, y + ph + 0.07, z0, D, 'ltr')
+        M.box(MAT[pm], x - 0.22 if sgn > 0 else x - 0.04, x + 0.04 if sgn > 0 else x + 0.22, y + ph, y + ph + 0.07, z0, D, 'ltr')
     M.box(MAT[pm], -W / 2, W / 2, y, y + ph, D - t, D, 'fkt')
-    M.box(MAT['stone'], -W / 2 - 0.04, W / 2 + 0.04, y + ph, y + ph + 0.07, D - 0.22, D + 0.04, 'fkltr')
+    M.box(MAT[pm], -W / 2 - 0.04, W / 2 + 0.04, y + ph, y + ph + 0.07, D - 0.22, D + 0.04, 'fkltr')
     M.box(MAT[pm], -W / 2, W / 2, y, y + ph * 0.8, z0, z0 + 0.12, 'kt')  # low front kerb behind the facade cornice
     # roof lights: curb + glazing bars + glass + warm lit shaft below
     for l in lights:

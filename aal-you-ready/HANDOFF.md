@@ -138,3 +138,12 @@ Umgesetzt je per Schalter (Details/Tabelle README „Optimierungen nach Freigabe
 - Tests (headless): rules 8/8, test_state ok, test_reference ok (erweitert), `node --check` ok, Pack byte-identisch. Screenshots `screenshots/reaktor/`. Autor-Scorecard 11/16 (<14).
 - **Nicht verifiziert:** Gerät/FPS (B vs. C2), iOS/Android, Vergleich der anderen Lots pixelweise.
 - **Nächste Aktion:** Owner-Abnahme der REAKTOR-23-Bilder; erst danach f01, f02, f05, f07, f09, f11 einzeln. iPhone-Bericht des Teststands weiter erwartet.
+
+
+### Update: REAKTOR 23 Revision 2 + Generatorfehler `facade()` (17 December 2026)
+**Status: umgesetzt, erneute visuelle Abnahme AUSSTEHEND. Keine weiteren Lots umgebaut, keine Spielmechanik-/Produktions-/DB-Änderung.** Details: `tools/visual/district-v2/README.md` („REAKTOR 23 — Revision 2“).
+- **Bugfix:** `facade()` schnitt pro Streifen nur die erste Öffnung aus (`next()`); übereinanderliegende Fenster waren von Wand überdeckt. Behoben, Regressionstest `gen/test_facade.py` (schlägt mit altem Code fehl). **Nebenwirkung auf KESSEL (zu bestätigen):** nur `Gen_Front_Hall3` (Okulus) und `Gen_Side_Hall9` (Seitenfenster) ändern sich, 0,2–0,6 % Pixel; alle übrigen Bestandsmodule inhaltsgleich.
+- REAKTOR 23: Stahl-Rasterfenster, einheitliches Betonraster ohne Stein, wärmerer Beton, warme/cyan Innenlichter, Schilder auf der Dachkante, ein großes Bar-Oberlicht, natürlicherer Boden. Vorher/Nachher ohne HUD in B und C2 unter `screenshots/reaktor/v2-*`.
+- Tests (headless): rules 8/8, test_state ok, test_reference ok, test_facade ok, `node --check` ok. Budget eingehalten (Club 19,0k Dreiecke). Autor-Scorecard 13/16 (<14).
+- **Nicht verifiziert:** Gerät/FPS, iOS/Android; Boden/Vegetation noch schwach.
+- **Nächste Aktion:** Owner-Abnahme von REAKTOR 23 und Bestätigung der KESSEL-Änderung; erst danach weitere Lots.

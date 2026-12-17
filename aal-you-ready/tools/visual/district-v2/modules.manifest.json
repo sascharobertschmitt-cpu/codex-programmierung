@@ -2065,10 +2065,11 @@
     "W": 12.6,
     "eave": 10.8,
     "wall": "panel",
+    "trim": "panel",
     "piers": [
      -6.0,
-     -2.1,
-     2.1,
+     -2.0,
+     2.0,
      6.0
     ],
     "pier_w": 0.6,
@@ -2078,71 +2079,72 @@
     ],
     "openings": [
      {
-      "cx": -4.05,
-      "ow": 3.0,
-      "y0": 0.7,
+      "cx": -4.0,
+      "ow": 3.3,
+      "y0": 0.55,
       "spring": 3.05,
-      "interior": "amber",
+      "interior": "warm",
       "crowd": "club"
      },
      {
-      "cx": 4.05,
-      "ow": 3.0,
-      "y0": 0.7,
+      "cx": 4.0,
+      "ow": 3.3,
+      "y0": 0.55,
       "spring": 3.05,
-      "interior": "warm"
+      "interior": "amber"
      },
      {
-      "cx": -4.05,
-      "ow": 3.0,
-      "y0": 4.3,
+      "cx": -4.0,
+      "ow": 3.3,
+      "y0": 4.15,
       "spring": 6.65,
-      "interior": "blue",
+      "interior": "amber",
       "crowd": "club"
      },
      {
       "cx": 0.0,
-      "ow": 3.0,
-      "y0": 4.3,
+      "ow": 3.3,
+      "y0": 4.15,
       "spring": 6.65,
-      "interior": "warm"
+      "interior": "cyan"
      },
      {
-      "cx": 4.05,
-      "ow": 3.0,
-      "y0": 4.3,
+      "cx": 4.0,
+      "ow": 3.3,
+      "y0": 4.15,
       "spring": 6.65,
-      "interior": "amber",
+      "interior": "warm",
       "crowd": "club"
      },
      {
-      "cx": -4.05,
-      "ow": 3.0,
-      "y0": 7.9,
+      "cx": -4.0,
+      "ow": 3.3,
+      "y0": 7.75,
       "spring": 10.25,
-      "interior": "warm"
+      "interior": "warm",
+      "crowd": "club"
      },
      {
       "cx": 0.0,
-      "ow": 3.0,
-      "y0": 7.9,
+      "ow": 3.3,
+      "y0": 7.75,
       "spring": 10.25,
       "interior": "amber"
      },
      {
-      "cx": 4.05,
-      "ow": 3.0,
-      "y0": 7.9,
+      "cx": 4.0,
+      "ow": 3.3,
+      "y0": 7.75,
       "spring": 10.25,
-      "interior": "blue"
+      "interior": "cyan"
      },
      {
       "cx": 0,
-      "ow": 2.6,
+      "ow": 3.0,
       "y0": 0.0,
-      "spring": 3.0,
+      "spring": 3.05,
       "interior": "amber",
-      "door": 2.4,
+      "door": 2.6,
       "foyer": "foyer"
      }
     ],
@@ -2162,52 +2164,58 @@
     "W": 7.0,
     "eave": 10.8,
     "wall": "panel",
+    "trim": "panel",
+    "piers": [
+     -3.2,
+     3.2
+    ],
+    "pier_w": 0.6,
     "belts": [
      3.6,
      7.2
     ],
     "openings": [
      {
-      "cx": -1.8,
-      "ow": 1.6,
-      "y0": 0.8,
+      "cx": -1.75,
+      "ow": 2.2,
+      "y0": 0.55,
       "spring": 3.05,
       "interior": "warm"
      },
      {
-      "cx": 1.8,
-      "ow": 1.6,
-      "y0": 0.8,
+      "cx": 1.75,
+      "ow": 2.2,
+      "y0": 0.55,
       "spring": 3.05,
       "interior": "amber"
      },
      {
-      "cx": -1.8,
-      "ow": 1.6,
-      "y0": 4.4,
-      "spring": 6.65,
-      "interior": "warm"
-     },
-     {
-      "cx": 1.8,
-      "ow": 1.6,
-      "y0": 4.4,
+      "cx": -1.75,
+      "ow": 2.2,
+      "y0": 4.15,
       "spring": 6.65,
       "interior": "amber"
      },
      {
-      "cx": -1.8,
-      "ow": 1.6,
-      "y0": 8.0,
-      "spring": 10.25,
+      "cx": 1.75,
+      "ow": 2.2,
+      "y0": 4.15,
+      "spring": 6.65,
       "interior": "warm"
      },
      {
-      "cx": 1.8,
-      "ow": 1.6,
-      "y0": 8.0,
+      "cx": -1.75,
+      "ow": 2.2,
+      "y0": 7.75,
       "spring": 10.25,
       "interior": "amber"
+     },
+     {
+      "cx": 1.75,
+      "ow": 2.2,
+      "y0": 7.75,
+      "spring": 10.25,
+      "interior": "cyan"
      }
     ],
     "corbel": {
@@ -2226,35 +2234,38 @@
     "W": 9.6,
     "eave": 4.4,
     "wall": "panel",
+    "trim": "panel",
     "piers": [
      -4.5,
+     -1.7,
+     1.7,
      4.5
     ],
-    "pier_w": 0.6,
+    "pier_w": 0.5,
     "openings": [
      {
       "cx": 0,
-      "ow": 2.2,
+      "ow": 2.4,
       "y0": 0.0,
-      "spring": 2.9,
+      "spring": 3.1,
       "interior": "amber",
-      "door": 2.0,
+      "door": 2.2,
       "foyer": "foyer"
      },
      {
-      "cx": -2.8,
-      "ow": 2.4,
-      "y0": 0.8,
-      "spring": 3.0,
+      "cx": -3.1,
+      "ow": 2.3,
+      "y0": 0.55,
+      "spring": 3.2,
       "interior": "amber",
       "crowd": "bar"
      },
      {
-      "cx": 2.8,
-      "ow": 2.4,
-      "y0": 0.8,
-      "spring": 3.0,
-      "interior": "amber",
+      "cx": 3.1,
+      "ow": 2.3,
+      "y0": 0.55,
+      "spring": 3.2,
+      "interior": "cyan",
       "crowd": "bar"
      }
     ],
@@ -2274,19 +2285,25 @@
     "W": 6.4,
     "eave": 4.4,
     "wall": "panel",
+    "trim": "panel",
+    "piers": [
+     -2.95,
+     2.95
+    ],
+    "pier_w": 0.5,
     "openings": [
      {
-      "cx": -1.6,
-      "ow": 1.4,
-      "y0": 0.9,
-      "spring": 3.0,
+      "cx": -1.5,
+      "ow": 2.0,
+      "y0": 0.55,
+      "spring": 3.2,
       "interior": "warm"
      },
      {
-      "cx": 1.6,
-      "ow": 1.4,
-      "y0": 0.9,
-      "spring": 3.0,
+      "cx": 1.5,
+      "ow": 2.0,
+      "y0": 0.55,
+      "spring": 3.2,
       "interior": "amber"
      }
     ],
@@ -2335,40 +2352,12 @@
     "parapet": 0.35,
     "lights": [
      {
-      "x": -2.4,
-      "z": 2.4,
-      "a": 1.6,
-      "b": 1.2
-     },
-     {
-      "x": -2.4,
-      "z": 4.5,
-      "a": 1.6,
-      "b": 1.2
-     },
-     {
       "x": 0.0,
-      "z": 2.4,
-      "a": 1.6,
-      "b": 1.2
-     },
-     {
-      "x": 0.0,
-      "z": 4.5,
-      "a": 1.6,
-      "b": 1.2
-     },
-     {
-      "x": 2.4,
-      "z": 2.4,
-      "a": 1.6,
-      "b": 1.2
-     },
-     {
-      "x": 2.4,
-      "z": 4.5,
-      "a": 1.6,
-      "b": 1.2
+      "z": 3.1,
+      "a": 5.4,
+      "b": 2.8,
+      "curb": 0.3,
+      "depth": 1.4
      }
     ]
    }
@@ -2443,6 +2432,16 @@
    "name": "Gen_Rubble",
    "gen": "rubble",
    "params": {}
+  },
+  {
+   "name": "Gen_Chimney_Concrete",
+   "gen": "chimney",
+   "params": {
+    "h": 10.5,
+    "r0": 0.78,
+    "r1": 0.6,
+    "trim": "panel"
+   }
   }
  ]
 }

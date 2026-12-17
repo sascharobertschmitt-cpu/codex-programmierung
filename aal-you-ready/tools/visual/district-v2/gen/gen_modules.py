@@ -10,6 +10,7 @@ import numpy as np
 from genlib import Mesh, V, brick, sandstone, roof_seam, to_img
 import gentex
 
+TRIM = 'stone'   # material of the trim elements of facade() (surrounds, belts, coping, plinth); facade(P) sets it from P['trim'] for the duration of the call
 MAT = {'brick': 'GEN_Brick', 'stone': 'GEN_Stone', 'roof': 'GEN_RoofSeam', 'steel': 'GEN_Steel', 'glass': 'GEN_Glass', 'paving': 'GEN_Slabs',
        'asphalt': 'GEN_Asphalt', 'concrete': 'GEN_Concrete', 'corr': 'GEN_Corrugated', 'interior': 'GEN_Interior', 'crowd': 'GEN_Crowd',
        'panel': 'GEN_Panel', 'warm_glow': 'GEN_GlowWarm', 'violet_glow': 'GEN_GlowViolet', 'foliage': 'GEN_Foliage', 'wood': 'GEN_Wood', 'sign': 'GEN_SignGold'}
@@ -161,10 +162,10 @@ def stone_surround(M, op):
             t1 = 2 * math.pi * (i + 0.96) / nb
             ri, ro, p = op.r, op.r + 0.24, 0.07
             pts = lambda t, r, z: V(op.cx + r * math.cos(t), op.cy + r * math.sin(t), z)
-            M.quad(MAT['stone'], pts(t0, ri, -p), pts(t1, ri, -p), pts(t1, ro, -p), pts(t0, ro, -p), V(0, 0, -1))
-            M.quad(MAT['stone'], pts(t0, ro, -p), pts(t1, ro, -p), pts(t1, ro, 0), pts(t0, ro, 0), V(math.cos((t0 + t1) / 2), math.sin((t0 + t1) / 2), 0))
-            M.quad(MAT['stone'], pts(t0, ri, -p), pts(t0, ro, -p), pts(t0, ro, 0), pts(t0, ri, 0), V(math.sin(t0), -math.cos(t0), 0))
-            M.quad(MAT['stone'], pts(t1, ri, -p), pts(t1, ro, -p), pts(t1, ro, 0), pts(t1, ri, 0), V(-math.sin(t1), math.cos(t1), 0))
+            M.quad(MAT[TRIM], pts(t0, ri, -p), pts(t1, ri, -p), pts(t1, ro, -p), pts(t0, ro, -p), V(0, 0, -1))
+            M.quad(MAT[TRIM], pts(t0, ro, -p), pts(t1, ro, -p), pts(t1, ro, 0), pts(t0, ro, 0), V(math.cos((t0 + t1) / 2), math.sin((t0 + t1) / 2), 0))
+            M.quad(MAT[TRIM], pts(t0, ri, -p), pts(t0, ro, -p), pts(t0, ro, 0), pts(t0, ri, 0), V(math.sin(t0), -math.cos(t0), 0))
+            M.quad(MAT[TRIM], pts(t1, ri, -p), pts(t1, ro, -p), pts(t1, ro, 0), pts(t1, ri, 0), V(-math.sin(t1), math.cos(t1), 0))
         return
     if op.rise > 0:
         a0 = math.atan2(op.sp - op.ccy, -op.c)
@@ -180,19 +181,19 @@ def stone_surround(M, op):
             ri, ro = op.R, op.R + tr
             pts = lambda t, r, z: V(op.cx + r * math.cos(t), op.ccy + r * math.sin(t), z)
             tm = (t0 + t1) / 2
-            M.quad(MAT['stone'], pts(t0, ri, -p), pts(t1, ri, -p), pts(t1, ro, -p), pts(t0, ro, -p), V(0, 0, -1))
-            M.quad(MAT['stone'], pts(t0, ro, -p), pts(t1, ro, -p), pts(t1, ro, 0), pts(t0, ro, 0), V(math.cos(tm), math.sin(tm), 0))
-            M.quad(MAT['stone'], pts(t0, ri, -p), pts(t0, ro, -p), pts(t0, ro, 0), pts(t0, ri, 0), V(-math.sin(t0), math.cos(t0), 0) * (1 if a0 > a1 else -1))
-            M.quad(MAT['stone'], pts(t1, ri, -p), pts(t1, ro, -p), pts(t1, ro, 0), pts(t1, ri, 0), V(math.sin(t1), -math.cos(t1), 0) * (1 if a0 > a1 else -1))
-            M.quad(MAT['stone'], pts(t0, ri, -p), pts(t1, ri, -p), pts(t1, ri, 0), pts(t0, ri, 0), V(-math.cos(tm), -math.sin(tm), 0))
+            M.quad(MAT[TRIM], pts(t0, ri, -p), pts(t1, ri, -p), pts(t1, ro, -p), pts(t0, ro, -p), V(0, 0, -1))
+            M.quad(MAT[TRIM], pts(t0, ro, -p), pts(t1, ro, -p), pts(t1, ro, 0), pts(t0, ro, 0), V(math.cos(tm), math.sin(tm), 0))
+            M.quad(MAT[TRIM], pts(t0, ri, -p), pts(t0, ro, -p), pts(t0, ro, 0), pts(t0, ri, 0), V(-math.sin(t0), math.cos(t0), 0) * (1 if a0 > a1 else -1))
+            M.quad(MAT[TRIM], pts(t1, ri, -p), pts(t1, ro, -p), pts(t1, ro, 0), pts(t1, ri, 0), V(math.sin(t1), -math.cos(t1), 0) * (1 if a0 > a1 else -1))
+            M.quad(MAT[TRIM], pts(t0, ri, -p), pts(t1, ri, -p), pts(t1, ri, 0), pts(t0, ri, 0), V(-math.cos(tm), -math.sin(tm), 0))
         # impost blocks where the arch springs from the jambs
         for sgn in (-1, 1):
             xx = op.cx + sgn * op.c
-            vbox(M, 'stone', xx + sgn * 0.09, op.sp - 0.26, op.sp + 0.02, 0.34, -0.10, 0.0, 0.025)
+            vbox(M, TRIM, xx + sgn * 0.09, op.sp - 0.26, op.sp + 0.02, 0.34, -0.10, 0.0, 0.025)
     else:
-        sweep(M, 'stone', (op.cx - op.c - 0.14, op.sp), (op.cx + op.c + 0.14, op.sp), [(0, 0.0), (0, -0.09), (0.30, -0.09), (0.34, -0.05), (0.34, 0.0)])
+        sweep(M, TRIM, (op.cx - op.c - 0.14, op.sp), (op.cx + op.c + 0.14, op.sp), [(0, 0.0), (0, -0.09), (0.30, -0.09), (0.34, -0.05), (0.34, 0.0)])
     # sill
-    sweep(M, 'stone', (op.cx - op.c - 0.12, op.y0 - 0.14), (op.cx + op.c + 0.12, op.y0 - 0.14), [(0, 0.0), (0, -0.17), (0.11, -0.17), (0.14, -0.14), (0.14, 0.0)])
+    sweep(M, TRIM, (op.cx - op.c - 0.12, op.y0 - 0.14), (op.cx + op.c + 0.12, op.y0 - 0.14), [(0, 0.0), (0, -0.17), (0.11, -0.17), (0.14, -0.14), (0.14, 0.0)])
 
 
 def clip_poly(poly, y, below):
@@ -299,20 +300,30 @@ def corbel_line(M, p0, p1, courses=3, h=0.085, prot0=0.16, step=0.05, coping_w=0
     for k in range(courses):
         pr = prot0 - step * k
         sweep(M, mat, p0, p1, [(-(k + 1) * h, 0.0), (-(k + 1) * h, -pr), (-k * h, -pr), (-k * h, 0.0)])
-    sweep(M, 'stone', p0, p1, [(0.0, coping_back), (0.0, -coping_w), (0.075, -coping_w + 0.03), (0.095, -coping_w + 0.075), (0.095, coping_back)])
+    sweep(M, TRIM, p0, p1, [(0.0, coping_back), (0.0, -coping_w), (0.075, -coping_w + 0.03), (0.095, -coping_w + 0.075), (0.095, coping_back)])
 
 
 def pilaster(M, cx, ytop, w=0.8, base_h=0.75, cap_h=0.62):
-    vbox(M, 'stone', cx, 0.0, base_h * 0.82, w + 0.18, -0.30, 0.2, 0.03)
-    vbox(M, 'stone', cx, base_h * 0.82, base_h, w + 0.09, -0.27, 0.2, 0.025)
+    vbox(M, TRIM, cx, 0.0, base_h * 0.82, w + 0.18, -0.30, 0.2, 0.03)
+    vbox(M, TRIM, cx, base_h * 0.82, base_h, w + 0.09, -0.27, 0.2, 0.025)
     vbox(M, 'brick', cx, base_h, ytop - cap_h, w, -0.22, 0.2, 0.025)
-    vbox(M, 'stone', cx, ytop - cap_h, ytop - cap_h * 0.62, w + 0.08, -0.25, 0.2, 0.02)
-    vbox(M, 'stone', cx, ytop - cap_h * 0.62, ytop - cap_h * 0.30, w + 0.17, -0.30, 0.2, 0.02)
-    vbox(M, 'stone', cx, ytop - cap_h * 0.30, ytop, w + 0.26, -0.35, 0.2, 0.025)
+    vbox(M, TRIM, cx, ytop - cap_h, ytop - cap_h * 0.62, w + 0.08, -0.25, 0.2, 0.02)
+    vbox(M, TRIM, cx, ytop - cap_h * 0.62, ytop - cap_h * 0.30, w + 0.17, -0.30, 0.2, 0.02)
+    vbox(M, TRIM, cx, ytop - cap_h * 0.30, ytop, w + 0.26, -0.35, 0.2, 0.025)
 
 
 def facade(P):
-    """brick facade module. top edge = `profile` [(x, y), ...] (gable, flat or pediment) or the legacy W/eave/pitch pair."""
+    """brick facade module. top edge = `profile` [(x, y), ...] (gable, flat or pediment) or the legacy W/eave/pitch pair.
+    P['wall'] = wall material key, P['trim'] = material key of the trim (default 'stone'; 'panel' gives a uniform concrete frame)."""
+    global TRIM
+    prev, TRIM = TRIM, P.get('trim', 'stone')
+    try:
+        return _facade(P)
+    finally:
+        TRIM = prev
+
+
+def _facade(P):
     M = Mesh(UVS)
     W = P['W']
     eave = P['eave']
@@ -341,11 +352,13 @@ def facade(P):
     B = MAT[P.get('wall', 'brick')]
     for x0, x1 in zip(xs[:-1], xs[1:]):
         xm = (x0 + x1) / 2
-        hit = next((o for o in ops if o.contains(xm)), None)
-        if hit is None:
-            segs = [((0.0, top(x0)), (0.0, top(x1)))]
-        else:
-            segs = [((0.0, hit.bottom(x0)), (0.0, hit.bottom(x1))), ((hit.top(x0), top(x0)), (hit.top(x1), top(x1)))]
+        # every opening that spans this x range cuts the wall (stacked windows on several floors at the same x); wall pieces fill the gaps in between
+        hits = sorted((o for o in ops if o.contains(xm)), key=lambda o: o.bottom(xm))
+        segs, lo0, lo1 = [], 0.0, 0.0
+        for o in hits:
+            segs.append(((lo0, o.bottom(x0)), (lo1, o.bottom(x1))))
+            lo0, lo1 = max(lo0, o.top(x0)), max(lo1, o.top(x1))
+        segs.append(((lo0, top(x0)), (lo1, top(x1))))
         for (a0, b0), (a1, b1) in segs:
             if (b0 - a0) < 1e-4 and (b1 - a1) < 1e-4:
                 continue
@@ -354,7 +367,7 @@ def facade(P):
     x = -W / 2
     for a, b in cut + [(W / 2, W / 2)]:
         if a - x > 0.3:
-            sweep(M, 'stone', (x, 0), (a, 0), [(0, 0.0), (0, -0.08), (0.56, -0.08), (0.62, -0.03), (0.62, 0.0)])
+            sweep(M, TRIM, (x, 0), (a, 0), [(0, 0.0), (0, -0.08), (0.56, -0.08), (0.62, -0.03), (0.62, 0.0)])
         x = max(x, b)
     for o in ops:
         reveal(M, o, 0.0, T, B)
@@ -365,7 +378,7 @@ def facade(P):
     pw_ = P.get('pier_w', 0.6)
     for px in P.get('piers', []):  # plain structural piers of the wall material, proud of the facade, on a stone footing
         vbox(M, P.get('wall', 'brick'), px, 0.0, top(px), pw_, -0.17, 0.2, 0.02)
-        vbox(M, 'stone', px, 0.0, 0.45, pw_ + 0.1, -0.21, 0.2, 0.03)
+        vbox(M, TRIM, px, 0.0, 0.45, pw_ + 0.1, -0.21, 0.2, 0.03)
     # cornice / rake along every profile segment (stepped brick corbel under a stone coping)
     cb = dict(P.get('corbel', {}))
     if 'wall' in P:
@@ -376,9 +389,9 @@ def facade(P):
         corbel_line(M, (xa + ea, ya), (xb + eb, yb), **cb)
     if P.get('finial', len(prof) == 3 and P.get('pitch')):
         ym = max(p[1] for p in prof)
-        vbox(M, 'stone', 0.0, ym - 0.05, ym + 0.42, 0.34, -0.12, 0.4, 0.04)
+        vbox(M, TRIM, 0.0, ym - 0.05, ym + 0.42, 0.34, -0.12, 0.4, 0.04)
     for by in ([P['belt']] if P.get('belt') else []) + list(P.get('belts', [])):
-        sweep(M, 'stone', (-W / 2, by), (W / 2, by), [(-0.06, 0.0), (-0.06, -0.10), (0.06, -0.10), (0.09, -0.07), (0.09, 0.0)])
+        sweep(M, TRIM, (-W / 2, by), (W / 2, by), [(-0.06, 0.0), (-0.06, -0.10), (0.06, -0.10), (0.09, -0.07), (0.09, 0.0)])
     return M
 
 

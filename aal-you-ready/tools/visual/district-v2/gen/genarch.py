@@ -89,7 +89,7 @@ def chimney(P):
     M = Mesh(UVS)
     h, r0, r1 = P['h'], P['r0'], P['r1']
     seg = P.get('seg', 20)
-    B, St = MAT['brick'], MAT['stone']
+    B, St = MAT['brick'], MAT[P.get('trim', 'stone')]
     base_h = P.get('base_h', 1.4)
     # square base shoulder (brick) rising out of the roof into the round shaft
     M.box(B, -r0 * 1.15, r0 * 1.15, 0, base_h, -r0 * 1.15, r0 * 1.15, 'fkltr')

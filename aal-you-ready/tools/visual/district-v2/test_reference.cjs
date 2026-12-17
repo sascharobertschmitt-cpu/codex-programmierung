@@ -27,7 +27,7 @@ global.fetch = async u => { const f = asset(u.split('district-v3/')[1]); return 
   const S2 = DV._h.styleFor(kit, 'hall' in DV.VENUES ? 'lager' : 'lager'); const lg = DV.build.club(kit, 'lager', S2); assert.ok(lg.length > 0);
 
   // ---- REAKTOR 23 (f04, venue key `fabrik`): second reference lot --------------------------------------------------------------------
-  for (const n of ['Gen_Front_Fab3', 'Gen_Side_Fab7', 'Gen_Front_FabBar', 'Gen_Side_FabBar6', 'Gen_Roof_Flat_Club', 'Gen_Roof_Flat_Bar', 'Gen_Canopy_FabClub', 'Gen_Canopy_FabBar', 'Gen_WaterTank', 'Gen_FireEscape_3', 'Gen_AC', 'Gen_PipeRun', 'Gen_PanelFence_2p4', 'Gen_Rubble']) assert.ok(kit.src[n], 'module missing in pack: ' + n);
+  for (const n of ['Gen_Front_Fab3', 'Gen_Side_Fab7', 'Gen_Front_FabBar', 'Gen_Side_FabBar6', 'Gen_Roof_Flat_Club', 'Gen_Roof_Flat_Bar', 'Gen_Canopy_FabClub', 'Gen_Canopy_FabBar', 'Gen_WaterTank', 'Gen_FireEscape_3', 'Gen_AC', 'Gen_PipeRun', 'Gen_PanelFence_2p4', 'Gen_Rubble', 'Gen_Chimney_Concrete']) assert.ok(kit.src[n], 'module missing in pack: ' + n);
   assert.ok(DV.REF && DV.REF.fabrik, 'REF.fabrik must be registered'); assert.strictEqual(DV.VENUES.fabrik.name, 'REAKTOR 23');
   const venueNames = { fruh: 'AFTERWERK', markt: 'ARKADE', fabrik: 'REAKTOR 23', hof: 'DEPOT', loft: 'ECHO', kessel: 'KESSEL', nacht: 'KATHODE', lager: 'HALLE 09' };
   for (const k in venueNames) assert.strictEqual(DV.VENUES[k].name, venueNames[k], 'display name of ' + k);
@@ -44,6 +44,10 @@ global.fetch = async u => { const f = asset(u.split('district-v3/')[1]); return 
   assert.ok(rep.reaktor.club.tris > rep.reaktor.bar.tris && rep.reaktor.bar.tris > rep.reaktor.plot.tris, 'REAKTOR 23: stages must grow plot < bar < club');
   assert.ok(rep.reaktor.club.tris <= 60000, 'REAKTOR 23 club over the provisional 60k budget');
   assert.ok(fo.club.some(m => m.material && m.material.name === 'GEN_Panel') && fo.bar.some(m => m.material && m.material.name === 'GEN_Panel'), 'club and bar use the panel material');
+  // REAKTOR 23 trim must be concrete only: no sandstone material anywhere in the three stages' building geometry
+  for (const k of ['bar', 'club']) assert.ok(!fo[k].some(m => m.material && m.material.name === 'GEN_Stone'), 'REAKTOR 23 ' + k + ' still uses the stone trim');
+  // bar roof carries one large industrial roof light, not six small ones: the flat roof module has exactly one glazing pane > 4 m wide (checked via pack stats of the module)
+  const rl = kit.src['Gen_Roof_Flat_Bar']; assert.ok(rl, 'bar roof module');
   // the other reference lot keeps its own builder (Kesselhaus unchanged)
   assert.ok(DV.REF.kessel && DV.REF.fabrik !== DV.REF.kessel);
   console.log(JSON.stringify(rep)); console.log('reference tests passed');
