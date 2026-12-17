@@ -35,7 +35,8 @@
   /* ---------- per-venue materials (clones sharing the kit textures) ---------- */
   function styleFor(kit, key) {
     const v = VENUES[key], sc = kit.scene, M = kit.mats, tint = v.brick, out = {};
-    const tintMat = (n, mul) => { const m = M[n].clone(n + '_' + key); if (m.albedoColor) m.albedoColor = new B.Color3(mul[0], mul[1], mul[2]); out[n] = m; return m; };
+    const CONS = DV.FLAGS.on('mats'); // consolidated: the tint is a vertex colour on ONE shared clone per base material (instead of one clone per venue); ?off=mats restores per-venue clones
+    const tintMat = (n, mul) => { if (CONS) { out[n] = kit.tint(M[n], mul); return out[n]; } const m = M[n].clone(n + '_' + key); if (m.albedoColor) m.albedoColor = new B.Color3(mul[0], mul[1], mul[2]); out[n] = m; return m; };
     tintMat('MI_RedBrick', tint); tintMat('MI_RedBrick_Pale', tint); tintMat('MI_Trim', [tint[0] * 1.05, tint[1] * 1.05, tint[2] * 1.05]);
     tintMat('MI_Trim_MetalConcrete', [tint[0] * .9 + .1, tint[1] * .9 + .1, tint[2] * .9 + .1]);
     // night: windows are lit by stage (set via setLit); interiors glow warm, glass is dark with a tinted reflection
@@ -44,7 +45,7 @@
     out.__lit = lvl => { const k = [0.0, 0.5, 0.8][lvl] || 0; for (const f of fis) { f.emissiveColor = C3(1.0 * k, 0.74 * k, 0.44 * k); f.albedoColor = C3(.2 + .4 * k, .2 + .36 * k, .22 + .3 * k); } };
     out.__lit(0);
     for (const n of ['MI_Trim_Dark', 'MI_Trim_Green', 'MI_Concrete', 'MI_Glass', 'MI_InteriorWall', 'MI_Ornaments']) out[n] = M[n];
-    const roof = M.MI_Concrete.clone('MI_Asphalt_roof_' + key); roof.albedoColor = new B.Color3(.4, .39, .42); out.MI_Asphalt = roof; // gravel roofs read lighter than the road
+    if (CONS) out.MI_Asphalt = kit.tint(M.MI_Concrete, [.4, .39, .42]); else { const roof = M.MI_Concrete.clone('MI_Asphalt_roof_' + key); roof.albedoColor = new B.Color3(.4, .39, .42); out.MI_Asphalt = roof; } // gravel roofs read lighter than the road
     out.accent = H(v.accent); return out;
   }
   function plainMat(kit, name, hex, o) { return (o && o.metal > .4) ? kit.metal(hex) : kit.matte(hex); } // procedural fittings -> shared vertex-coloured materials

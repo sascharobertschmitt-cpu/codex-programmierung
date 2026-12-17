@@ -7,6 +7,9 @@
   'use strict';
   const B = G.BABYLON;
   const D2R = Math.PI / 180;
+  // Global look changes are individually switchable and revertable: ?off=mats,wet,walk,light,veg (comma list) restores the previous behaviour of each.
+  const OFF = new Set(((typeof location !== 'undefined' && new URLSearchParams(location.search).get('off')) || '').split(',').filter(Boolean));
+  (G.DV3 = G.DV3 || {}).FLAGS = { off: OFF, on: k => !OFF.has(k) };
 
   function Kit(scene, base) { this.scene = scene; this.base = base; this.src = {}; this.mats = {}; this.stats = { modules: 0, tris: 0, bytes: 0, textures: 0 }; this.aniso = 4; initProc(this); }
   function initProc(kit) { // shared materials for procedural fittings: vertex-coloured PBR (matte/metal) and an unlit glow material
@@ -67,7 +70,11 @@
   Kit.prototype.build = function (name, styleFor) { return new Build(this, name, styleFor); };
   function Build(kit, name, styleFor) { this.kit = kit; this.name = name; this.styleFor = styleFor || (n => kit.mats[n]); this.groups = new Map(); this.tris = 0; this.count = 0; }
   // place module `n` at x,y,z with yaw in degrees, optional uniform/xyz scale, optional per-placement material override map {MI_x: Material}
+  // tint descriptor: {__t:1, base: Material, c:[r,g,b]} -> ONE shared vertex-coloured clone of `base` per base material; the venue tint is baked as (linear) vertex colour
+  Kit.prototype.tint = function (base, c) { return { __t: 1, base, c }; };
+  Kit.prototype.vcMat = function (base) { const k = (this._vc = this._vc || new Map()); let m = k.get(base); if (!m) { m = base.clone(base.name + '_vc'); k.set(base, m); } return m; };
   Build.prototype._add = function (mat, vd) { // resolve procedural descriptors to shared vertex-coloured materials
+    if (mat && mat.__t) { const n = vd.positions.length / 3, col = new Array(n * 4), l = { r: mat.c[0], g: mat.c[1], b: mat.c[2] }; /* PBR converts vertex colours to linear itself, so the raw (gamma) tint equals albedoColor */ for (let i = 0; i < n; i++) { col[i * 4] = l.r; col[i * 4 + 1] = l.g; col[i * 4 + 2] = l.b; col[i * 4 + 3] = 1; } vd.colors = col; mat = this.kit.vcMat(mat.base); }
     if (mat && mat.__d) { const n = vd.positions.length / 3, col = new Array(n * 4); for (let i = 0; i < n; i++) { col[i * 4] = mat.c[0]; col[i * 4 + 1] = mat.c[1]; col[i * 4 + 2] = mat.c[2]; col[i * 4 + 3] = 1; } vd.colors = col; mat = mat.glow ? this.kit.procGlow : mat.metal ? this.kit.procMetal : this.kit.procMatte; }
     let g = this.groups.get(mat); if (!g) { g = []; this.groups.set(mat, g); } g.push(vd);
   };
