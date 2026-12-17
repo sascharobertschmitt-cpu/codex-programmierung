@@ -433,6 +433,83 @@ def puddle(P):
 from genpeople import person  # noqa: E402  (v2 generator lives in genpeople.py)
 
 
+def tree(P):
+    """street tree: tapered trunk, a few branches and a crown of leaf-card clusters with outward (soft) normals. h = total height, rc = crown radius, ht = clear trunk height.
+    No two seeds look alike; the crown stays above head height so it never hides the pavement."""
+    M = Mesh(UVS)
+    h, rc, ht = P.get('h', 5.2), P.get('rc', 1.5), P.get('ht', 2.2)
+    rng = np.random.default_rng(P.get('seed', 21))
+    W, F = MAT['wood'], MAT['foliage']
+    lean = (rng.uniform(-.12, .12), rng.uniform(-.12, .12))
+    top = V(lean[0] * ht, ht, lean[1] * ht)
+    prof = [(0.17, 0.0), (0.13, 0.25), (0.095, ht * 0.6), (0.075, ht)]
+    for i in range(len(prof) - 1):
+        (r0, y0), (r1, y1) = prof[i], prof[i + 1]
+        k0, k1 = y0 / ht, y1 / ht
+        rod(M, W, (lean[0] * y0 * k0, y0, lean[1] * y0 * k0), (lean[0] * y1 * k1, y1, lean[1] * y1 * k1), (r0 + r1) / 2, 8)
+    cy = ht + (h - ht) * 0.5
+    centres = []
+    for i in range(P.get('clusters', 7)):
+        a = 2 * math.pi * i / P.get('clusters', 7) + rng.uniform(-.4, .4)
+        rr = rc * rng.uniform(0.35, 0.75) if i else 0.0
+        c = V(top[0] + rr * math.cos(a), cy + rng.uniform(-0.45, 0.55) * (h - ht) * 0.5, top[2] + rr * math.sin(a))
+        centres.append(c)
+        rod(M, W, top, c, 0.045, 6)
+    for c in centres:
+        for j in range(P.get('cards', 36)):
+            d = V(*rng.normal(0, 1, 3))
+            d[1] = abs(d[1]) * 0.8 + 0.05
+            d /= np.linalg.norm(d)
+            q = c + d * rc * rng.uniform(0.3, 0.6) * V(1.0, 0.85, 1.0)
+            out = q - V(top[0], cy - 0.3, top[2])
+            out /= np.linalg.norm(out)
+            ax = np.cross(out, V(0, 1, 0))
+            if np.linalg.norm(ax) < 1e-3:
+                ax = V(1, 0, 0)
+            ax /= np.linalg.norm(ax)
+            ay = np.cross(ax, out)
+            ang = rng.uniform(0, 2 * math.pi)
+            ex, ey = ax * math.cos(ang) + ay * math.sin(ang), -ax * math.sin(ang) + ay * math.cos(ang)
+            sz = rng.uniform(0.5, 0.78)
+            u0 = 0.0 if rng.integers(0, 2) == 0 else 0.5
+            A, B_, C_, D_ = q - ex * sz * .5 - ey * sz * .5, q + ex * sz * .5 - ey * sz * .5, q + ex * sz * .5 + ey * sz * .5, q - ex * sz * .5 + ey * sz * .5
+            M.quad(F, A, B_, C_, D_, out, ((u0, .5), (u0 + .5, .5), (u0 + .5, 0), (u0, 0)), (out, out, out, out))
+    return M
+
+
+def tuft(P):
+    """grass / weed tuft for pavement joints and plot edges: crossed blade cards, r = radius, n = clumps"""
+    M = Mesh(UVS)
+    rng = np.random.default_rng(P.get('seed', 31))
+    F = MAT['foliage']
+    r = P.get('r', 0.25)
+    for i in range(P.get('n', 5)):
+        a, rr = rng.uniform(0, 2 * math.pi), r * math.sqrt(rng.uniform(0, 1))
+        x, z, s = rr * math.cos(a), rr * math.sin(a), rng.uniform(0.18, 0.34)
+        yaw = rng.uniform(0, math.pi)
+        for dy in (0, math.pi / 2):
+            ex = V(math.cos(yaw + dy), 0, math.sin(yaw + dy))
+            lean = V(math.sin(yaw) * .08, 0, -math.cos(yaw) * .08)
+            M.quad(F, V(x, 0, z) - ex * s * .5, V(x, 0, z) + ex * s * .5, V(x, s * 1.4, z) + ex * s * .5 + lean, V(x, s * 1.4, z) - ex * s * .5 + lean, V(0, 0, 1),
+                   ((0, 1), (.5, 1), (.5, .5), (0, .5)), (V(0, 1, 0),) * 4)
+    return M
+
+
+def tree_pit(P):
+    """square tree pit: dark steel frame, soil and a loose grate, flush with the pavement; w = side"""
+    M = Mesh(UVS)
+    w = P.get('w', 1.1)
+    S = MAT['steel']
+    M.box(S, -w / 2, w / 2, 0.0, 0.035, -w / 2, -w / 2 + 0.07, 'fktlr')
+    M.box(S, -w / 2, w / 2, 0.0, 0.035, w / 2 - 0.07, w / 2, 'fktlr')
+    M.box(S, -w / 2, -w / 2 + 0.07, 0.0, 0.035, -w / 2, w / 2, 'fktbr')
+    M.box(S, w / 2 - 0.07, w / 2, 0.0, 0.035, -w / 2, w / 2, 'fktbl')
+    M.quad('GEN_Soil', V(-w / 2 + .07, 0.02, -w / 2 + .07), V(w / 2 - .07, 0.02, -w / 2 + .07), V(w / 2 - .07, 0.02, w / 2 - .07), V(-w / 2 + .07, 0.02, w / 2 - .07), V(0, 1, 0))
+    for k in (-1, 0, 1):
+        M.box(S, -w / 2 + .1, w / 2 - .1, 0.02, 0.045, k * w * .22 - .02, k * w * .22 + .02, 'fktlr')
+    return M
+
+
 GENS = {'person': person, 'roof_vent': roof_vent, 'puddle': puddle, 'canopy': canopy, 'chimney': chimney, 'lamp_street': lamp_street, 'lamp_wall': lamp_wall, 'fence_panel': fence_panel, 'gate_leaf': gate_leaf,
         'cable_drum': cable_drum, 'pipe_stack': pipe_stack, 'rebar_footing': rebar_footing, 'traffic_cone': traffic_cone, 'bistro_table': bistro_table,
-        'bistro_chair': bistro_chair, 'planter': planter, 'shrub': shrub, 'ivy': ivy, 'ground_tile': ground_tile, 'curb': curb, 'decal': decal, 'sign_frame': sign_frame}
+        'bistro_chair': bistro_chair, 'planter': planter, 'shrub': shrub, 'ivy': ivy, 'ground_tile': ground_tile, 'curb': curb, 'decal': decal, 'sign_frame': sign_frame, 'tree': tree, 'tuft': tuft, 'tree_pit': tree_pit}

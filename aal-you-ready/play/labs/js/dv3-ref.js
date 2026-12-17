@@ -101,6 +101,10 @@
       // ivy at the corners (reusable strips), planters with shrubs
       b.put('Gen_Ivy_Tall', -6.0, .2, FZ - .38, 0); b.put('Gen_Ivy_Tall', 6.0, .2, FZ - .38, 0, { sx: -1 }); b.put('Gen_Ivy_Low', -6.34, .2, FZ + 1.0, LW);
       b.put('Gen_Planter', -5.3, GY, -4.6, 0); b.put('Gen_Shrub_A', -5.3, GY + .72, -4.6, 0); b.put('Gen_Planter', 5.3, GY, -4.6, 0); b.put('Gen_Shrub_B', 5.3, GY + .72, -4.6, 60);
+      if (DV.FLAGS.on('veg')) { // low planting along the west wall and in front of the plinth
+        for (const [x, z, k, yw] of [[-7.2, FZ + 2.3, 'C', 10], [-7.1, FZ + 5.0, 'D', 60], [-7.25, FZ + 7.6, 'C', 120], [7.2, FZ + 3.0, 'D', 0], [7.2, FZ + 6.2, 'C', 80]]) b.put('Gen_Shrub_' + k, x, GY, z, yw);
+        for (const [x, z, yw] of [[-6.9, FZ + .4, 20], [-6.95, FZ + 3.9, 200], [-6.8, FZ + 6.3, 70], [6.9, FZ + 1.4, 120], [-4.3, FZ - .55, 10], [4.4, FZ - .5, 90]]) b.put('Gen_Tuft_B', x, GY, z, yw);
+      }
       // the queue
       const q = [[-2.3, -4.9, 'Stand_A', 190], [-1.4, -4.5, 'Talk_D', 165], [-.5, -4.9, 'Stand_B', 185], [.5, -4.4, 'Talk_A', 170], [1.4, -4.9, 'Stand_D', 180], [2.3, -4.5, 'Talk_E', 195], [3.3, -5.0, 'Stand_C', 175], [-3.5, -4.4, 'Cheer_A', 160]];
       b.put('Gen_Person_Lean_A', -4.7, GY, FZ - .34, 180); b.put('Gen_Person_Lean_B', 4.9, GY, FZ - .34, 180); // guests leaning on the wall

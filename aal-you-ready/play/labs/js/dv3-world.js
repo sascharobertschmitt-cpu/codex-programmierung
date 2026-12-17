@@ -97,6 +97,16 @@
     for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; plz.put('Prop_Planter_Single', 19 + Math.cos(a) * 5.2, 0, 5 + Math.sin(a) * 5.2, 0); }
     const bench = pm('bench', '#3d4452', { rough: .8 }); for (const [x, z, yaw] of [[6, 11, 0], [22, 11, 0], [6, 3.5, 0]]) { plz.box(bench, x, .45, z, 2.2, .1, .6, yaw); plz.box(bench, x, .75, z + .28, 2.2, .5, .08, yaw); }
     world.plaza = plz.emit(root);
+    if (DV.FLAGS.on('veg')) { // natural vegetation (global, ?off=veg removes it): street trees in the gaps between lots, planter shrubs on the plaza, grass tufts along the curbs
+      const vb = kit.build('vegetation', n => mats[n]), GYV = .16;
+      const trees = [[9.5, 20.4, 'A', 0], [-10.2, 20.4, 'C', 40], [0, -11.4, 'B', 10], [-17.4, -11.4, 'C', 70], [17.2, -11.4, 'A', 120], [30.4, 2.0, 'B', 0], [-21.4, -1.0, 'A', 200], [30.4, 17.5, 'C', 30]];
+      for (const [x, z, k, yaw] of trees) { vb.put('Gen_TreePit', x, GYV, z, 0); vb.put('Gen_Tree_' + k, x, GYV, z, yaw); }
+      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; vb.put(i % 2 ? 'Gen_Shrub_B' : 'Gen_Shrub_A', 19 + Math.cos(a) * 5.2, .72, 5 + Math.sin(a) * 5.2, i * 60); }
+      let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      for (let x = -28; x <= 28; x += 4.3) for (const z of [-18.4, 18.3]) vb.put('Gen_Tuft_' + (rnd() < .5 ? 'A' : 'B'), x + rnd() * 2, GYV, z + (rnd() - .5) * .6, rnd() * 360);
+      for (let z = -14; z <= 16; z += 4.7) for (const x of [-28.4, 28.3]) vb.put('Gen_Tuft_' + (rnd() < .5 ? 'A' : 'B'), x + (rnd() - .5) * .6, GYV, z + rnd() * 2, rnd() * 360);
+      world.vegetation = vb.emit(root);
+    }
     return world;
   }
   DV.FIELDS = FIELDS; DV.KIND_COLOR = KIND_COLOR; DV.createWorld = createWorld; DV.PATH = PATH;
