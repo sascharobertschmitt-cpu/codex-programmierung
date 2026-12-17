@@ -30,7 +30,7 @@
       lot.sign = h.signPlane(scene, 'sign_' + f.id, v.name, v.accent, sp[3], sp[4], { fs: sp[4] > 1.3 ? 70 : 58 }); lot.sign.parent = root; lot.sign.position.set(sp[0], sp[1], E.z0 + sp[2]); lot.sign.setEnabled(false);
       lot.board = h.plotBoard(scene, f.venue, DV3State.LOTS[f.id].plot); lot.board.parent = root;
       // owner flag
-      const pole = B.MeshBuilder.CreateCylinder('pole_' + f.id, { diameter: .1, height: 5.2, tessellation: 6 }, scene); pole.parent = root; pole.position.set(v.W / 2 + .8, 2.6, E.z0 - 1.6); pole.material = h.pm(kit, 'pole', '#20242b', { metal: .8, rough: .4 }); pole.isPickable = false;
+      const pole = B.MeshBuilder.CreateCylinder('pole_' + f.id, { diameter: .1, height: 5.2, tessellation: 6 }, scene); pole.parent = root; pole.position.set(v.W / 2 + .8, 2.6, E.z0 - 1.6); pole.material = kit.procMetal; pole.useVertexColors = false; pole.isPickable = false;
       const flag = B.MeshBuilder.CreatePlane('flag_' + f.id, { width: 1.7, height: 1.0, sideOrientation: B.Mesh.DOUBLESIDE }, scene); flag.parent = root; flag.position.set(v.W / 2 + .8 + .9, 4.6, E.z0 - 1.6);
       const fm = new B.StandardMaterial('flagM_' + f.id, scene); fm.disableLighting = true; fm.emissiveColor = C3(1, 1, 1); fm.specularColor = C3(0, 0, 0); flag.material = fm; flag.isPickable = false; lot.flag = flag; lot.pole = pole;
       // entrance light pool

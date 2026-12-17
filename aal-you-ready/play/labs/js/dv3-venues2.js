@@ -33,8 +33,8 @@
       row(b, e, 'S', y, r.S); row(b, e, 'W', y, r.W || r.side); row(b, e, 'E', y, r.E || r.side); row(b, e, 'N', y, r.N || 'p'.repeat((e.x1 - e.x0) / 2));
     }
   }
-  const pm = (kit, n, hex, o) => (kit._pm = kit._pm || {})[n + hex + JSON.stringify(o || {})] || (kit._pm[n + hex + JSON.stringify(o || {})] = h.plainMat(kit.scene, n, hex, o));
-  const emis = (kit, n, hex, k) => (kit._em = kit._em || {})[n + hex] || (kit._em[n + hex] = (() => { const m = new B.StandardMaterial(n, kit.scene); m.emissiveColor = H(hex).scale(k || 1); m.disableLighting = true; m.diffuseColor = B.Color3.Black(); m.specularColor = B.Color3.Black(); return m; })());
+  const pm = (kit, n, hex, o) => h.plainMat(kit, n, hex, o);
+  const emis = (kit, n, hex, k) => kit.glow(hex, k);
   function posts(b, kit, xs, y, z, hgt, mat) { for (const x of xs) b.cyl(mat, x, y + hgt / 2, z, .22, .26, hgt, 8); }
   function awning(b, kit, x, z, w, depth, y, hex, yaw) { // slanted striped-feel awning, two tones
     const m1 = pm(kit, 'awn', hex, { rough: .85 }), m2 = pm(kit, 'awn2', '#1b1d22', { rough: .9 }); const n = Math.round(w / .5);

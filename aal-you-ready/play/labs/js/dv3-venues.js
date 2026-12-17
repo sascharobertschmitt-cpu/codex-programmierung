@@ -42,13 +42,11 @@
     const fi = M.MI_FakeInterior.clone('MI_FakeInterior_' + key); fi.emissiveTexture = fi.albedoTexture; fi.emissiveColor = C3(0, 0, 0); out.MI_FakeInterior = fi;
     out.__lit = lvl => { const k = [0.0, 0.34, 0.6][lvl] || 0; fi.emissiveColor = C3(1.0 * k, 0.74 * k, 0.44 * k); fi.albedoColor = C3(.2 + .4 * k, .2 + .36 * k, .22 + .3 * k); };
     out.__lit(0);
-    for (const n of ['MI_Trim_Dark', 'MI_Trim_Green', 'MI_Concrete', 'MI_Asphalt', 'MI_Glass', 'MI_InteriorWall', 'MI_Ornaments']) out[n] = M[n];
+    for (const n of ['MI_Trim_Dark', 'MI_Trim_Green', 'MI_Concrete', 'MI_Glass', 'MI_InteriorWall', 'MI_Ornaments']) out[n] = M[n];
+    const roof = M.MI_Concrete.clone('MI_Asphalt_roof_' + key); roof.albedoColor = new B.Color3(.5, .5, .56); out.MI_Asphalt = roof; // gravel roofs read lighter than the road
     out.accent = H(v.accent); return out;
   }
-  function plainMat(sc, name, hex, o) { // helper for procedural fittings
-    const m = new B.PBRMaterial(name, sc); m.albedoColor = H(hex); m.metallic = o && o.metal != null ? o.metal : 0.1; m.roughness = o && o.rough != null ? o.rough : 0.7;
-    if (o && o.emissive) { m.emissiveColor = H(o.emissive); m.emissiveIntensity = o.ei || 1; } return m;
-  }
+  function plainMat(kit, name, hex, o) { return (o && o.metal > .4) ? kit.metal(hex) : kit.matte(hex); } // procedural fittings -> shared vertex-coloured materials
 
   /* ---------- wall helpers ---------- */
   function edges(v) { const x0 = -v.W / 2, x1 = v.W / 2, z0 = -v.D / 2, z1 = v.D / 2; return { x0, x1, z0, z1 }; }
@@ -91,7 +89,7 @@
   /* ---------- Stage 0: vacant plot (identical for all, varied by seed) ---------- */
   function buildPlot(kit, key, S, seed) {
     const v = VENUES[key], e = edges(v), b = kit.build(key + '_s0', n => S[n] || kit.mats[n]), sc = kit.scene;
-    const conc = S.MI_Concrete, dark = S.MI_Trim_Dark, pm = (n, hex, o) => (kit._pm = kit._pm || {})[n + hex] || (kit._pm[n + hex] = plainMat(sc, n, hex, o));
+    const conc = S.MI_Concrete, dark = S.MI_Trim_Dark, pm = (n, hex, o) => plainMat(kit, n, hex, o);
     for (let x = e.x0; x < e.x1 - .01; x += 4) for (let z = e.z0; z < e.z1 - .01; z += 4) b.put('Floor_4x4', x + 2, 0.12, z + 2, 0, { mat: { MI_InteriorFloor: conc, MI_InteriorRoof: conc } });
     const fence = pm('fence', '#3b4350', { metal: .6, rough: .5 }), wood = pm('pallet', '#6d5236', { rough: .9 }), rub = pm('rubble', '#59595c', { rough: 1 });
     // fence posts + rails along front and sides, gap at entrance

@@ -20,9 +20,9 @@
     av.root.scaling.setAll(opts.scale || 1.12);
     const rg = B.MeshBuilder.CreateGround('avring_' + entry.file, { width: 2.3, height: 2.3 }, scene), rm = new B.StandardMaterial('avringM_' + entry.file, scene);
     rm.diffuseTexture = ring(scene); rm.opacityTexture = ring(scene); rm.emissiveColor = H(color); rm.disableLighting = true; rm.alphaMode = B.Engine.ALPHA_ADD; rm.specularColor = C3(0, 0, 0); rm.zOffset = -6;
-    rg.material = rm; rg.parent = av.root; rg.position.y = .06; rg.isPickable = false; rg.scaling.setAll(1 / (opts.scale || 1.12)); av.ring = rg;
-    const arrow = B.MeshBuilder.CreateCylinder('avarrow_' + entry.file, { diameterTop: .8, diameterBottom: 0, height: .9, tessellation: 4 }, scene), am = new B.StandardMaterial('avarrowM_' + entry.file, scene);
-    am.emissiveColor = H(color); am.disableLighting = true; am.specularColor = C3(0, 0, 0); arrow.material = am; arrow.parent = av.root; arrow.position.y = 2.9; arrow.rotation.x = Math.PI; arrow.isPickable = false; arrow.setEnabled(false); av.arrow = arrow;
+    rg.material = rm; rg.parent = av.root; rg.position.y = .06; rg.isPickable = false; rg.scaling.setAll(1 / (opts.scale || 1.12) * 1.2); av.ring = rg;
+    const arrow = B.MeshBuilder.CreateCylinder('avarrow_' + entry.file, { diameterTop: .5, diameterBottom: 0, height: .55, tessellation: 4 }, scene), am = new B.StandardMaterial('avarrowM_' + entry.file, scene);
+    am.emissiveColor = H(color); am.disableLighting = true; am.specularColor = C3(0, 0, 0); arrow.material = am; arrow.parent = av.root; arrow.position.y = 2.15; arrow.rotation.x = Math.PI; arrow.isPickable = false; arrow.setEnabled(false); av.arrow = arrow;
     av.play = (name, o) => { o = o || {}; const g = av.groups[name]; if (!g) return false; if (av.current === g) { if (o.speed) g.speedRatio = o.speed; return true; } if (av.current) av.current.stop(); g.start(o.loop !== false, o.speed || 1, g.from, g.to, false); av.current = g; av.name = name; return true; };
     av.place = (x, y, z) => av.root.position.set(x, y, z); av.face = yaw => { av.yaw = yaw; av.root.rotation.y = yaw; };
     av.play('Idle');

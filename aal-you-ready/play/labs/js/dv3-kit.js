@@ -8,35 +8,49 @@
   const B = G.BABYLON;
   const D2R = Math.PI / 180;
 
-  function Kit(scene, base) { this.scene = scene; this.base = base; this.src = {}; this.mats = {}; this.stats = { modules: 0, tris: 0, bytes: 0 }; }
+  function Kit(scene, base) { this.scene = scene; this.base = base; this.src = {}; this.mats = {}; this.stats = { modules: 0, tris: 0, bytes: 0, textures: 0 }; this.aniso = 4; initProc(this); }
+  function initProc(kit) { // shared materials for procedural fittings: vertex-coloured PBR (matte/metal) and an unlit glow material
+    const sc = kit.scene, mk = (n, metal, rough) => { const m = new B.PBRMaterial(n, sc); m.albedoColor = new B.Color3(1, 1, 1); m.metallic = metal; m.roughness = rough; return m; };
+    kit.procMatte = mk('procMatte', .05, .78); kit.procMetal = mk('procMetal', .85, .38);
+    const g = new B.StandardMaterial('procGlow', sc); g.disableLighting = true; g.emissiveColor = new B.Color3(1, 1, 1); g.diffuseColor = new B.Color3(0, 0, 0); g.specularColor = new B.Color3(0, 0, 0); kit.procGlow = g;
+  }
+  // descriptors resolved at Build time: {__d:1, glow, metal, c:[r,g,b]}
+  Kit.prototype.matte = function (hex) { const c = B.Color3.FromHexString(hex); return { __d: 1, metal: false, c: [c.r, c.g, c.b] }; };
+  Kit.prototype.metal = function (hex) { const c = B.Color3.FromHexString(hex); return { __d: 1, metal: true, c: [c.r, c.g, c.b] }; };
+  Kit.prototype.glow = function (hex, k) { const c = B.Color3.FromHexString(hex); return { __d: 1, glow: true, c: [c.r * (k || 1), c.g * (k || 1), c.b * (k || 1)] }; };
 
-  // load a module once; returns baked per-primitive vertex data in module space (handedness flip applied)
-  Kit.prototype.load = async function (names) {
-    const todo = names.filter(n => !this.src[n]);
-    await Promise.all(todo.map(async n => {
-      const c = await B.SceneLoader.LoadAssetContainerAsync(this.base, n + '.gltf', this.scene);
-      const prims = [];
-      for (const m of c.meshes) {
-        if (!m.getTotalVertices || m.getTotalVertices() === 0) continue;
-        m.computeWorldMatrix(true);
-        const vd = B.VertexData.ExtractFromMesh(m, true, true);
-        vd.transform(m.getWorldMatrix().multiply(B.Matrix.RotationY(Math.PI))); // loader leaves fronts looking +Z; turn them to -Z (south = yaw 0)
-        const mat = m.material;
-        prims.push({ vd, mat: mat ? mat.name : 'none', tris: vd.indices.length / 3 });
-      }
-      for (const mat of c.materials.slice()) if (!this.mats[mat.name]) { // keep the first PBR material per name, free duplicates
-        this.mats[mat.name] = mat; c.materials.splice(c.materials.indexOf(mat), 1);
-        for (const t of mat.getActiveTextures()) { const i = c.textures.indexOf(t); if (i >= 0) c.textures.splice(i, 1); }
-      }
-      c.dispose();
-      this.src[n] = prims; this.stats.modules++;
-    }));
+  function makeMat(kit, name, d) {
+    const sc = kit.scene, m = new B.PBRMaterial(name, sc), tex = (u, alpha) => { const t = new B.Texture(kit.base + 'textures/' + u, sc, false, false); t.anisotropicFilteringLevel = kit.aniso; if (alpha) t.hasAlpha = true; kit.stats.textures++; return t; };
+    m.albedoColor = d.base ? new B.Color3(d.base[0], d.base[1], d.base[2]) : new B.Color3(1, 1, 1); m.backFaceCulling = false;
+    if (d.albedo) { m.albedoTexture = tex(d.albedo, d.blend); }
+    if (d.blend) { m.alpha = d.base ? d.base[3] : 1; m.transparencyMode = B.PBRMaterial.PBRMATERIAL_ALPHABLEND; if (d.albedo) m.useAlphaFromAlbedoTexture = true; }
+    if (d.orm) { m.metallicTexture = tex(d.orm); m.useRoughnessFromMetallicTextureGreen = true; m.useMetallnessFromMetallicTextureBlue = true; m.useAmbientOcclusionFromMetallicTextureRed = true; m.metallic = d.metal == null ? 1 : d.metal; m.roughness = d.rough == null ? 1 : d.rough; }
+    else { m.metallic = d.metal == null ? 1 : d.metal; m.roughness = d.rough == null ? 1 : d.rough; }
+    if (d.normal) { m.bumpTexture = tex(d.normal); m.invertNormalMapX = true; m.invertNormalMapY = false; }
+    return m;
+  }
+  // load the packed kit (one JSON + one BIN + shared textures): geometry is already in Babylon's frame, module front looks -Z (yaw 0 = south)
+  Kit.prototype.load = async function () {
+    const [meta, buf] = await Promise.all([fetch(this.base + 'kit.json').then(r => r.json()), fetch(this.base + 'kit.bin').then(r => r.arrayBuffer())]);
+    this.meta = meta; this.stats.bytes = buf.byteLength;
+    for (const n in meta.materials) this.mats[n] = makeMat(this, n, meta.materials[n]);
+    for (const n in meta.meshes) {
+      this.src[n] = meta.meshes[n].map(p => {
+        const vd = new B.VertexData(); vd.positions = new Float32Array(buf.slice(p.p, p.p + p.v * 12)); vd.normals = new Float32Array(buf.slice(p.n, p.n + p.v * 12)); vd.uvs = new Float32Array(buf.slice(p.u, p.u + p.v * 8));
+        vd.indices = p.it === 'H' ? new Uint16Array(buf.slice(p.i, p.i + p.ic * 2)) : new Uint32Array(buf.slice(p.i, p.i + p.ic * 4)); this.stats.tris += p.ic / 3;
+        return { vd, mat: p.m, tris: p.ic / 3 };
+      }); this.stats.modules++;
+    }
   };
 
   // A Build collects placements and finally emits merged meshes
   Kit.prototype.build = function (name, styleFor) { return new Build(this, name, styleFor); };
   function Build(kit, name, styleFor) { this.kit = kit; this.name = name; this.styleFor = styleFor || (n => kit.mats[n]); this.groups = new Map(); this.tris = 0; this.count = 0; }
   // place module `n` at x,y,z with yaw in degrees, optional uniform/xyz scale, optional per-placement material override map {MI_x: Material}
+  Build.prototype._add = function (mat, vd) { // resolve procedural descriptors to shared vertex-coloured materials
+    if (mat && mat.__d) { const n = vd.positions.length / 3, col = new Array(n * 4); for (let i = 0; i < n; i++) { col[i * 4] = mat.c[0]; col[i * 4 + 1] = mat.c[1]; col[i * 4 + 2] = mat.c[2]; col[i * 4 + 3] = 1; } vd.colors = col; mat = mat.glow ? this.kit.procGlow : mat.metal ? this.kit.procMetal : this.kit.procMatte; }
+    let g = this.groups.get(mat); if (!g) { g = []; this.groups.set(mat, g); } g.push(vd);
+  };
   Build.prototype.put = function (n, x, y, z, yaw, o) {
     o = o || {}; const prims = this.kit.src[n]; if (!prims) { console.warn('[kit] missing module', n); return this; }
     const s = o.s == null ? 1 : o.s, sx = o.sx == null ? s : o.sx, sy = o.sy == null ? s : o.sy, sz = o.sz == null ? s : o.sz;
@@ -44,24 +58,23 @@
     for (const p of prims) {
       const mat = (o.mat && o.mat[p.mat]) || this.styleFor(p.mat); if (!mat) continue;
       const vd = cloneVD(p.vd); vd.transform(M);
-      let g = this.groups.get(mat); if (!g) { g = []; this.groups.set(mat, g); }
-      g.push(vd); this.tris += p.tris;
+      this._add(mat, vd); this.tris += p.tris;
     }
     this.count++; return this;
   };
   // procedural box/primitive baked into the same build (so props share the batching)
   Build.prototype.box = function (mat, cx, cy, cz, w, h, d, yaw) {
     const vd = B.VertexData.CreateBox({ width: w, height: h, depth: d }); vd.transform(B.Matrix.RotationY((yaw || 0) * D2R).multiply(B.Matrix.Translation(cx, cy, cz)));
-    let g = this.groups.get(mat); if (!g) { g = []; this.groups.set(mat, g); } g.push(vd); this.tris += 12; return this;
+    this._add(mat, vd); this.tris += 12; return this;
   };
   Build.prototype.boxR = function (mat, cx, cy, cz, w, h, d, rx, ry, rz) { // box with full XYZ rotation (radians)
     const vd = B.VertexData.CreateBox({ width: w, height: h, depth: d }); vd.transform(B.Matrix.RotationYawPitchRoll(ry || 0, rx || 0, rz || 0).multiply(B.Matrix.Translation(cx, cy, cz)));
-    let g = this.groups.get(mat); if (!g) { g = []; this.groups.set(mat, g); } g.push(vd); this.tris += 12; return this;
+    this._add(mat, vd); this.tris += 12; return this;
   };
   Build.prototype.cyl = function (mat, cx, cy, cz, dTop, dBot, h, seg, rotX) {
     const vd = B.VertexData.CreateCylinder({ diameterTop: dTop, diameterBottom: dBot, height: h, tessellation: seg || 12 });
     vd.transform((rotX ? B.Matrix.RotationX(rotX) : B.Matrix.Identity()).multiply(B.Matrix.Translation(cx, cy, cz)));
-    let g = this.groups.get(mat); if (!g) { g = []; this.groups.set(mat, g); } g.push(vd); this.tris += (seg || 12) * 4; return this;
+    this._add(mat, vd); this.tris += (seg || 12) * 4; return this;
   };
   Build.prototype.emit = function (parent, opts) {
     opts = opts || {}; const out = [];
@@ -76,10 +89,6 @@
     }
     this.groups.clear(); return out;
   };
-  function cloneVD(v) {
-    const c = new B.VertexData();
-    for (const k of ['positions', 'normals', 'uvs', 'uvs2', 'colors', 'tangents']) if (v[k]) c[k] = Array.from(v[k]);
-    c.indices = Array.from(v.indices); return c;
-  }
+  function cloneVD(v) { const c = new B.VertexData(); c.positions = v.positions.slice(); c.normals = v.normals.slice(); if (v.uvs) c.uvs = v.uvs.slice(); c.indices = v.indices.slice(); return c; }
   G.DV3 = G.DV3 || {}; G.DV3.Kit = Kit;
 })(window);

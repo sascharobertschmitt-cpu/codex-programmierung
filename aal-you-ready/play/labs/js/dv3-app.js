@@ -31,8 +31,8 @@
 
     /* ---- kit + world ---- */
     status.textContent = 'Lade Module …';
-    const kit = new DV.Kit(scene, 'assets/district-v3/kit/'); app.kit = kit;
-    await kit.load(DV.MODULES);
+    const kit = new DV.Kit(scene, 'assets/district-v3/'); app.kit = kit;
+    await kit.load();
     const world = await DV.createWorld(scene, kit, shadow); app.world = world;
     app.lots = await DV.buildLots(scene, kit, world, shadow); // per lot stage groups
 

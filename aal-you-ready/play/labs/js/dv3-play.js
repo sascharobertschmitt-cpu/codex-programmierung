@@ -13,27 +13,26 @@
     const g = S.newGame(Array.from({ length: nPlayers }, (_, i) => ({ name: PNAME[i], avatar: AV[i].file, color: PCOL[i] })), { seed: +q.get('seed') || 7 });
     app.game = g;
     const fieldById = Object.fromEntries(world.fields.map(f => [f.id, f]));
-    const avatars = await Promise.all(g.players.map((p, i) => DV.loadAvatar(scene, AV[i], PCOL[i], { lod: q.get('lod') || 'mobile', scale: 1.12 })));
+    const avatars = await Promise.all(g.players.map((p, i) => DV.loadAvatar(scene, AV[i], PCOL[i], { lod: q.get('lod') || 'mobile', scale: 1.5 })));
     app.avatars = avatars;
     const spot = (pi, id) => { const f = fieldById[id]; return { x: f.pos[0] + OFF[pi][0], y: .15, z: f.pos[1] + OFF[pi][1] }; };
     avatars.forEach((a, i) => { const p = spot(i, S.ROUTE[g.players[i].pos]); a.place(p.x, p.y, p.z); a.face(0); });
     // doorman NPC at the Einlass: the fourth look stands guard (only in 2-3 player games)
     let door = null;
-    if (nPlayers < 4) { door = await DV.loadAvatar(scene, AV[3], '#c3ef79', { lod: 'mobile', scale: 1.15 }); door.place(-21.5 + 3.8, .15, -11.5 - 1.8); door.face(-.6); door.ring.setEnabled(false); door.play('Idle'); }
+    if (nPlayers < 4) { door = await DV.loadAvatar(scene, AV[3], '#c3ef79', { lod: 'mobile', scale: 1.5 }); door.place(-21.5 + 4.2, .15, -11.5 - 2.4); door.face(-.6); door.ring.setEnabled(false); door.play('Idle'); }
 
     /* ---------- render snapshot -> visuals ---------- */
     function render() {
       const snap = S.snapshot(g);
       for (const id in app.lots) { const l = app.lots[id], st = snap.lots[id], o = st.owner; l.setState({ stage: st.stage, equip: st.equip, owner: o, ownerColor: o != null ? PCOL[o] : null }); world.tiles[id].setOwner(o != null ? PCOL[o] : null); l.board.setEnabled(st.stage === 0); }
-      avatars.forEach((a, i) => { a.arrow.setEnabled(i === g.turn); a.ring.scaling.setAll((i === g.turn ? 1.25 : .85) / 1.12); });
+      avatars.forEach((a, i) => { a.arrow.setEnabled(i === g.turn); a.ring.scaling.setAll((i === g.turn ? 1.25 : .85) / 1.5); });
       ui(snap); return snap;
     }
     /* ---------- HUD ---------- */
     if (q.get('hud') === '0') document.body.classList.add('nohud');
     const hud = document.createElement('div'); hud.innerHTML = `
       <div class="brand"><b>AFTERHOURS</b><i>OWN THE NIGHT.</i></div><div id="players"></div>
-      <div id="tools"><button class="btn" id="bQ">Qualität: ${app.tier}</button></div>
-      <div id="cams"><button class="btn" id="bOver">Übersicht</button><button class="btn on" id="bFollow">Folgen</button><button class="btn" id="bClose">Nah</button><button class="btn" id="bIn">Innen</button><button class="btn" id="bAuto">Auto</button></div>
+      <div id="cams"><button class="btn" id="bQ">Qualität: ${app.tier}</button><button class="btn" id="bOver">Übersicht</button><button class="btn on" id="bFollow">Folgen</button><button class="btn" id="bClose">Nah</button><button class="btn" id="bIn">Innen</button><button class="btn" id="bAuto">Auto</button></div>
       <div id="interior">KESSELHAUS · INNEN</div><div id="toast"></div><div id="dice"></div>
       <div id="dock"><div id="card"></div><div class="row" id="act"></div></div>`; document.body.append(hud);
     const el = { players: $('#players'), card: $('#card'), act: $('#act'), dice: $('#dice'), toast: $('#toast') };
@@ -59,7 +58,8 @@
     let busy = false, auto = false, mode = 'follow', interior = false;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     const curAv = () => avatars[g.turn];
-    function follow() { mode = 'follow'; app.camState.follow = curAv().root.position; app.frame('follow', null, 13); app.camState.zoom = 1; mark(); }
+    function followHalf() { const r = app.engine.getRenderWidth() / app.engine.getRenderHeight(); return Math.max(11, 12 / r); }
+    function follow() { mode = 'follow'; app.camState.follow = curAv().root.position; app.frame('follow', null, followHalf()); app.camState.zoom = 1; mark(); }
     function overview() { mode = 'overview'; app.camState.follow = null; app.frame('overview'); mark(); }
     function close(pointId) { mode = 'close'; app.camState.follow = null; const f = fieldById[pointId || S.ROUTE[S.cur(g).pos]], c = f.lot ? lotCenter(f) : { x: f.pos[0], z: f.pos[1] }; app.frame('close', new B.Vector3(c.x, 3, c.z), 11); app.camState.zoom = 1; mark(); }
     function lotCenter(f) { const r = app.lots[f.id].root.position; return { x: r.x, z: r.z }; }
