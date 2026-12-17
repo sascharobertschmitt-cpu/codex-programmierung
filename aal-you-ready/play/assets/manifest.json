@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "note": "Asset slot overrides. Empty = all procedural placeholders. Add GLBs here once the art direction and external assets are approved. See labs/ASSET_SLOTS.md.",
+  "slots": {}
+}

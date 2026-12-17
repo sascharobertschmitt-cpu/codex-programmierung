@@ -175,3 +175,14 @@ Ausgangs-SHA `697a028`. Nur `play/labs/js/dv3-ref.js` (REF.fabrik) + Bilder/Doku
 - **WP01 / blockers:** still open (owner/ChatGPT: backup, isolated test DB). Not needed for Batch A.
 - **Next action:** review the branch; then Batch B (3D board using ids f00–f39, more minigames through `TakeoverMinigame` contract) and Batch C once WP01 is done.
 - **Readiness:** Gate A reached locally (setup → winner, buy/build/pay/duel/level, restore state, tests). Release readiness NOT claimed.
+
+## Merged from origin/claude/optimistic-hamilton-wwkacj (87bb2be) — Abschnitte dieses Branches
+
+## Session log — Batch B (3D + Minispiele), 17 Dec 2026
+- **Agent/Branch:** Claude, `claude/optimistic-hamilton-wwkacj` (Basis `feature/silvester-release` 07ef67c). Batch A nicht auf dem Remote → Arbeit isoliert in `play/labs/`, `play/assets/avatars/`, `play/assets/manifest.json`, `tools/` (File-Claims). Keine Produktions-/DB-/Deploy-Aktionen, keine Personenbilder. Owner gab `files.makehumancommunity.org` für die Session-Umgebung frei.
+- **Owner-Entscheidung:** Gestalterische Weiterentwicklung der 3D-Welt **pausiert** (Qualität nicht ausreichend). Nächster Schritt: verbindliche Art Direction + hochwertige externe GLB-Assets festlegen, dann über Asset-Slots einsetzen (`play/labs/ASSET_SLOTS.md`). Spielmechanik/Zustandsvertrag bleibt unberührt.
+- **Geliefert:** Avatar-Pipeline (Ara-Export → CC0-UAL-Retarget → WebP/Prune/Mobile-LOD, `tools/avatar/build_avatars.mjs`), 4 Avatare, prozeduraler Welt-Ausschnitt (Straße, Plot/Bar/Club + Ausbaustufen, Qualitätsstufen low/mid/high), Asset-Slot-System mit Fallback + Test, 64-Felder-Layout (`ah3d-board-layout.js`), `BoardView` (rendert nur Snapshots) mit `ParcelVisualProvider`, Board-Lab mit Mock, Minigame-Adapter + 3 originale Spiele + Overlay-UI.
+- **Tests (alle grün):** `node tools/test_club_rules.js` · `node tools/test_ah3d_minigames.js` · `node tools/test_ah3d_assets.js` · `node tools/test_ah3d_board.js`. Browser: `node tools/ah3d_shots.cjs <outDir> "<query>"` (`LAB=afterhours-avatar-lab|afterhours-board-lab`), Details/Grenzen in `PACKAGE_B_REPORT.md`.
+- **Lokal vs. Staging vs. Produktion:** nur lokal/SwiftShader. Keine Gerätemessung, kein iOS/Android-Test, keine 15-min-Stabilität → **nicht release-reif**.
+- **Offen / Entscheidungen für ChatGPT/Owner:** (1) Art Direction (stilisiert vs. semi-realistisch; Ara-Gesichter sind realistisch) und Asset-Quellen/Budget (ggf. Kauf = Freigabe nötig); (2) Ara-Provenienz (README → anderes Repo) klären; (3) Batch A liefern → Board-Mock durch echten Reducer ersetzen (`BoardView.apply(snapshot)` Schema in ASSET_SLOTS.md); (4) Air-Hockey-KI tunen, weitere Minispiele (Zeichnen/Schätzen), Activity/SLF integrieren; (5) echte Gerätetests; (6) Server-Validierung der Minispiel-Ergebnisse (Batch C).
+- **Nächste konkrete Aktion:** Art-Direction-Dokument + Asset-Liste abnehmen, erste GLBs per `manifest.json` in `parcel.bar`/`parcel.club` einhängen und mit `?manifest=` prüfen.

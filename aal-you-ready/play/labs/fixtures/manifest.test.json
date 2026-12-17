@@ -1,0 +1,5 @@
+{ "schemaVersion": 1, "slots": {
+  "parcel.bar": { "url": "slot_test_box.glb", "bounds": { "w": 11, "d": 14, "h": 11 }, "license": "test-fixture (generated, CC0)" },
+  "parcel.club": { "url": "does_not_exist.glb" },
+  "prop.sofa": { "url": "slot_test_box.glb" }
+} }
