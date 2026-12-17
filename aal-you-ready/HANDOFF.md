@@ -46,3 +46,11 @@ Author's scorecard now (not owner approval): World composition 1 · Architecture
 
 ### Update: Kesselhaus revision 3 (17 December 2026) — NOT approved, not rolled out
 The owner's itemised feedback list again did not arrive (empty attachment); revision 3 addressed the author's remaining gaps (README "Revision 3"). Tests rerun headless: rules 8/8, test_state pass, test_reference pass, syntax ok. Author's scorecard (not owner approval): World composition 1 · Architecture 2 · Materials 2 · Lighting 2 · Character identity 1 (not re-reviewed) · Game readability 1 · Quality and fit 1 · Interface 1 (not re-checked) → **11/16, below 14/16.** No transfer to other lots until owner approval and ≥14/16.
+
+
+### Update: Kesselhaus V4 — Gap-Analyse gegen die verbindlichen Konzeptbilder (17 December 2026) — nur Analyse
+Owner hat zwei Konzeptbilder (Kesselhaus in drei Ausbaustufen; Industriequartier) als verbindliche Referenz geliefert; die bisherige Kesselhaus-Gestaltung wird ersetzt. **Keine Implementierung, keine Mechanikänderung, kein Rollout.** Dokument: `tools/visual/district-v2/GAP_ANALYSIS_KESSELHAUS_V4.md` (Referenzanalyse, Asset-Abgleich 22 Positionen, Konzept je Stufe, P1/P2/P3-Liste, Abnahmekriterien, vorläufiges Mobilbudget, Arbeitsplan WP0–WP10 mit Spikes und Gates, Entscheidungen E1–E8). Referenzbilder bewusst nicht im öffentlichen Repo.
+- **Hauptbefunde:** Fertigbau `Building_Medium_2_001` ist für die Giebelhalle der Referenz der falsche Typ (Mansard-Block 15,1×13,1×25 m); es fehlen Rundbogen-Hallenfenster, Satteldach, Schornstein, Vordach, Möbel, Laternen, Menschen; 12 von 22 Positionen müssen neu erzeugt werden.
+- **Gemessen (Headless/SwiftShader, nur Zählwerte):** Übersicht ca. 264k aktive Dreiecke, 292 Materialien, 354 Texturen; Fokus Kesselhaus ca. 148k Dreiecke. Keine FPS, kein Gerät.
+- **Offen:** Owner-Freigabe des Arbeitsplans, Entscheidungen E1–E8, Gerätemessung, Lizenz-Upstream Pflanzen, Blender nicht verfügbar (Spike S1).
+- **Nächste Aktion:** Freigabe des Plans abwarten, dann WP0 und Spikes S1–S4.
