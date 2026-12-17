@@ -20,10 +20,16 @@
   Kit.prototype.glow = function (hex, k) { const c = B.Color3.FromHexString(hex); return { __d: 1, glow: true, c: [c.r * (k || 1), c.g * (k || 1), c.b * (k || 1)] }; };
 
   function makeMat(kit, name, d) {
-    const sc = kit.scene, m = new B.PBRMaterial(name, sc), tex = (u, alpha) => { const t = new B.Texture(kit.base + 'textures/' + u, sc, false, false); t.anisotropicFilteringLevel = kit.aniso; if (alpha) t.hasAlpha = true; kit.stats.textures++; return t; };
+    const sc = kit.scene, tex0 = (u) => { const t = new B.Texture(kit.base + 'textures/' + u, sc, false, false); t.anisotropicFilteringLevel = kit.aniso; kit.stats.textures++; return t; };
+    if (d.emissive) { // unlit card (lit windows, skylights): PBR unlit ignores scene lights AND the environment, albedo is gamma-correct
+      const e = new B.PBRMaterial(name, sc); e.unlit = true; e.backFaceCulling = false; const k = d.k == null ? 1 : d.k;
+      if (d.albedo) { e.albedoTexture = tex0(d.albedo); e.albedoColor = new B.Color3(k, k, k); } else e.albedoColor = new B.Color3(d.base[0] * k, d.base[1] * k, d.base[2] * k);
+      return e;
+    }
+    const m = new B.PBRMaterial(name, sc), tex = (u, alpha) => { const t = new B.Texture(kit.base + 'textures/' + u, sc, false, false); t.anisotropicFilteringLevel = kit.aniso; if (alpha) t.hasAlpha = true; kit.stats.textures++; return t; };
     m.albedoColor = d.base ? new B.Color3(d.base[0], d.base[1], d.base[2]) : new B.Color3(1, 1, 1); m.backFaceCulling = false;
     if (d.albedo) { m.albedoTexture = tex(d.albedo, d.blend); }
-    if (d.blend) { m.alpha = d.base ? d.base[3] : 1; m.transparencyMode = B.PBRMaterial.PBRMATERIAL_ALPHABLEND; if (d.albedo) m.useAlphaFromAlbedoTexture = true; }
+    if (d.blend) { m.useRadianceOverAlpha = false; m.useSpecularOverAlpha = false; m.alpha = d.base ? d.base[3] : 1; m.transparencyMode = B.PBRMaterial.PBRMATERIAL_ALPHABLEND; if (d.albedo) m.useAlphaFromAlbedoTexture = true; }
     if (d.orm) { m.metallicTexture = tex(d.orm); m.useRoughnessFromMetallicTextureGreen = true; m.useMetallnessFromMetallicTextureBlue = true; m.useAmbientOcclusionFromMetallicTextureRed = true; m.metallic = d.metal == null ? 1 : d.metal; m.roughness = d.rough == null ? 1 : d.rough; }
     else { m.metallic = d.metal == null ? 1 : d.metal; m.roughness = d.rough == null ? 1 : d.rough; }
     if (d.normal) { m.bumpTexture = tex(d.normal); m.invertNormalMapX = true; m.invertNormalMapY = false; }

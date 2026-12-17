@@ -63,6 +63,18 @@ for name in manifest['modules']:
             idx_fmt='H' if len(P2)<65535 else 'I'
             prims.append({'m':mn,'v':len(P2),'p':push('f',P2),'n':push('f',N2),'u':push('f',U),'i':push(idx_fmt,I2),'ic':len(I2),'it':idx_fmt})
     meshes[name]=prims
+# generated architecture modules (tools/visual/district-v2/gen): deterministic numpy/Pillow generators, geometry already in Babylon's frame (no flip)
+GEN=manifest.get('generated',[])
+if GEN:
+    sys.path.insert(0,str(pathlib.Path(__file__).parent/'gen'));import gen_modules
+    gmods,gmats=gen_modules.build_all(GEN,out)
+    for gname,gprims in gmods.items():
+        prims=[]
+        for (mn,P,N,U,I) in gprims:
+            idx_fmt='H' if len(P)<65535 else 'I'
+            prims.append({'m':mn,'v':len(P),'p':push('f',[tuple(map(float,v)) for v in P]),'n':push('f',[tuple(map(float,v)) for v in N]),'u':push('f',[tuple(map(float,v)) for v in U]),'i':push(idx_fmt,[int(x) for x in I]),'ic':len(I),'it':idx_fmt})
+        meshes[gname]=prims
+    materials.update(gmats)
 # textures
 for f in sorted(texfiles):
     im=Image.open(src/f);alpha=f=='T_Street_Decals.png'

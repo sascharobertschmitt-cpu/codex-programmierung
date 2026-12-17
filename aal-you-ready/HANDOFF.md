@@ -54,3 +54,10 @@ Owner hat zwei Konzeptbilder (Kesselhaus in drei Ausbaustufen; Industriequartier
 - **Gemessen (Headless/SwiftShader, nur Zählwerte):** Übersicht ca. 264k aktive Dreiecke, 292 Materialien, 354 Texturen; Fokus Kesselhaus ca. 148k Dreiecke. Keine FPS, kein Gerät.
 - **Offen:** Owner-Freigabe des Arbeitsplans, Entscheidungen E1–E8, Gerätemessung, Lizenz-Upstream Pflanzen, Blender nicht verfügbar (Spike S1).
 - **Nächste Aktion:** Freigabe des Plans abwarten, dann WP0 und Spikes S1–S4.
+
+
+### Update: Kesselhaus V4 — Architektur-Prototyp mit Python-Generatoren (17 December 2026) — Prototyp, NICHT das Kesselhaus
+Owner hat den Arbeitsplan freigegeben (E1–E3 bestätigt) und verlangt zuerst einen kleinen technischen Prototyp (Rundbogenfenster, Klinkerfassade, Metalldach, Beleuchtung). Umgesetzt: `tools/visual/district-v2/gen/` (Generatoren), `afterhours-arch-proto.html`, Screenshots `screenshots/proto-*.png`, Details in `tools/visual/district-v2/README.md` ("Architektur-Prototyp V4"). Gebaut wurde bewusst **kein** vollständiges Kesselhaus; Spielmechanik, `dv3-state.js` und andere Lots unberührt.
+- **Tests (headless, kein Gerät):** rules 8/8, test_state ok, test_reference ok (119 Module), syntax ok; Packen reproduzierbar (byte-identisch), die 116 bestehenden Module unverändert.
+- **Offen:** Owner-Urteil zum Prototyp (Werkzeugweg ja/nein), Dach-/Klinker-/Lichtqualität, Statisten, Gerätemessung, Materialkonsolidierung (292 Materialien / 354 Texturen, Untersuchung der Performancewirkung steht aus). Performancebudget bleibt vorläufig. Keine Reduktion des Zielbilds ohne Abstimmung.
+- **Nächste Aktion:** Prototyp-Review durch Owner abwarten; danach entweder Generator-Weg fortsetzen (WP4) oder Alternativen prüfen.

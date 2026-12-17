@@ -1202,5 +1202,136 @@
  "decimate": {
   "Own_SpeakerPA": 2400,
   "Own_Sub": 1800
- }
+ },
+ "generated": [
+  {
+   "name": "Gen_Front_Hall3",
+   "gen": "facade",
+   "params": {
+    "W": 12.6,
+    "eave": 7.4,
+    "pitch": 32,
+    "pilasters": [
+     -5.9,
+     -2.75,
+     2.75,
+     5.9
+    ],
+    "pilaster_w": 0.8,
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 3.8,
+      "y0": 0.2,
+      "spring": 5.9,
+      "rise": 1.9,
+      "interior": "violet"
+     },
+     {
+      "cx": -4.325,
+      "ow": 1.7,
+      "y0": 0.9,
+      "spring": 5.2,
+      "rise": 0.85,
+      "interior": "violet"
+     },
+     {
+      "cx": 4.325,
+      "ow": 1.7,
+      "y0": 0.9,
+      "spring": 5.2,
+      "rise": 0.85,
+      "interior": "violet"
+     },
+     {
+      "cx": 0,
+      "kind": "round",
+      "r": 0.55,
+      "cy": 9.75,
+      "interior": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Gen_Side_Hall9",
+   "gen": "facade",
+   "params": {
+    "W": 9.0,
+    "eave": 7.4,
+    "belt": 3.75,
+    "pilasters": [],
+    "openings": [
+     {
+      "cx": -2.7,
+      "ow": 1.15,
+      "y0": 0.95,
+      "spring": 3.1,
+      "interior": "amber"
+     },
+     {
+      "cx": 0,
+      "ow": 1.15,
+      "y0": 0.95,
+      "spring": 3.1,
+      "interior": "amber"
+     },
+     {
+      "cx": 2.7,
+      "ow": 1.15,
+      "y0": 0.95,
+      "spring": 3.1,
+      "interior": "amber"
+     },
+     {
+      "cx": -2.7,
+      "ow": 1.15,
+      "y0": 4.45,
+      "spring": 6.4,
+      "interior": "amber"
+     },
+     {
+      "cx": 0,
+      "ow": 1.15,
+      "y0": 4.45,
+      "spring": 6.4,
+      "interior": "amber"
+     },
+     {
+      "cx": 2.7,
+      "ow": 1.15,
+      "y0": 4.45,
+      "spring": 6.4,
+      "interior": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Gen_Roof_Gable_12p6x9_P32",
+   "gen": "roof_gable",
+   "params": {
+    "W": 12.6,
+    "D": 9.0,
+    "pitch": 32,
+    "eave": 7.4,
+    "skylights": [
+     {
+      "side": -1,
+      "z": 4.6,
+      "s": 3.4,
+      "a": 3.4,
+      "b": 1.5
+     },
+     {
+      "side": 1,
+      "z": 4.6,
+      "s": 3.4,
+      "a": 3.4,
+      "b": 1.5
+     }
+    ]
+   }
+  }
+ ]
 }
