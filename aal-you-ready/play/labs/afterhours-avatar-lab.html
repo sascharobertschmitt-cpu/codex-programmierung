@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>AFTERHOURS · Avatar-Lab (Paket B)</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#05060d;color:#e9ecff;font:14px system-ui,sans-serif;overflow:hidden;touch-action:none}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+#hud{position:fixed;left:0;right:0;top:0;padding:10px 12px;pointer-events:none;display:flex;justify-content:space-between}
+h1{margin:0;font:900 18px "Arial Black",Impact;letter-spacing:.14em;text-shadow:0 0 12px #ff2bd6}h1 small{display:block;font:700 10px system-ui;letter-spacing:.3em;color:#b6ff3c;margin-top:4px}
+#stat{font:11px ui-monospace,monospace;color:#9fb0ff;text-align:right;white-space:pre}
+#panel{position:fixed;left:0;right:0;bottom:0;padding:8px 10px 12px;background:linear-gradient(#05060d00,#05060dee 35%);display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}button{flex:none;border:1px solid #2c3260;background:#10142bcc;color:#e9ecff;border-radius:10px;padding:9px 12px;font:700 12px system-ui;min-height:40px}button.on{border-color:#00e5ff;box-shadow:0 0 0 1px #00e5ff inset}
+#names{position:fixed;left:0;right:0;bottom:118px;display:flex;justify-content:space-around;pointer-events:none;font:700 11px system-ui;letter-spacing:.12em;color:#9fb0ff;text-transform:uppercase}
+</style></head><body><canvas id="c"></canvas>
+<div id="hud"><h1>AFTERHOURS<small>AVATAR-LAB · OWN THE NIGHT.</small></h1><div id="stat"></div></div>
+<div id="panel"><div class="row" id="rClip"></div><div class="row" id="rCam"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs@7.54.3/babylon.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@7.54.3/babylonjs.loaders.min.js"></script>
+<script src="js/ah3d-core.js"></script><script src="js/ah3d-avatar.js"></script><script src="js/ah3d-avatar-lab.js"></script>
+</body></html>

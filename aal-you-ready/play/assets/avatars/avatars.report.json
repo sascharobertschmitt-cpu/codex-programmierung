@@ -1,0 +1,277 @@
+{
+  "generated": "tools/avatar/build_avatars.mjs",
+  "avatars": [
+    {
+      "file": "brute_m.avatar.glb",
+      "source": "brute_m.glb",
+      "bytesBefore": 20131132,
+      "bytes": 3409880,
+      "tris": 59354,
+      "mobile": {
+        "file": "brute_m.mobile.glb",
+        "bytes": 2327784,
+        "tris": 30752
+      },
+      "materials": 15,
+      "textures": 18,
+      "clips": [
+        "Wave",
+        "Cheer",
+        "Laugh",
+        "Idle",
+        "Walk",
+        "Run",
+        "Dance",
+        "Punch",
+        "Hit_reaction",
+        "Sit_idle",
+        "Talk",
+        "Interact"
+      ],
+      "retargetedFromUAL": {
+        "Idle": {
+          "duration": 2.5,
+          "frames": 76
+        },
+        "Walk": {
+          "duration": 1.3333333730697632,
+          "frames": 41
+        },
+        "Run": {
+          "duration": 0.9166666865348816,
+          "frames": 29
+        },
+        "Dance": {
+          "duration": 1,
+          "frames": 31
+        },
+        "Punch": {
+          "duration": 0.8333333134651184,
+          "frames": 26
+        },
+        "Hit_reaction": {
+          "duration": 0.3333333432674408,
+          "frames": 11
+        },
+        "Sit_idle": {
+          "duration": 1.6666666269302368,
+          "frames": 51
+        },
+        "Talk": {
+          "duration": 2.9166667461395264,
+          "frames": 89
+        },
+        "Interact": {
+          "duration": 2,
+          "frames": 61
+        }
+      },
+      "vertexCompaction": "775206->43067 verts",
+      "sha256": "b719c4eda2103bb3be72ab51b717ce801f19b92c9afd8b0e934ab454713c9d58"
+    },
+    {
+      "file": "diva_f.avatar.glb",
+      "source": "diva_f.glb",
+      "bytesBefore": 18362848,
+      "bytes": 2095624,
+      "tris": 33770,
+      "mobile": {
+        "file": "diva_f.mobile.glb",
+        "bytes": 1363892,
+        "tris": 14836
+      },
+      "materials": 18,
+      "textures": 17,
+      "clips": [
+        "Wave",
+        "Cheer",
+        "Laugh",
+        "Idle",
+        "Walk",
+        "Run",
+        "Dance",
+        "Punch",
+        "Hit_reaction",
+        "Sit_idle",
+        "Talk",
+        "Interact"
+      ],
+      "retargetedFromUAL": {
+        "Idle": {
+          "duration": 2.5,
+          "frames": 76
+        },
+        "Walk": {
+          "duration": 1.3333333730697632,
+          "frames": 41
+        },
+        "Run": {
+          "duration": 0.9166666865348816,
+          "frames": 29
+        },
+        "Dance": {
+          "duration": 1,
+          "frames": 31
+        },
+        "Punch": {
+          "duration": 0.8333333134651184,
+          "frames": 26
+        },
+        "Hit_reaction": {
+          "duration": 0.3333333432674408,
+          "frames": 11
+        },
+        "Sit_idle": {
+          "duration": 1.6666666269302368,
+          "frames": 51
+        },
+        "Talk": {
+          "duration": 2.9166667461395264,
+          "frames": 89
+        },
+        "Interact": {
+          "duration": 2,
+          "frames": 61
+        }
+      },
+      "vertexCompaction": "385290->21405 verts",
+      "sha256": "1b2b13697d31c220f74b262b8912e072da2f3cba43af8c592621f4d2b2990711"
+    },
+    {
+      "file": "lean_f.avatar.glb",
+      "source": "lean_f.glb",
+      "bytesBefore": 17630504,
+      "bytes": 2438056,
+      "tris": 35904,
+      "mobile": {
+        "file": "lean_f.mobile.glb",
+        "bytes": 1688652,
+        "tris": 15610
+      },
+      "materials": 16,
+      "textures": 16,
+      "clips": [
+        "Wave",
+        "Cheer",
+        "Laugh",
+        "Idle",
+        "Walk",
+        "Run",
+        "Dance",
+        "Punch",
+        "Hit_reaction",
+        "Sit_idle",
+        "Talk",
+        "Interact"
+      ],
+      "retargetedFromUAL": {
+        "Idle": {
+          "duration": 2.5,
+          "frames": 76
+        },
+        "Walk": {
+          "duration": 1.3333333730697632,
+          "frames": 41
+        },
+        "Run": {
+          "duration": 0.9166666865348816,
+          "frames": 29
+        },
+        "Dance": {
+          "duration": 1,
+          "frames": 31
+        },
+        "Punch": {
+          "duration": 0.8333333134651184,
+          "frames": 26
+        },
+        "Hit_reaction": {
+          "duration": 0.3333333432674408,
+          "frames": 11
+        },
+        "Sit_idle": {
+          "duration": 1.6666666269302368,
+          "frames": 51
+        },
+        "Talk": {
+          "duration": 2.9166667461395264,
+          "frames": 89
+        },
+        "Interact": {
+          "duration": 2,
+          "frames": 61
+        }
+      },
+      "vertexCompaction": "428545->22555 verts",
+      "sha256": "615715ca56f7dedc4be55e986d4cfc6a8ddc6ca87dc9b9c98e2cd6ad21915c7d"
+    },
+    {
+      "file": "raver_m.avatar.glb",
+      "source": "raver_m.glb",
+      "bytesBefore": 21402100,
+      "bytes": 3129720,
+      "tris": 47830,
+      "mobile": {
+        "file": "raver_m.mobile.glb",
+        "bytes": 2414592,
+        "tris": 28580
+      },
+      "materials": 17,
+      "textures": 17,
+      "clips": [
+        "Wave",
+        "Cheer",
+        "Laugh",
+        "Idle",
+        "Walk",
+        "Run",
+        "Dance",
+        "Punch",
+        "Hit_reaction",
+        "Sit_idle",
+        "Talk",
+        "Interact"
+      ],
+      "retargetedFromUAL": {
+        "Idle": {
+          "duration": 2.5,
+          "frames": 76
+        },
+        "Walk": {
+          "duration": 1.3333333730697632,
+          "frames": 41
+        },
+        "Run": {
+          "duration": 0.9166666865348816,
+          "frames": 29
+        },
+        "Dance": {
+          "duration": 1,
+          "frames": 31
+        },
+        "Punch": {
+          "duration": 0.8333333134651184,
+          "frames": 26
+        },
+        "Hit_reaction": {
+          "duration": 0.3333333432674408,
+          "frames": 11
+        },
+        "Sit_idle": {
+          "duration": 1.6666666269302368,
+          "frames": 51
+        },
+        "Talk": {
+          "duration": 2.9166667461395264,
+          "frames": 89
+        },
+        "Interact": {
+          "duration": 2,
+          "frames": 61
+        }
+      },
+      "vertexCompaction": "659991->38823 verts",
+      "sha256": "22f3c800e26fb85bd482d53659096b5c158924002c14eae1bc7f4997921e576f"
+    }
+  ]
+}

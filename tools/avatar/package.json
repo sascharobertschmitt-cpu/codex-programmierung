@@ -1,0 +1,13 @@
+{
+  "name": "afterhours-avatar-tools",
+  "private": true,
+  "type": "module",
+  "description": "Offline asset tools (not shipped to players). Install: npm install --ignore-scripts",
+  "dependencies": {
+    "@gltf-transform/core": "^4.1.0",
+    "@gltf-transform/extensions": "^4.1.0",
+    "@gltf-transform/functions": "^4.1.0",
+    "sharp": "^0.33.5",
+    "meshoptimizer": "^0.22.0"
+  }
+}
