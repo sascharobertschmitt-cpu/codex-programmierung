@@ -317,3 +317,26 @@ Jede Änderung ist einzeln abschaltbar. **Standardverhalten des Spiel-Labs (`aft
 - Tests: rules 8/8, test_state ok, test_facade ok, test_reference ok (Grundstück 7,6k / Bar 9,9k / Club 19,1k Dreiecke), `node --check` ok. Der Draw-Call-Zähler schwankt headless stark und wird nicht als Messwert gewertet.
 - Offen: Asphalt wirkt kühl-blau, Betontextur mit diagonalen Streifen, Grasbüschel aus Spielkamera kaum sichtbar, gleiches Fensterraster je Geschoss, Duell-Ring verdeckt den Gebäudefuß rechts, Statisten statisch, keine Gerätemessung.
 - **Autor-Scorecard (keine Freigabe):** World composition 1 · Architecture 2 · Materials 2 · Lighting 2 · Character identity 1 · Game readability 2 · Quality and fit 2 · Interface 1 → **13/16.** Die drei Einsen betreffen Viertel, Figuren und HUD und sind innerhalb eines reinen Lot-Umbaus nicht lösbar.
+
+
+## Rollout der sechs übrigen Locations (17.12.2026)
+
+**Status: umgesetzt, visuelle Abnahme ausstehend.** AFTERWERK (f01), ARKADE (f02), DEPOT (f05), ECHO (f07), KATHODE (f09), HALLE 09 (f11), je drei Baustufen nach den privaten Referenzen. Code: `play/labs/js/dv3-ref2.js`, Generatoren in `gen/`. Abschaltbar mit `?off=rollout`. Feld-IDs, Venue-Keys, Spielmechanik und Ausrüstungsstufen unverändert.
+
+Bilder (Headless-WebGL, SwiftShader, Profil C2, kein Gerät): `screenshots/rollout/`.
+
+**KESSEL:** Die ungewollten Änderungen durch den Fassadengenerator (Okulus, Seitenfenster) sind zurückgenommen; alle Module aus dem Stand `abd4aa5` sind im Pack inhaltsgleich.
+
+**Zählwerte (keine FPS), ganzes Viertel, alle Clubs, Übersicht, vorher (`?off=rollout`) → nachher**
+
+| | vorher | nachher |
+|---|---|---|
+| aktive Dreiecke (C2) | 155,8k | 145,5k |
+| aktive Meshes (B / C2) | 303 / 310 | 354 / 361 (+17 %) |
+| `kit.bin` roh / gzip | 6,40 / 1,27 MB | 9,77 / 1,72 MB |
+
+Der Draw-Call-Zähler schwankt headless zwischen Läufen (C2 nachher 1810 bis 2420) und ist nicht belastbar. Die höhere Mesh-Zahl ist ein echtes Risiko auf schwachen Handys und muss dort gemessen werden. Größtes Club-Gebäude: 19,6k Dreiecke (Budget 60k).
+
+**Gebäudebezogene Schwächen (Autor-Einschätzung):** AFTERWERK und DEPOT haben flachere Wandflächen als die Vorlage; das KATHODE-Seitenschild sitzt leicht abgesetzt; die Silhouetten im HALLE-09-Tor sind dunkel. Alle Gebäude wirken dunkler und kühler als die Referenzen (Licht und Straße sind der spätere gemeinsame Schritt). Die Feldtafeln verdecken Teile der Eingänge.
+
+**Übertragenes aus den Unity-Leitfäden (Unreal: nichts, der Plugin steuert nur den Editor):** Schattenwerfer zuerst reduzieren (flache Böden und Lichtkarten der neuen Lots werfen keinen Schatten), ein gemeinsames Lackmaterial für alle Farben. Offen: KTX2/Basis (Encoder liegt in `ktx2/`, braucht Transcoder und Gerätetest) und Messung in echten Browsern inkl. iOS Safari. Instancing/LOD bringen bei der festen Iso-Kamera wenig (Einschätzung, nicht gemessen).

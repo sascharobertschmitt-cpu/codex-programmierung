@@ -151,3 +151,10 @@ Umgesetzt je per Schalter (Details/Tabelle README „Optimierungen nach Freigabe
 
 ### Update: REAKTOR 23 Revision 3 (17 December 2026)
 Ausgangs-SHA `697a028`. Nur `play/labs/js/dv3-ref.js` (REF.fabrik) + Bilder/Doku: ruhiger Boden, Pfeiler-Aufwärtslicht, Schildrahmen, Sträucher. Tests headless grün. Scorecard Autor 13/16; 14 erst mit Arbeit an Viertel, Figuren oder HUD erreichbar. **Offen:** Owner-Abnahme (inkl. KESSEL-Okulus/Seitenfenster aus Revision 2), Gerätemessung, `AFTERHOURS_Art_Direction.zip` lag der Session nicht vor. Details: District-V2-README.
+
+
+### Update: Rollout sechs Locations (17 December 2026, branch `claude/zealous-feynman-7l2evv`)
+**Status: AFTERWERK, ARKADE, DEPOT, ECHO, KATHODE, HALLE 09 built in three stages; KESSEL generator side effects reverted. Owner visual approval PENDING.** No mechanics, production, DB or main change. Details/numbers: district-v2 README "Rollout".
+- Tests (headless only): `test_club_rules.js` 8/8, `test_state.cjs`, `test_facade.py`, `test_reference.cjs` pass; `node --check` of `dv3-*.js`.
+- Risk: +17% active meshes in the all-clubs overview, `kit.bin` +3.4 MB raw (+0.45 MB gzip). Not measured on any device.
+- Master package received by owner (private, not committed): inventory against the implementation is the next step; no global changes (HUD, quarter, special fields, characters) without approval. Priority per package: playable game for 31.12 (freeze 28.12).

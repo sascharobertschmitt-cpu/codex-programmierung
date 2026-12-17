@@ -23,8 +23,8 @@
       lot.groups.s0 = h.buildPlot(kit, f.venue, S, +f.id.slice(1) + 3); lot.groups.s1 = DV.build.bar(kit, f.venue, S); lot.groups.s2 = DV.build.club(kit, f.venue, S);
       lot.groups.e1 = DV.build.equip(kit, f.venue, S, 1); lot.groups.e2 = DV.build.equip(kit, f.venue, S, 2); lot.groups.e3 = DV.build.equip(kit, f.venue, S, 3);
       // rollout lots: flat decals, glows and tiny foliage cast no readable shadow, so keep them out of the shadow pass
-      const NOCAST = DV.REF && DV.REF[f.venue] && DV.REF[f.venue].lightShadows ? /Glow|Pool|Wash|Cone|Decal|Puddle|Crowd|Bulb/i : null;
-      for (const k in lot.groups) lot.groups[k].forEach(m => { m.parent = root; if (shadow && !/ground/.test(m.name) && !(NOCAST && NOCAST.test(m.name.split('/')[1] || ''))) shadow.addShadowCaster(m); m.setEnabled(false); });
+      const NOCAST = DV.REF && DV.REF[f.venue] && DV.REF[f.venue].lightShadows ? /Glow|Pool|Wash|Cone|Decal|Puddle|Crowd|Bulb|Interior|Glass|Asphalt/i : null;
+      for (const k in lot.groups) lot.groups[k].forEach(m => { m.parent = root; const bb = NOCAST && m.getBoundingInfo && m.getBoundingInfo().boundingBox; if (shadow && !/ground/.test(m.name) && !(NOCAST && (NOCAST.test(m.name.split('/')[1] || '') || (bb && bb.maximum.y - bb.minimum.y < .25)))) shadow.addShadowCaster(m); /* rollout lots: flat ground and light cards cast nothing useful */ m.setEnabled(false); });
       // signs
       const FX = (DV.REF && DV.REF[f.venue] && DV.REF[f.venue].fx) || {}, RS = DV.REF && DV.REF[f.venue] && DV.REF[f.venue].sign, sp = (RS && RS.club) || SIGN[v.arch], E = h.edges(v);
       lot.signBar = h.signPlane(scene, 'signBar_' + f.id, v.name, v.accent, (RS && RS.bar && RS.bar[3]) || Math.min(v.W - 5, 5.2), (RS && RS.bar && RS.bar[4]) || .85, { fs: 54 }); lot.signBar.parent = root; lot.signBar.position.set(-v.W / 2 + (v.W - 4 > 10 ? 5 : 2) + Math.min(v.W - 4, 10) / 2 - 0, 3.65, E.z0 - .12); if (RS && RS.bar) lot.signBar.position.set(RS.bar[0], RS.bar[1], E.z0 + RS.bar[2]); lot.signBar.setEnabled(false);
