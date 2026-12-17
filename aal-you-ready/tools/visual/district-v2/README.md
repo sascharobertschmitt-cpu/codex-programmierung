@@ -172,3 +172,40 @@ Interpretation: Die Konsolidierung spart Materialien und Texturobjekte (JS-Overh
 - **A visuelle Referenztreue:** Owner-Urteil offen. Autor-Einschätzung: Straße, Gehwege, Schornstein, Statisten, Eingang deutlich näher an R1/R2; weiter fehlend: Treppengiebel, unregelmäßige Steinplatten, Fensterlicht der Nicht-Kesselhaus-Lots (nur Pegelanpassung), Schornsteine der übrigen Lots nicht beleuchtet, Pflanzen bleiben Kartenlaub.
 - **B technische Qualität:** `node tools/test_club_rules.js` 8/8, `test_state.cjs`, `test_reference.cjs` (Club 19,5k / Bar 12,2k / Grundstück 7,2k Dreiecke, Budget ≤ 60k), Syntaxprüfung aller `dv3-*.js`, Packen byte-identisch.
 - **C mobile Performance:** nicht gemessen. Budget bleibt vorläufig.
+
+## Rendering-Pipeline-Lab (Rendering-Referenzpaket V1)
+**Status: Lab und Profile A–D gebaut, Owner-Entscheidung zum Profil AUSSTEHEND. Architektur, Spielmechanik, Spiel-Lab (`afterhours-district-party.html`) und andere Lots unverändert; kein Rollout.** Referenzbilder des Pakets liegen bewusst nicht im öffentlichen Repo.
+
+**Dateien (neu, additiv):** `play/labs/afterhours-render-lab.html` (Kopie der Spielseite + ein Script), `play/labs/js/dv3-render.js` (Effekte, Profile, `RENDER.metrics()/freeze()/set()`), `tools/visual/district-v2/render_shot.cjs` (Capture-Harness). Keine neuen Assets, kein CDN, keine neue Lizenz: Umgebung, Rauheitsmaske und Kontaktmasken werden zur Laufzeit per Canvas erzeugt.
+
+**Ist-Zustand der Pipeline (Profil A, gemessen/gelesen):** Babylon 7.54.3 (Spiel-Lab wie Architekturprototyp), WebGL2, PBR-Kit-Materialien, Mond-`DirectionalLight` mit ShadowGenerator (2048, PCF auf `high`), Hemi + warmes Fülllicht, ACES, Exposure 1,4, Kontrast 1,18, Vignette 1,3, GlowLayer (512, Blur 24, 0,35) nur auf `high`, **keine** Szenen-Environment-Textur (die generierte Nachtkubus-Textur hängt nur an einzelnen Materialien), `hardwareScaling` 1 (1,5 auf `low`). Der Engine-Canvas ignoriert DevicePixelRatio: bei 390×844 CSS-px und DPR 2 rendert er 390×844 Pixel und wird hochskaliert (weich) — Befund, nicht geändert. Kit-Channel-Layout (ORM/Normal) und Texturfarbräume habe ich in diesem Schritt **nicht** neu verifiziert.
+
+**Schalter:** `?profile=A|B|C|D`, `?fx=a,b` / `?nofx=a,b`, Feintuning `exp con envi wetscale wetenv lampi lampr glowi ssaor ssaos select=<feld>`, `?fx=testplane` (Materialkugeln). Effekte: `ip` (Exposure 1,3/Kontrast 1,12/Vignette 1,1), `env` (generierter Nachtkubus als Szenen-IBL, 0,55), `wetmask` (kachelbare Rauheitsmaske für die Straße), `contact` (Kontaktmasken, 2 Instanz-Draws), `tilecalm` (ruhigere Feldmarker, Auswahl über `select`), `glowoff` (Glow aus), `lamps` (4 Spotlights an den Pilastern, nur Kesselhaus-Fassade), `glowsel` (Glow nur für Emitter, Feldmarker/Lichtpools ausgeschlossen), `ssao` (SSAO2, halbe Auflösung). Profile: B = ip+env+wetmask+contact+tilecalm+glowoff; C = ip+env+wetmask+contact+lamps+glowsel+tilecalm; D = C+ssao. Jeder Effekt hat einen Disposer (`RENDER.set(name,false)`).
+
+**Screenshots** (`screenshots/render/`, Headless-WebGL/SwiftShader, Kamera eingefroren, Rest-Rauschen A↔A ≈ 1 % > 8 Stufen): `1-profile-ABCD-uebersicht.jpg` (A oben links, B oben rechts, C unten links, D unten rechts), `2-detail-1..5-*-A-links-C-rechts.jpg`, `3-viertel-…jpg`, `4-portrait-390x844-dpr2-…jpg` (mit HUD).
+
+**Messung** (Standardkamera, 1280×720, DPR 1; Zählwerte; Draw-Call-Zähler headless nur grob):
+| | A | B | C | D |
+|---|---|---|---|---|
+| aktive Dreiecke | 149.334 | 149.396 | 149.396 | 149.396 |
+| Meshes (aktiv) | 369 (170) | 402 (201) | 402 (201) | 402 (201) |
+| aktive Materialien | 136 | 138 | 138 | 138 |
+| Texturobjekte / Bilddateien | 262 / 103 | 265 / 103 | 265 / 103 | 274 / 109 |
+| Lichter / Schatten-Quellen | 3 / 1 | 3 / 1 | 7 / 1 | 7 / 1 |
+| Post-Pipelines / Glow-Layer | 0 / 1 | 0 / 1 (aus) | 0 / 1 | 1 / 1 |
+| Draw Calls (Engine-Zähler) | 1942 | 963 | 1017 | 1273 |
+Renderauflösung 1280×720 in allen Profilen. Keine FPS/GPU-Zeit (SwiftShader ist nicht aussagekräftig). Der niedrige B-Wert entsteht vor allem durch das abgeschaltete Glow-Layer (zusätzliche Szenendurchläufe); das ist die Hypothese, nicht auf einem Gerät bestätigt.
+
+**Pro Referenz (Bildvergleich, keine Eigenwertung):**
+1. Fassadenbeleuchtung — **teilweise**: Profil C zeigt warme, einzeln erkennbare Lichtkegel an den Pilastern mit dunklen Lücken und sichtbarer Klinkerstruktur. Abweichung: nur die vier Wandlampen wirken, Kegel sind weich statt klar begrenzt, keine Lampenköpfe-Aufwertung.
+2. Fensterbeleuchtung — **offen**: Fensterebenen unverändert; die Pipeline-Effekte ändern die Tiefenwirkung nicht erkennbar. Selektiver Glow ist schwach.
+3. Straßenmaterial — **offen/teilweise**: Rauheitsmaske und Umgebungsspiegelung sind aktiv, aber im Bild kaum sichtbar; keine warmen gebrochenen Lampenreflexe, Pfützen wie vorher (blaue Flecken).
+4. Materialqualität — **teilweise**: mehr Kontrast macht den Klinker lesbarer; Kanalmapping/Farbräume/Texeldichte nicht geprüft.
+5. Schatten und Tiefe — **teilweise**: Kontaktmasken erden Wartende, Pflanzenkübel, Poller, Bäume und Vordach sichtbar; an Pollern etwas hart.
+6. Farbmanagement — **teilweise**: kühler Rahmen und wärmere Akzente deutlicher; Himmels-/IBL-Trennung vom Direktlicht, ACES-vs-Standard-Vergleich und gestufte Emission fehlen.
+
+**Feldmarker:** `tilecalm` (Ring 0,3, Einlage 0,5; Auswahl `?select=f08` Ring 0,85) — Wirkung sichtbar, aber Auswahlzustand nur im Lab-Schalter, das Spiel hat keinen eigenen. Pick-Meshes und Spielzustände wurden nicht verändert; Klick/Touch-Fläche nicht erneut getestet.
+
+**Profil D (SSAO2):** erzeugt zusätzliche dunkle Ränder, im Bild kein erkennbarer Gewinn gegenüber C bei zusätzlichem Pass und 9 Texturobjekten. Empfehlung: nicht verfolgen, solange kein Gerätevorteil belegt ist.
+
+**Offen/nicht verifiziert:** echte iOS-/Android-Geräte (Testpfad: `afterhours-render-lab.html?profile=C` mit `?tier=mid`, `RENDER.metrics()` in der Konsole, 15 min Lauf, Median/p95 aus `engine.getFps`/Frame-Zeit), Dachfenster-/Fenstertiefe, warme Straßenreflexe, Kanal-/Farbraumprüfung, Kontaktmasken für andere Lots (bewusst nicht übertragen), DPR-Skalierung.

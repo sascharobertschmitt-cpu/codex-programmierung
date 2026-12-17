@@ -83,3 +83,13 @@ Owner hat den Arbeitsplan freigegeben (E1–E3 bestätigt) und verlangt zuerst e
 - **Messung (Zählwerte, keine FPS):** Materialien 306 → 276, Texturobjekte 362 → 262, Dreiecke 252,6k → 265,4k, Meshes 410 → 450. `kit.bin` 4,2 → 5,4 MB.
 - **Offen:** Owner-Urteil; Gerätemessung/FPS/iOS/Android; Treppengiebel, unregelmäßige Steinplatten; Fensterlicht-Differenzierung der anderen Lots; Bar-Eingang unverändert; Statisten statisch; Charakter-/HUD-Prüfung; `kit.bin`-Größe (Personenmodule) ggf. reduzieren.
 - **Nächste Aktion:** Owner prüft Vergleichsbilder; danach gezielte Nachbesserung oder Freigabe des Typologie-Rollouts.
+
+
+### Update: Rendering-Pipeline-Lab (17 December 2026, branch `claude/zealous-feynman-7l2evv`)
+**Status: separates Render-Lab mit Profilen A–D gebaut, Owner-Entscheidung zum Profil AUSSTEHEND. Architektur, Spielmechanik, Spiel-Lab und andere Lots unverändert, kein Rollout, keine Produktions-/DB-Änderung.** Details, Schalter, Messung und Pro-Referenz-Bewertung: `tools/visual/district-v2/README.md` („Rendering-Pipeline-Lab“).
+- **Neu:** `play/labs/afterhours-render-lab.html`, `play/labs/js/dv3-render.js`, `tools/visual/district-v2/render_shot.cjs`, Screenshots `screenshots/render/` (Headless-SwiftShader, kein Gerät). Referenzbilder des Pakets nicht im Repo.
+- **Ergebnis:** Profil C zeigt sichtbar mehr Licht-/Materialkontrast (warme Pilasterkegel, Kontaktschatten); Fenstertiefe und warme Straßenreflexe **offen**; Profil D (SSAO2) ohne erkennbaren Gewinn. Draw-Call-Zähler headless nur grob, keine FPS.
+- **Tests:** rules 8/8, test_state ok, test_reference ok, `node --check` aller `dv3-*.js` ok (alles headless).
+- **Befund:** Engine rendert ohne DPR-Anpassung (390×844 intern bei DPR 2).
+- **Nicht verifiziert:** Geräte iOS/Android, 15-Minuten-Lauf, Kanal-/Farbraumprüfung, Klick/Touch der Marker.
+- **Nächste Aktion:** Owner wählt Profil nach Bildvergleich; dann Fensterlicht/Straßenreflexe nachziehen und auf echtem Gerät messen.
