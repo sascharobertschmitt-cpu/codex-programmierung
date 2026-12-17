@@ -63,7 +63,7 @@
     // ---- street furniture: lamp posts ----
     const lampM = pm('lamp', '#23272f', { metal: .8, rough: .4 }), bulb = emis('lampBulb', '#ffcf8a', 1.4), furn = kit.build('furniture', n => mats[n]);
     const lamps = []; const lamp = (x, z, yaw) => { furn.cyl(lampM, x, 2.6, z, .12, .16, 5.2, 8); const dx = Math.sin(yaw * Math.PI / 180) * .9, dz = Math.cos(yaw * Math.PI / 180) * .9; furn.box(lampM, x + dx / 2, 5.15, z + dz / 2, .1, .1, .9, yaw); furn.box(bulb, x + dx, 5.05, z + dz, .35, .12, .35); lamps.push([x + dx, z + dz]); };
-    for (let x = -26; x <= 28; x += 9) { lamp(x, -19.6, 180); lamp(x, 19.6, 0); }
+    for (let x = -26; x <= 28; x += 9) { lamp(x, -19.6, 180); if (x !== 1) lamp(x, 19.6, 0); } // no lamp post in front of the Kesselhaus entrance
     for (let z = -14; z <= 16; z += 9) { lamp(-29.6, z, 90); lamp(29.6, z, 270); }
     for (let x = -18; x <= 18; x += 9) lamp(x, -12.4, 0); for (let z = -8; z <= 8; z += 8) { lamp(-22.4, z, 90); lamp(22.4, z, 270); }
     furn.box(pm('fwall', '#2a2f39', {}), 0, 0, 0, .01, .01, .01);

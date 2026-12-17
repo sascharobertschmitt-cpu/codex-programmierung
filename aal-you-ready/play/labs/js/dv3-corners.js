@@ -7,7 +7,7 @@
     const t = new B.DynamicTexture('tile_' + f.id, { width: 256, height: 256 }, scene, true), c = t.getContext(), col = DV.KIND_COLOR[f.kind];
     c.clearRect(0, 0, 256, 256); const r = 26;
     c.beginPath(); c.moveTo(r, 8); c.lineTo(256 - r, 8); c.quadraticCurveTo(248, 8, 248, r); c.lineTo(248, 256 - r); c.quadraticCurveTo(248, 248, 256 - r, 248); c.lineTo(r, 248); c.quadraticCurveTo(8, 248, 8, 256 - r); c.lineTo(8, r); c.quadraticCurveTo(8, 8, r, 8); c.closePath();
-    c.fillStyle = 'rgba(14,17,24,.86)'; c.fill(); c.lineWidth = 9; c.strokeStyle = col; c.shadowColor = col; c.shadowBlur = 16; c.stroke(); c.shadowBlur = 0;
+    c.fillStyle = 'rgba(14,17,24,.6)'; c.fill(); c.lineWidth = 9; c.strokeStyle = col; c.shadowColor = col; c.shadowBlur = 16; c.stroke(); c.shadowBlur = 0;
     c.fillStyle = col; c.font = '700 96px system-ui,Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(num).padStart(2, '0'), 128, 100);
     c.fillStyle = '#eef2f8'; let fs = 34; c.font = '600 ' + fs + 'px system-ui,Arial'; while (c.measureText(label.toUpperCase()).width > 216 && fs > 16) { fs -= 2; c.font = '600 ' + fs + 'px system-ui,Arial'; } c.fillText(label.toUpperCase(), 128, 180); t.update(); t.hasAlpha = true; return t;
   }

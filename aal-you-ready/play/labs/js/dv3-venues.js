@@ -40,10 +40,11 @@
     tintMat('MI_Trim_MetalConcrete', [tint[0] * .9 + .1, tint[1] * .9 + .1, tint[2] * .9 + .1]);
     // night: windows are lit by stage (set via setLit); interiors glow warm, glass is dark with a tinted reflection
     const fi = M.MI_FakeInterior.clone('MI_FakeInterior_' + key); fi.emissiveTexture = fi.albedoTexture; fi.emissiveColor = C3(0, 0, 0); out.MI_FakeInterior = fi;
-    out.__lit = lvl => { const k = [0.0, 0.34, 0.6][lvl] || 0; fi.emissiveColor = C3(1.0 * k, 0.74 * k, 0.44 * k); fi.albedoColor = C3(.2 + .4 * k, .2 + .36 * k, .22 + .3 * k); };
+    const fis = [fi]; for (let n = 1; n <= 4; n++) { const c = M['MI_FakeInterior_' + n]; if (!c) continue; const cc = c.clone('MI_FakeInterior_' + n + '_' + key); cc.emissiveTexture = cc.albedoTexture; cc.emissiveColor = C3(0, 0, 0); out['MI_FakeInterior_' + n] = cc; fis.push(cc); } // prefab buildings use the numbered variants
+    out.__lit = lvl => { const k = [0.0, 0.5, 0.8][lvl] || 0; for (const f of fis) { f.emissiveColor = C3(1.0 * k, 0.74 * k, 0.44 * k); f.albedoColor = C3(.2 + .4 * k, .2 + .36 * k, .22 + .3 * k); } };
     out.__lit(0);
     for (const n of ['MI_Trim_Dark', 'MI_Trim_Green', 'MI_Concrete', 'MI_Glass', 'MI_InteriorWall', 'MI_Ornaments']) out[n] = M[n];
-    const roof = M.MI_Concrete.clone('MI_Asphalt_roof_' + key); roof.albedoColor = new B.Color3(.5, .5, .56); out.MI_Asphalt = roof; // gravel roofs read lighter than the road
+    const roof = M.MI_Concrete.clone('MI_Asphalt_roof_' + key); roof.albedoColor = new B.Color3(.4, .39, .42); out.MI_Asphalt = roof; // gravel roofs read lighter than the road
     out.accent = H(v.accent); return out;
   }
   function plainMat(kit, name, hex, o) { return (o && o.metal > .4) ? kit.metal(hex) : kit.matte(hex); } // procedural fittings -> shared vertex-coloured materials

@@ -13,9 +13,10 @@
   function shellOf(b, topY) { b.put(PRE, 0, 0, FZ, 0, { clipY: topY, skip: SKIP }); }
   // the prefab's side walls are blank panels: clad them with real window bays (same trim family as the facade) so the corner reads from the iso camera
   function sideBays(b, floors) {
+    for (let f = 0; f < floors; f++) for (const x of [-7.6, 7.6]) b.put('Trim_Column_Center', x, f * 3, -6.4, 0); // corner pilasters hide the seam between prefab and cladding
     const e = { x0: -7.58, x1: 7.58, z0: -6.3, z1: 6 };
     for (let f = 0; f < floors; f++) {
-      const row = ['Trim_Window', 'Trim_Plain_3', 'Trim_Window', 'Trim_Window', 'Trim_Plain_3', 'Trim_Window'];
+      const row = f === 0 ? ['Trim_Window', 'Trim_Plain_3', 'Trim_Window', 'Trim_Window', 'Trim_Plain_3', 'Trim_Window'] : ['Brick_Window_Trim_Single', 'Brick_Plain_3', 'Brick_Window_Trim_Single', 'Brick_Window_Trim_Single', 'Brick_Plain_3', 'Brick_Window_Trim_Single']; // stone base, red-brick upper floors like the facade
       h.run(b, e, 'W', f * 3, row); h.run(b, e, 'E', f * 3, row);
     }
   }
@@ -31,7 +32,7 @@
   }
 
   REF.kessel = {
-    sign: { club: [DOORX, 2.75, -2.1, 4.6, .85], bar: [DOORX, 2.45, -1.72, 4.0, .62] },
+    sign: { club: [DOORX, 4.55, -.7, 4.4, .72], bar: [DOORX, 4.3, -.7, 3.6, .6] },
     plot(kit, key, S, seed) {
       const E = h.edges(V.kessel), b = kit.build(key + '_s0', n => S[n] || kit.mats[n]);
       ground(b, S, E);
@@ -45,15 +46,18 @@
     bar(kit, key, S) {
       const E = h.edges(V.kessel), b = kit.build(key + '_s1', n => S[n] || kit.mats[n]), TOP = 4.95, R = { x0: -8, x1: 8, z0: -6.6, z1: 7.4 };
       ground(b, S, E); shellOf(b, TOP); sideBays(b, 1); roofOf(b, S, TOP, R);
-      canopy(b, DOORX, 4.6, 1.0, 3.3, E.z0 - .6);
+      // rooftop terrace: marble deck (kit floor, default material), low railing from Trim_Wall_Guard modules inside the cornice
+      const deck = kit.mats.MI_InteriorFloor.clone('terraceDeck'); deck.albedoColor = new B.Color3(.55, .5, .46);
+      for (let x = -6; x < 6; x += 4) for (let z = -5.4; z < 6; z += 4) b.put('Floor_4x4', x + 2, TOP + .04, z + 2, 0, { mat: { MI_InteriorFloor: deck } });
+      for (let x = -6.8; x < 6.8; x += 2) { b.put('Trim_Wall_Guard', x + 1, TOP, -6.0, 0); b.put('Trim_Wall_Guard', x + 1, TOP, 6.6, 180); }
+      for (let z = -6.0; z < 6.6; z += 2) { b.put('Trim_Wall_Guard', -7.0, TOP, z + 1, 90); b.put('Trim_Wall_Guard', 7.0, TOP, z + 1, -90); }
       plants(b, [[-6.1, E.z0 - 1.2, .12], [5.5, E.z0 - 1.2, .12]]);
-      b.put('Own_Sofa', -2.4, TOP + .15, 1.2, 0, { s: 1.5 }); b.put('Own_Sofa', 2.4, TOP + .15, 1.2, 180, { s: 1.5 }); b.put('Prop_ACUnit', 6.2, TOP + .15, 6, 180); plants(b, [[-6.2, 1.5, TOP + .15], [6.2, 1.5, TOP + .15], [-6.2, 5.5, TOP + .15]]);
+      b.put('Own_Sofa', -2.4, TOP + .1, 1.2, 0, { s: 1.5 }); b.put('Own_Sofa', 2.4, TOP + .1, 1.2, 180, { s: 1.5 }); b.put('Prop_ACUnit', 6.2, TOP + .15, 6, 180); plants(b, [[-6.2, 1.5, TOP + .15], [6.2, 1.5, TOP + .15], [-6.2, 5.5, TOP + .15]]);
       return b.emit(null);
     },
     club(kit, key, S) {
       const E = h.edges(V.kessel), b = kit.build(key + '_s2', n => S[n] || kit.mats[n]), TOP = 9.2, R = { x0: -8, x1: 8, z0: -6.6, z1: 7.4 };
       ground(b, S, E); shellOf(b, TOP); sideBays(b, 3); h.parapet(b, R, TOP, 'brick'); h.mansard(b, R, TOP + .2);
-      canopy(b, DOORX, 5.0, 1.4, 3.7, E.z0 - .6);
       plants(b, [[-5.2, E.z0 - 1.2, .12], [4.6, E.z0 - 1.2, .12]]);
       for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) b.put('Prop_Bollard', DOORX + sx * 3.4, .12, E.z0 - 3.4 - i * 1.5, 0);
       b.put('Prop_ACUnit', 3.0, TOP + 3.4, 2.5, 180); b.put('Prop_ACUnit', -3.0, TOP + 3.4, 3.0, 160);

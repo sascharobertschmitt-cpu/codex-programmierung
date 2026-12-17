@@ -71,3 +71,8 @@ Verified: a fresh fetch+pack produced **byte-identical** `kit.bin`, `kit.json` a
 - Neighbouring lots (Nachtschicht, Dachboden) share the mansard typology; typology table for the rollout is not done.
 - Plaza chimney/Lagerhalle chimney can occlude the Kesselhaus entrance from the home camera. Lasers (equip 3) remain visually busy.
 - No real-device or 15-minute performance measurement; no canonical state contract on this branch (mock adapter only).
+
+### Revision 2 (after owner feedback "visual quality not sufficient yet")
+Changes: warm lit windows (numbered prefab FakeInterior materials were previously not driven by the night lighting), red-brick upper floors on the side walls with stone corner pilasters (corner seam removed), mansard roof kept, club sign moved onto the facade frieze (canopy removed), bar terrace with marble deck and railing instead of a bare roof, darker roof gravel, softer field tile plate, 2 lasers instead of 3 and dimmer, Lagerhalle chimney moved to its far end, one street lamp removed in front of the Kesselhaus entrance.
+Screenshots (identical camera, `?only=f08&focus=f08&half=9&alpha=-2.356&hud=0&stage=N`): `screenshots/ref-1-grundstueck-perspektive.png`, `ref-2-bar-perspektive.png`, `ref-3-club-perspektive.png`; close-ups (`&at=-0.3,24&half=4&beta=.9`) `ref-N-*-nahaufnahme-eingang.png`; `ref-club-nahaufnahme-dach.png`; equipment `ref-club-equip1..3.png`; context `ref-kontext-strasse.png`, `ref-kontext-uebersicht.png`.
+Still weak: bar stage (flat terrace roof with heavy brown cornice, dark sofas), vacant plot is plain, white Kenney barriers look toy-like, ground shopfront interiors are dark, field tile still covers the entrance base. The old list of known gaps above remains valid except the chimney, lamp and laser points.

@@ -102,7 +102,7 @@
     const roofM = pm(kit, 'tin', '#52585f', { metal: .7, rough: .5 }), glass = emis(kit, 'skylight', '#ffcf8a', .5);
     const topY = 6.2; h.roofTiles(b, E, 6, 0);
     for (let i = 0; i < 4; i++) { const z = E.z0 + 1.2 + i * 2.4; b.box(S.MI_Trim_Dark, 0, topY + .9, z, 13.4, 1.8, .15); b.boxR(roofM, 0, topY + .75, z + 1.2, 13.4, .12, 2.7, .32, 0, 0); b.box(glass, 0, topY + 1.05, z + .1, 13.0, .9, .04); }
-    b.cyl(S.MI_Trim_Dark, E.x0 + 1.5, 9.5, E.z1 - 1.6, 1.2, 1.5, 8.2, 14); b.cyl(S.MI_Trim_Dark, E.x0 + 1.5, 14.0, E.z1 - 1.6, 1.6, 1.2, .5, 14);
+    b.cyl(S.MI_Trim_Dark, E.x1 - 1.5, 9.5, E.z1 - 1.6, 1.2, 1.5, 8.2, 14); b.cyl(S.MI_Trim_Dark, E.x1 - 1.5, 14.0, E.z1 - 1.6, 1.6, 1.2, .5, 14); // chimney on the far end so it does not hide the neighbouring Kesselhaus entrance from the home camera
     parapet(b, E);
     function parapet(b, E) { h.parapet(b, E, 6, 'metal'); }
   };

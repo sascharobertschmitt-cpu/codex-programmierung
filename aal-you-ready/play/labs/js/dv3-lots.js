@@ -40,8 +40,8 @@
       const bm = new B.StandardMaterial('beamM_' + f.id, scene); bm.emissiveColor = H(v.accent); bm.disableLighting = true; bm.opacityTexture = beamTexture(scene); bm.backFaceCulling = false; bm.alphaMode = B.Engine.ALPHA_ADD; bm.alpha = .15; bm.specularColor = C3(0, 0, 0);
       const top = v.floors * 3 + (v.arch === 'factory' || v.arch === 'depot' ? 0 : 0);
       for (let i = 0; i < 3; i++) { const c = B.MeshBuilder.CreateCylinder('beam_' + f.id + i, { diameterTop: 1.6, diameterBottom: .08, height: 20, tessellation: 12, cap: B.Mesh.NO_CAP }, scene); c.material = bm; c.parent = root; c.isPickable = false; c.position.set((i - 1) * 2.2, top + 1.0 + 10, E.z0 + 1.2); c.rotation.x = Math.PI; c.metadata = { i }; c.setEnabled(false); lot.beams.push(c); }
-      const lm = new B.StandardMaterial('laserM_' + f.id, scene); lm.emissiveColor = H(v.accent).scale(1.0).add(new B.Color3(.35, .35, .35)); lm.disableLighting = true; lm.alphaMode = B.Engine.ALPHA_ADD; lm.alpha = .45; lot.lasers = [];
-      for (let i = 0; i < 3; i++) { const c = B.MeshBuilder.CreateCylinder('laser_' + f.id + i, { diameter: .09, height: 15, tessellation: 4 }, scene); c.material = lm; c.parent = root; c.isPickable = false; c.position.set(0, top + 2.4, E.z0 + 1.2); c.setPivotPoint(new B.Vector3(0, -7.5, 0)); c.setEnabled(false); c.metadata = { i }; lot.lasers.push(c); }
+      const lm = new B.StandardMaterial('laserM_' + f.id, scene); lm.emissiveColor = H(v.accent).scale(1.0).add(new B.Color3(.35, .35, .35)); lm.disableLighting = true; lm.alphaMode = B.Engine.ALPHA_ADD; lm.alpha = .3; lot.lasers = [];
+      for (let i = 0; i < 2; i++) { const c = B.MeshBuilder.CreateCylinder('laser_' + f.id + i, { diameter: .09, height: 15, tessellation: 4 }, scene); c.material = lm; c.parent = root; c.isPickable = false; c.position.set(0, top + 2.4, E.z0 + 1.2); c.setPivotPoint(new B.Vector3(0, -7.5, 0)); c.setEnabled(false); c.metadata = { i }; lot.lasers.push(c); }
       lot.anchor = { entrance: new B.Vector3(0, 0, E.z0 - 1.5) };
       lot.setState = st => setState(lot, st, scene);
       lots[f.id] = lot;
