@@ -133,3 +133,42 @@ Drei Stufen aus identischer Kamera: `kh4-1-grundstueck-`, `kh4-2-bar-`, `kh4-3-c
 **B. Technische Qualität:** Tests grün (siehe oben), Pack reproduzierbar, Module wiederverwendbar parametrisiert, keine Boxen als sichtbare Details außer Betonpflanzkübel und Fundamentblöcke (bewusst Betonteile).
 **C. Mobile Performance:** nicht gemessen (kein Gerät). Budget bleibt vorläufig.
 **8-Punkte-Scorecard (Autor, keine Freigabe):** World composition 1 · Architecture 2 · Materials 2 · Lighting 2 · Character identity 1 (nicht neu geprüft) · Game readability 2 · Quality and fit 1 · Interface 1 (nicht neu geprüft) = **12/16**, unter 14/16. Eine gute Scorecard ersetzt keine Freigabe.
+
+## Globale Überarbeitung und Kesselhaus V4.1 (Freigabe des Owners: Architektur Kesselhaus grundsätzlich freigegeben; visuelle Abnahme und Rollout stehen aus)
+
+Jede globale Änderung ist ein eigener Commit **und** zur Laufzeit per URL abschaltbar: `?off=<schalter>[,<schalter>]` an `labs/afterhours-district-party.html`. Rückgängig im Code = `git revert` des genannten Commits.
+
+| Schalter | Wirkung (global, außer wo vermerkt) | Commit |
+|---|---|---|
+| `mats` | Materialkonsolidierung `styleFor`: Venue-Tönung als Vertexfarbe auf einem geteilten Materialklon je Basismaterial statt Klon je Venue. Soll **keine** sichtbare Änderung haben (Pixelvergleich: 0,2 % der Pixel > 8 Stufen, auf Rauschniveau von Avataranimation und Strahlen; Aus-Pfad vs. Vorher gleich) | `6a8b7ea` |
+| `wet` | Straße: dunkler, glänzender Asphalt mit Nachthimmel-Reflexion, 10 flache Pfützen, weiche Laternenreflexionen (instanziierte Streifen) `git log --grep=Straße` |
+| `walk` | Gehwege und Land in warmem Steinton, passend zum Vorplatz | „Gehwege" |
+| `tiles` | Feldmarkierung als bündige Steinplatte (opak, gemalte Nummer/Beschriftung, keine Glaskarte); Pick-Fläche unverändert; Poller-Lücke am Kesselhaus | „Feldmarkierungen" |
+| `light` | Szenenlicht ruhiger (Hemi 1,05→0,95, Mond 1,9→1,75, Warmfüllung 0,55→0,38), Fensterglut Bar/Club 0,5/0,8 → 0,62/1,0 | „Beleuchtung" |
+| `chim` | warme Aufhellung des Kesselhaus-Schornsteins (Modul `Gen_Wash_Chimney`), Plaza-Schornsteinleuchte rot → warmes Orange | „Schornstein" |
+| `veg` | Straßenbäume (8), Sträucher in den Plaza-Pflanzkästen, Grasbüschel an Bordsteinen, Pflanzbeet am Kesselhaus | „Vegetation" |
+| `door` | nur Kesselhaus Club: roter Läufer, Messingpfosten mit Samtseil, Türsteher, warmer Lichtschein | „Eingangsbereich" |
+
+Statisten (`genpeople.py`, Kesselhaus-spezifisch, kein Schalter; `?legacy=1` zeigt das alte Kesselhaus): neue Proportionen (breitere Schultern, größerer Kopf, Mantel/Hoodie/Kleid/Jacke, Frisuren, Accessoires), 10 Posen (stehen, Tasche, verschränkt, Gespräch, Telefon, jubeln, anlehnen, drei Sitzvarianten), glatt schattierte Gliedmaßen, **ein** Palettenmaterial `GEN_Folk` statt sieben Farbmaterialien. Sie sind statisch; die Spieler-Avatare bleiben die animierten.
+
+Neue generierte Module (alle wiederverwendbar, original, siehe `THIRD_PARTY_NOTICES.md`): `Gen_Wash_Chimney`, 16 Personenmodule, `Gen_Tree_A/B/C`, `Gen_TreePit`, `Gen_Tuft_A/B`, `Gen_Shrub_C/D`, `Gen_Carpet_1p7x3p4`, `Gen_Stanchion`, `Gen_Rope_1p2/1p6`. Kit: 182 Module, `kit.bin` 5,45 MB (vorher 4,21 MB), Packen weiterhin byte-identisch reproduzierbar.
+
+### Screenshots (Headless-Chromium/SwiftShader, kein Gerät)
+- Vorher/Nachher des ganzen Viertels, identische Kamera, gleicher Spielstand (`demo=1&seed=7`): `screenshots/global/vergleich-1-uebersicht.jpg`, `-2-kesselhaus-strasse`, `-3-plaza-schornstein`, `-4-sued-lots` (Einzelbilder `before-*.jpg` / `after-*.jpg`; *before* = Stand `473e000` plus Schalter noch nicht vorhanden).
+- Schalter-Vergleich (alle an, alle aus, je einer aus): `screenshots/global/schalter-vergleich.jpg`.
+- Kesselhaus drei Stufen, identische Kamera: `screenshots/kh5-{1-grundstueck,2-bar,3-club}-spielwinkel.jpg`.
+
+### Messung (Headless, Zählwerte, keine FPS; Übersicht, Club Stufe 2, Ausbau 3)
+| | alle Schalter aus | alle an |
+|---|---|---|
+| aktive Dreiecke | 252.606 | 265.446 (+5 %) |
+| aktive Meshes | 410 | 450 |
+| Materialien | 306 | 276 |
+| Texturobjekte | 362 | 262 |
+
+Interpretation: Die Konsolidierung spart Materialien und Texturobjekte (JS-Overhead), ändert aber **nicht** die Zahl der Meshes/Drawgruppen; die GPU-Textur wird per URL ohnehin geteilt. Ob das auf einem Gerät messbar schneller ist, ist **nicht** gemessen. Die neuen Bäume/Personen kosten rund 13k Dreiecke.
+
+### Abnahme (getrennt)
+- **A visuelle Referenztreue:** Owner-Urteil offen. Autor-Einschätzung: Straße, Gehwege, Schornstein, Statisten, Eingang deutlich näher an R1/R2; weiter fehlend: Treppengiebel, unregelmäßige Steinplatten, Fensterlicht der Nicht-Kesselhaus-Lots (nur Pegelanpassung), Schornsteine der übrigen Lots nicht beleuchtet, Pflanzen bleiben Kartenlaub.
+- **B technische Qualität:** `node tools/test_club_rules.js` 8/8, `test_state.cjs`, `test_reference.cjs` (Club 19,5k / Bar 12,2k / Grundstück 7,2k Dreiecke, Budget ≤ 60k), Syntaxprüfung aller `dv3-*.js`, Packen byte-identisch.
+- **C mobile Performance:** nicht gemessen. Budget bleibt vorläufig.

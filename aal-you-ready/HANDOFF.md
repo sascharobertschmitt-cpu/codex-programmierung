@@ -73,3 +73,13 @@ Owner hat den Arbeitsplan freigegeben (E1–E3 bestätigt) und verlangt zuerst e
 - **Abnahme getrennt:** A visuelle Referenztreue: Teilübereinstimmung (Autor-Einschätzung, Abweichungen im README). B technische Qualität: Tests grün, reproduzierbar. C mobile Performance: nicht gemessen. 8-Punkte-Scorecard Autor **12/16** (<14), keine Freigabe.
 - **Offen / nicht verifiziert:** Owner-Urteil; Gerätemessung und FPS; Treppengiebel statt Schrägprofil; unregelmäßige Steinplatten; nasse Straße mit Spiegelungen (betrifft die globale Straße, braucht Abstimmung); Schornstein-Anstrahlung; Pflanzenvielfalt; Statisten sind statisch (die Spieler-Avatare bleiben die animierten); Übergang Lot-Rand/Nachbarn; 15-Minuten-Lauf; iOS/Android; Charakter/HUD nicht neu geprüft.
 - **Nächste Aktion:** Owner prüft `kh4-*`-Screenshots; danach gezielte Nachbesserung gegen R1 oder Freigabe, dann erst Typologie für weitere Lots. Gerätemessung sobald ein Gerät verfügbar ist.
+
+
+### Update: Globale Überarbeitung + Kesselhaus V4.1 (17 December 2026, branch `claude/zealous-feynman-7l2evv`)
+**Status: umgesetzt, Owner-Abnahme AUSSTEHEND. Kein Architektur-Rollout auf andere Lots, keine Spielmechanik-, Produktions- oder DB-Änderung.** Details und Schalter-Tabelle: `tools/visual/district-v2/README.md` („Globale Überarbeitung und Kesselhaus V4.1").
+- **Global, je eigener Commit und per `?off=` abschaltbar:** `mats` (styleFor-Konsolidierung), `wet` (nasse Straße), `walk` (Gehweg/Boden), `tiles` (Feldmarkierung bündig), `light` (Szenen-/Fensterlicht), `chim` (warmer Schornstein), `veg` (Vegetation), `door` (Eingang, nur Kesselhaus). Statisten neu (`genpeople.py`, nur Kesselhaus).
+- **Vorher/Nachher ganzes Viertel:** `tools/visual/district-v2/screenshots/global/vergleich-*.jpg`, `schalter-vergleich.jpg`; Kesselhaus-Stufen `screenshots/kh5-*.jpg` (Headless-WebGL, kein Gerät).
+- **Tests:** rules 8/8, test_state ok, test_reference ok, Syntax ok, Pack byte-identisch (182 Module). `mats` visuell neutral (Pixelvergleich 0,2 % > 8 Stufen).
+- **Messung (Zählwerte, keine FPS):** Materialien 306 → 276, Texturobjekte 362 → 262, Dreiecke 252,6k → 265,4k, Meshes 410 → 450. `kit.bin` 4,2 → 5,4 MB.
+- **Offen:** Owner-Urteil; Gerätemessung/FPS/iOS/Android; Treppengiebel, unregelmäßige Steinplatten; Fensterlicht-Differenzierung der anderen Lots; Bar-Eingang unverändert; Statisten statisch; Charakter-/HUD-Prüfung; `kit.bin`-Größe (Personenmodule) ggf. reduzieren.
+- **Nächste Aktion:** Owner prüft Vergleichsbilder; danach gezielte Nachbesserung oder Freigabe des Typologie-Rollouts.

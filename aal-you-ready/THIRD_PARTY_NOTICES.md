@@ -13,3 +13,6 @@ For each accepted import record: source ID, exact commit/tag, original file(s), 
 
 ## Generated architecture kit (Kesselhaus V4) — original work
 `tools/visual/district-v2/gen/*.py` produce the `Gen_*` modules and all `GEN_*` textures (brick, stone, roof, slabs, asphalt, concrete, corrugated metal, interior and crowd atlases, light decals, foliage) procedurally with numpy and Pillow from fixed seeds. No external model, texture or photograph is used; no third-party licence applies to these outputs. Dependencies: numpy (BSD-3-Clause), Pillow (HPND). The 116 packed Quaternius Downtown City MegaKit modules (CC0) are unchanged.
+
+## Generated street kit additions (Kesselhaus V4.1) — original work
+`gen/genpeople.py`, tree/tuft/tree-pit/stanchion/rope/carpet/wash generators in `gen/genarch.py` and the palette atlas `GEN_Folk.png` are original, deterministic code written for this project (no external meshes, textures or likenesses). Same terms as the rest of the generated kit.
