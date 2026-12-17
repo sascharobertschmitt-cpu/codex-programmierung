@@ -101,3 +101,9 @@ Owner hat den Arbeitsplan freigegeben (E1–E3 bestätigt) und verlangt zuerst e
 - **Neu/geändert (nur Lab):** `dv3-render.js` (Profile A, C1, C, D; Schalter `aofix`, `windows`, `streetrefl`, `lampwash`, `tm=aces|std|khr`, `lampx`), `render_cost.cjs`; Bilder `screenshots/render2/` (A | C1 | C, Tonemapping-Vergleich).
 - **Ergebnis:** blaue Pfützen weg, warme dezente Straßenstreifen, Fensterlaibung mit Tiefe, Feldmarker deutlich ruhiger, ACES bleibt (Standard flach). Spotlight-Kosten headless nicht unterscheidbar (+3 Shadervarianten); Gerätemessung offen.
 - **Offen:** Fenster ohne echten Parallax, Straßenstreifen analytisch, iOS/Android, 15-Minuten-Lauf, Normalmap-Vorzeichen nicht referenzgeprüft, Rest-Lots.
+
+
+### Update: Mobiler Teststand für Profil C2 (17 December 2026)
+**Status: Teststand gebaut, Geräteprüfung AUSSTEHEND.** C2 (= Profil C) ist vom Owner als vorläufiger Renderingstandard freigegeben (ACES, reduzierte Feldmarker bleiben). Neu: `play/labs/afterhours-mobile-test.html` + `js/dv3-perf.js` (Live-FPS/Median/p95/max, Umschalter A/B/C2, Auflösung, Tier, A/B-Test, 15-min-Test, Bericht); `dv3-render.js` um `RENDER.apply(profil)` und Alias `C2` erweitert. Bedienung/Erreichbarkeit: README „Mobiler Teststand“. Spiel-Lab, Produktion, andere Lots unverändert; kein Deployment (Preview-Hosting braucht Owner-Freigabe).
+- **Headless geprüft:** Laden, Profilwechsel, Bericht (390×844, DPR 2); FPS dort Software-Rendering, nicht aussagekräftig. Tests rules 8/8, test_state, test_reference, Syntax siehe Commit.
+- **Nächste Aktion:** Owner misst auf iOS/Android (B vs C2, Tier mid), sendet den Bericht; danach Entscheidung über die nächste Referenzlocation.

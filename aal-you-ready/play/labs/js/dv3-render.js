@@ -9,10 +9,12 @@
   const PROFILES = {
     A: [],
     B: ['ip', 'env', 'wetmask', 'contact', 'tilecalm', 'glowoff'],
+    C2: null, /* alias of C: provisional rendering standard (see below) */
     C1: ['ip', 'env', 'wetmask', 'contact', 'lamps', 'glowsel'], /* first approved C (iteration 1): flat contact alpha; its tilecalm never took effect (markers did not exist yet at boot) so it is left out here */
     C: ['ip', 'env', 'aofix', 'wetmask', 'streetrefl', 'contact', 'windows', 'lamps', 'glowsel', 'tilecalm'],
     D: ['ip', 'env', 'aofix', 'wetmask', 'streetrefl', 'contact', 'windows', 'lamps', 'glowsel', 'tilecalm', 'ssao']
   };
+  PROFILES.C2 = PROFILES.C;
   const list = s => (s || '').split(',').map(x => x.trim()).filter(Boolean);
   const prof = (q.get('profile') || 'A').toUpperCase();
   const want = new Set(PROFILES[prof] || []); list(q.get('fx')).forEach(x => want.add(x)); list(q.get('nofx')).forEach(x => want.delete(x));
@@ -190,6 +192,12 @@
     }
   };
 
+  /* switch the whole profile at runtime (dispose everything active, apply the new set); used by the mobile test page */
+  R.apply = function (name) {
+    name = String(name).toUpperCase(); if (!PROFILES[name]) return false;
+    [...R.active].reverse().forEach(n => R.set(n, false)); R.profile = name; PROFILES[name].forEach(n => R.set(n, true)); return true;
+  };
+  R.profiles = () => Object.keys(PROFILES);
   R.set = function (name, on) {
     if (!FX[name]) return false; const has = R.active.has(name);
     if (on && !has) { R.disposers[name] = FX[name](R.app) || (() => { }); R.active.add(name); } else if (!on && has) { R.disposers[name](); delete R.disposers[name]; R.active.delete(name); }
@@ -199,7 +207,7 @@
     const s = R.app.scene, e = R.app.engine, am = s.getActiveMeshes(); let tris = 0; for (let i = 0; i < am.length; i++) { const m = am.data[i]; if (m.getTotalIndices) tris += m.getTotalIndices() / 3; }
     const used = new Set(); for (let i = 0; i < am.length; i++) { const m = am.data[i], mt = m.material || (m.sourceMesh && m.sourceMesh.material); if (mt) used.add(mt); }
     const imgs = new Set(); s.textures.forEach(t => { const u = t.url || t.name; if (u && !/^data:|Dynamic|ctBlob|ctStrip|roadRough/.test(u)) imgs.add(u); });
-    return { profile: prof, fx: [...R.active].join('+'), activeTris: Math.round(tris), meshes: s.meshes.length, activeMeshes: am.length, activeMaterials: used.size, materials: s.materials.length, textureObjects: s.textures.length, uniqueImageFiles: imgs.size, lights: s.lights.length, shadowGenerators: s.lights.filter(l => l.getShadowGenerator && l.getShadowGenerator()).length, effectLayers: s.effectLayers.length, postProcessPipelines: s.postProcessRenderPipelineManager ? Object.keys(s.postProcessRenderPipelineManager.supportedPipelines || {}).length : 0, renderW: e.getRenderWidth(), renderH: e.getRenderHeight(), hwScale: e.getHardwareScalingLevel(), dpr: window.devicePixelRatio, drawCalls: e._drawCalls ? e._drawCalls.current : null, babylon: B.Engine.Version, webgl: e.webGLVersion };
+    return { profile: R.profile, fx: [...R.active].join('+'), activeTris: Math.round(tris), meshes: s.meshes.length, activeMeshes: am.length, activeMaterials: used.size, materials: s.materials.length, textureObjects: s.textures.length, uniqueImageFiles: imgs.size, lights: s.lights.length, shadowGenerators: s.lights.filter(l => l.getShadowGenerator && l.getShadowGenerator()).length, effectLayers: s.effectLayers.length, postProcessPipelines: s.postProcessRenderPipelineManager ? Object.keys(s.postProcessRenderPipelineManager.supportedPipelines || {}).length : 0, renderW: e.getRenderWidth(), renderH: e.getRenderHeight(), hwScale: e.getHardwareScalingLevel(), dpr: window.devicePixelRatio, drawCalls: e._drawCalls ? e._drawCalls.current : null, babylon: B.Engine.Version, webgl: e.webGLVersion };
   };
   /* wrap boot: apply after the unchanged game scene exists */
   const boot = DV.boot;
