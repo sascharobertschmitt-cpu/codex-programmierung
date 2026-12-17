@@ -93,3 +93,11 @@ Owner hat den Arbeitsplan freigegeben (E1–E3 bestätigt) und verlangt zuerst e
 - **Befund:** Engine rendert ohne DPR-Anpassung (390×844 intern bei DPR 2).
 - **Nicht verifiziert:** Geräte iOS/Android, 15-Minuten-Lauf, Kanal-/Farbraumprüfung, Klick/Touch der Marker.
 - **Nächste Aktion:** Owner wählt Profil nach Bildvergleich; dann Fensterlicht/Straßenreflexe nachziehen und auf echtem Gerät messen.
+
+
+### Update: Rendering-Lab Iteration 2 — Profil C optimiert (17 December 2026)
+**Status: umgesetzt, Owner-Urteil AUSSTEHEND. Architektur, Spielmechanik, Spiel-Lab, andere Lots unverändert; kein Rollout, keine Produktions-/DB-Änderung.** Details: README „Rendering-Pipeline-Lab — Iteration 2“.
+- **Befunde:** ORM = R/G/B → AO/Rauheit/Metall bestätigt; `T_Dirt_ORM` hat AO = 0 (Fix `aofix`); Asphalt-Rauheit nahezu konstant; Instanz-`visibility` wirkte nicht (Kontakt-Deckkraft jetzt je Stufe); `tilecalm` hatte in Iteration 1 keine Wirkung (Zeitpunkt), jetzt behoben.
+- **Neu/geändert (nur Lab):** `dv3-render.js` (Profile A, C1, C, D; Schalter `aofix`, `windows`, `streetrefl`, `lampwash`, `tm=aces|std|khr`, `lampx`), `render_cost.cjs`; Bilder `screenshots/render2/` (A | C1 | C, Tonemapping-Vergleich).
+- **Ergebnis:** blaue Pfützen weg, warme dezente Straßenstreifen, Fensterlaibung mit Tiefe, Feldmarker deutlich ruhiger, ACES bleibt (Standard flach). Spotlight-Kosten headless nicht unterscheidbar (+3 Shadervarianten); Gerätemessung offen.
+- **Offen:** Fenster ohne echten Parallax, Straßenstreifen analytisch, iOS/Android, 15-Minuten-Lauf, Normalmap-Vorzeichen nicht referenzgeprüft, Rest-Lots.
