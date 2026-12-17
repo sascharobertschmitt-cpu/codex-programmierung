@@ -9,6 +9,7 @@
     opts = opts || {};
     const av = { entry, root: new B.TransformNode('av_' + entry.file, scene), groups: {}, current: null, name: null, fallback: false, yaw: 0, stats: {} };
     const lod = opts.lod || 'mobile';
+    const loadMesh = async () => { // opts.defer: GLB streams in after the first frame; root/ring/arrow exist immediately
     try {
       const res = await B.SceneLoader.ImportMeshAsync('', '../assets/avatars/', entry.file + '.' + lod + '.glb', scene);
       res.meshes[0].parent = av.root; av.meshes = res.meshes;
@@ -17,6 +18,7 @@
       let tris = 0; for (const m of res.meshes) if (m.getTotalIndices) tris += m.getTotalIndices() / 3; av.stats.tris = tris; av.stats.clips = Object.keys(av.groups);
       if (opts.shadow) res.meshes.forEach(m => { if (m.getTotalVertices && m.getTotalVertices() > 0) opts.shadow.addShadowCaster(m); });
     } catch (e) { console.warn('[avatar] GLB failed, fallback capsule', entry.file, e && e.message); av.fallback = true; const m = B.MeshBuilder.CreateCapsule('cap', { height: 1.75, radius: .28 }, scene); m.parent = av.root; m.position.y = .88; const mm = new B.StandardMaterial('capM', scene); mm.diffuseColor = H(color); m.material = mm; }
+    };
     av.root.scaling.setAll(opts.scale || 1.12);
     const rg = B.MeshBuilder.CreateGround('avring_' + entry.file, { width: 2.3, height: 2.3 }, scene), rm = new B.StandardMaterial('avringM_' + entry.file, scene);
     rm.diffuseTexture = ring(scene); rm.opacityTexture = ring(scene); rm.emissiveColor = H(color); rm.disableLighting = true; rm.alphaMode = B.Engine.ALPHA_ADD; rm.specularColor = C3(0, 0, 0); rm.zOffset = -6;
@@ -25,7 +27,8 @@
     am.emissiveColor = H(color); am.disableLighting = true; am.specularColor = C3(0, 0, 0); arrow.material = am; arrow.parent = av.root; arrow.position.y = 2.15; arrow.rotation.x = Math.PI; arrow.isPickable = false; arrow.setEnabled(false); av.arrow = arrow;
     av.play = (name, o) => { o = o || {}; const g = av.groups[name]; if (!g) return false; if (av.current === g) { if (o.speed) g.speedRatio = o.speed; return true; } if (av.current) av.current.stop(); g.start(o.loop !== false, o.speed || 1, g.from, g.to, false); av.current = g; av.name = name; return true; };
     av.place = (x, y, z) => av.root.position.set(x, y, z); av.face = yaw => { av.yaw = yaw; av.root.rotation.y = yaw; };
-    av.play('Idle');
+    if (opts.defer) { av.loading = true; av.ready = loadMesh().then(() => { av.loading = false; av.play('Idle'); return av; }); return av; }
+    await loadMesh(); av.play('Idle');
     return av;
   }
 

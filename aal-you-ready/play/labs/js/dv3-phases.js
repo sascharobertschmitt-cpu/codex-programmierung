@@ -38,7 +38,9 @@
   /* play script finished -> wait for textures + shaders, then reveal */
   const iv = setInterval(() => {
     if (!G.TEST_RESULT || !G.APP) return; clearInterval(iv); mark('play'); const sc = G.APP.scene, t = now();
-    sc.whenReadyAsync().then(() => { P.builds.readyWait = now() - t; mark('ready'); P.done = true; const cv = document.querySelector('#view'); if (cv) cv.style.visibility = ''; if (wrap) { wrap.style.opacity = 0; setTimeout(() => wrap.remove(), 500); } });
+    const lateAv = !!G.APP.avatarsReady; /* late avatars: scene.whenReadyAsync would also wait for the streaming GLBs, so gate on the world only */
+    const worldReady = () => lateAv ? new Promise(res => { const tot0 = texTotal, chk = () => { const wm = sc.meshes.filter(m => m.isEnabled(false) && !m.skeleton && m.material && !/^av/.test(m.name)); if (texReady >= tot0 * 0.999 && wm.every(m => m.isReady(false))) res(); else setTimeout(chk, 120); }; chk(); }) : sc.whenReadyAsync();
+    worldReady().then(() => { P.builds.readyWait = now() - t; mark('ready'); P.done = true; const cv = document.querySelector('#view'); if (cv) cv.style.visibility = ''; if (wrap) { wrap.style.opacity = 0; setTimeout(() => wrap.remove(), 500); } });
   }, 100);
   /* ---- network aggregation from Resource Timing ---- */
   P.network = function () {

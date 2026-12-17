@@ -251,3 +251,33 @@ Freigabe: **C2 (= `C` in `dv3-render.js`) ist vorläufiger Standard, ACES und di
 **Ursache „unvollständige Spielwelt“ (Hypothese, nicht auf dem Gerät bestätigt):** Materialien/Texturen werden lazy angelegt, Babylon rendert Meshes mit nicht fertigen Materialien nicht, bei langsamer Leitung erscheint die Welt stückweise. Mit dem Gate (Canvas versteckt bis `whenReadyAsync`) ist das im Teststand behoben. Zweite mögliche Ursache: Speicherdruck auf iOS (≈ 250 MB Texturen plus Schattenkarte), ggf. Context Loss; **ungeprüft**.
 
 **Empfehlungen in Reihenfolge Nutzen/Aufwand (nichts davon umgesetzt, Qualität bleibt):** (1) Preview mit gzip/Brotli ausliefern (Vercel automatisch) – spart ≈ 4 MB beim Kit; (2) Avatare nach dem ersten Frame laden (Spiel-Skript `dv3-play.js` betrifft das Spiel-Lab, braucht Freigabe) und GLB-Texturen verkleinern; (3) Avatar-Teiltexturen 512→128/256 px (Art-Abnahme nötig); (4) Texturen KTX2; (5) Skripte bündeln (16 Requests, bei HTTP/2 unkritisch); (6) Gerätemessung mit „Ladephasen“-Bericht, bevor weiter optimiert wird.
+
+## Optimierungen nach Freigabe (17 December 2026)
+
+Jede Änderung ist einzeln abschaltbar. **Standardverhalten des Spiel-Labs (`afterhours-district-party.html`) unverändert**; der mobile Teststand setzt die Schalter per Default. Alle Zeiten Headless/simuliert (CPU 4×, 9 Mbit/s, 170 ms, Tier mid), **keine Gerätewerte**.
+
+| Schalter | Wirkung | Rückgängig |
+|---|---|---|
+| `?avlate=1` (`dv3-play.js`, `dv3-avatars.js` Option `defer`) | Avatar-Root/Ring/Pfeil sofort, GLB streamt nach dem ersten Frame nach; Zugeingabe gesperrt bis alle Avatare da sind | `?avlate=0` |
+| `?lod=mobile.lite` | `<name>.mobile.lite.glb` mit kleineren Teiltexturen (Original bleibt) | `?lod=mobile` |
+| `?opt=shadowcull` (`dv3-opt.js`) | unlit/transparente/additive Meshes und flache Decals aus der Mondschatten-Liste | `?opt=` leer |
+| `?opt=freeze` | statische Meshes einfrieren (kein Gewinn messbar, aus) | – |
+
+**1 Avatare spät:** Weltaufbau bis erstes Bild 17,7 s → 9,6 s, Teststand „bereit“ (Welt vollständig, ohne Avatare) 20,5 s → 14,2 s. Gate wartet nur auf Welt (Texturen + `isReady` aller Meshes). **Preis:** Die Avatare sind erst nach ≈ 28 s da (vorher ≈ 20 s), weil Rendern und Decodieren sich den gedrosselten Hauptthread teilen. Das ist nur simuliert; auf dem Gerät prüfen.
+
+**2 Avatar-Teiltexturen** (`gen/shrink_avatar_textures.py`, reproduzierbar): Augen, Brauen, Wimpern, Zähne, Zunge, Schuhfarbe und Haut-Metallic-Roughness 512 → 256, einfarbige Stoff-/Riemenfarben (≤ 5 KB) 512 → 128; 1024er-Haut, Haare, Normalmaps unverändert. GPU-Texturspeicher gesamt (Tier mid, Schätzung) **221,9 → 179,2 MB (−42,7 MB)**; GLB-Download 7,43 → 7,01 MB. Vergleichsbilder: `screenshots/perf/avatar-texturen-{spielperspektive,nah,detail}-vorher-nachher.png`. Im Bild nicht unterscheidbar; **Einschränkung:** die Spielkamera zeigt die Avatare von hinten, Gesichter (Augen/Zähne) sind nicht zu sehen, ein Frontal-Nahbild habe ich nicht erzeugt.
+
+**3 Schattenwerfer:** Mond-Schattenkarte hat 321 Werfer, davon 127 aktiv (194 gehören zu ausgeblendeten Stufen und werden von Babylon übersprungen). Von den aktiven sind 20 unlit/transparent/additiv (4,4k Dreiecke) und 6 flache Decals; `shadowcull` nimmt sie heraus (gesamt 81 inkl. ausgeblendeter). Messbar bleibt die Frame-CPU headless im Rauschen; Pixeldifferenz zum Standard 0,6 % (nur bewegte Laserstrahlen und Zeitanzeige, keine Schattenänderung). Kleine Requisiten (< 0,8 m) gibt es nicht in der Liste; es bleiben 101 relevante Werfer. Der Gewinn ist klein und nicht belegt; Aufwandshebel wäre eine zweite statische Schattenkarte, nicht umgesetzt.
+
+**4 KTX2:** `ktx2/encode_kit.mjs` mit `ktx2-encoder` 0.6.0 (MIT, Basis-Universal-wasm, läuft in Node, hier getestet). Alle 73 Kit-Texturen codiert in 69 s (Normal/ORM UASTC, Farbe ETC1S): **GPU 91,3 → ≈ 22,8 MB** (ASTC/BC7 8 bpp, Rechenschätzung), Download 2,2 → 7,6 MB roh (UASTC ohne Zstd; Feintuning möglich: ORM auf ETC1S, Zstd). **Nicht in den Loader eingebaut und im Browser nicht getestet:** Babylon 7.54 braucht den KTX2-Decoder (jsdelivr `babylonjs-ktx2decoder` ist erreichbar, `cdn.babylonjs.com` gesperrt) und `KhronosTextureContainer2.URLConfig`. Avatar-GLBs bräuchten `KHR_texture_basisu` (gltf-transform). Ausgabeordner wird nicht committet.
+
+**5 Vorher/Nachher (Tier mid, simuliert):**
+
+| | vorher | nachher |
+|---|---|---|
+| erstes Bild | 17,7 s | 9,6 s |
+| Welt bereit | 20,5 s | 14,2 s |
+| Avatare fertig | ≈ 20 s | ≈ 28 s |
+| GPU-Texturen (Schätzung) | 221,9 MB | 179,2 MB |
+| Download Avatare | 7,43 MB | 7,01 MB |
+| Shader-Programme | 50 | 48 |

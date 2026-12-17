@@ -13,13 +13,14 @@
     const g = S.newGame(Array.from({ length: nPlayers }, (_, i) => ({ name: PNAME[i], avatar: AV[i].file, color: PCOL[i] })), { seed: +q.get('seed') || 7 });
     app.game = g;
     const fieldById = Object.fromEntries(world.fields.map(f => [f.id, f]));
-    const avatars = await Promise.all(g.players.map((p, i) => DV.loadAvatar(scene, AV[i], PCOL[i], { lod: q.get('lod') || 'mobile', scale: 1.5 })));
+    const late = q.get('avlate') === '1'; // ?avlate=1: avatars stream in after the world is on screen (default off = unchanged behaviour)
+    const avatars = await Promise.all(g.players.map((p, i) => DV.loadAvatar(scene, AV[i], PCOL[i], { lod: q.get('lod') || 'mobile', scale: 1.5, defer: late })));
     app.avatars = avatars;
     const spot = (pi, id) => { const f = fieldById[id]; return { x: f.pos[0] + OFF[pi][0], y: .15, z: f.pos[1] + OFF[pi][1] }; };
     avatars.forEach((a, i) => { const p = spot(i, S.ROUTE[g.players[i].pos]); a.place(p.x, p.y, p.z); a.face(0); });
     // doorman NPC at the Einlass: the fourth look stands guard (only in 2-3 player games)
     let door = null;
-    if (nPlayers < 4) { door = await DV.loadAvatar(scene, AV[3], '#c3ef79', { lod: 'mobile', scale: 1.5 }); door.place(-21.5 + 4.2, .15, -11.5 - 2.4); door.face(-.6); door.ring.setEnabled(false); door.play('Idle'); }
+    if (nPlayers < 4) { door = await DV.loadAvatar(scene, AV[3], '#c3ef79', { lod: q.get('lod') || 'mobile', scale: 1.5, defer: late }); door.place(-21.5 + 4.2, .15, -11.5 - 2.4); door.face(-.6); door.ring.setEnabled(false); door.play('Idle'); }
 
     /* ---------- render snapshot -> visuals ---------- */
     function render() {
@@ -116,6 +117,7 @@
     if (q.get('stage')) for (const id in g.lots) { g.lots[id].stage = +q.get('stage'); g.lots[id].equip = +q.get('equip') || 0; g.lots[id].owner = +(q.get('owner') || 0) % nPlayers; }
     if (q.get('demo')) { const D = { f01: [0, 0, 0], f02: [1, 0, 1], f04: [2, 1, 2], f05: [1, 1, 3], f07: [2, 2, 0], f08: [2, 3, 1], f09: [1, 0, 2] }; for (const id in D) { const l = g.lots[id]; l.stage = D[id][0]; l.equip = D[id][1]; l.owner = D[id][2] % nPlayers; } }
     render(); app.engine.runRenderLoop(() => scene.render());
+    if (late) { busy = true; render(); const pend = avatars.concat(door ? [door] : []).map(a => a.ready); app.avatarsReady = Promise.all(pend).then(() => { busy = false; if (window.PHASES) PHASES.marks.avatarsDone = performance.now(); render(); }); }
     if (q.get('at')) { const [ax, az] = q.get('at').split(',').map(Number); app.cam.alpha = +(q.get('alpha') || app.cam.alpha); app.cam.beta = +(q.get('beta') || app.cam.beta); mode = 'close'; app.frame('close', new B.Vector3(ax, 0, az), +q.get('half') || 10); app.camState.target.copyFrom(app.camState.goal); app.camState.half = app.camState.goalHalf; mark(); }
     else if (q.get('focus')) { app.cam.alpha = +(q.get('alpha') || app.cam.alpha); app.cam.beta = +(q.get('beta') || app.cam.beta); close(q.get('focus')); app.camState.half = app.camState.goalHalf = +q.get('half') || 11; app.camState.target.copyFrom(app.camState.goal); }
     else if (q.get('view') === 'overview') { overview(); app.camState.half = app.camState.goalHalf; app.camState.target.copyFrom(app.camState.goal); } else { follow(); }

@@ -17,7 +17,20 @@
     }, 1200));
   }
   function unfreeze() { for (const m of O.frozen) { m.unfreezeWorldMatrix(); m.doNotSyncBoundingInfo = false; } O.frozen = []; }
+  /* shadowcull: unlit/transparent/additive meshes (light cones, glow cards, pools) and flat decals are removed from the moon shadow caster list.
+     They cannot visibly shadow anything; avatars, buildings, props, trees, fences all stay. Reversible. */
+  O.culled = [];
+  function shadowCull(on) {
+    const sc = G.APP.scene, l = sc.lights.find(x => x.name === 'moon'), sg = l && l.getShadowGenerator(); if (!sg) return { culled: 0 };
+    const rl = sg.getShadowMap().renderList;
+    if (on) {
+      for (const m of rl.slice()) { const mat = m.material, bb = m.getBoundingInfo().boundingBox.extendSizeWorld, tr = mat && (mat.alpha < 1 || mat.alphaMode === 1 || mat.transparencyMode > 0 || mat.disableLighting), flat = bb.y * 2 < .08 && Math.max(bb.x, bb.z) * 2 > .5;
+        if (!m.skeleton && (tr || flat)) { rl.splice(rl.indexOf(m), 1); O.culled.push(m); } }
+    } else { for (const m of O.culled) if (rl.indexOf(m) < 0) rl.push(m); O.culled = []; }
+    return { culled: O.culled.length, remaining: rl.length };
+  }
   O.set = async function (name, on) {
+    if (name === 'shadowcull') { if (on && !O.on.has(name)) { O.on.add(name); O.info.shadowcull = shadowCull(true); } else if (!on && O.on.has(name)) { O.on.delete(name); O.info.shadowcull = shadowCull(false); } return O.info; }
     if (name === 'freeze') { if (on && !O.on.has(name)) { O.on.add(name); await freezeStatic(); } else if (!on && O.on.has(name)) { O.on.delete(name); unfreeze(); } }
     return O.info;
   };

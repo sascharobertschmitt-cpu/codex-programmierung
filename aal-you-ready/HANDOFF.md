@@ -119,3 +119,10 @@ Optimierung hat Vorrang vor Grafik. **Keine Qualitätsreduktion, nichts am Spiel
 - **Tests (headless):** rules 8/8, test_state ok, test_reference ok, `node --check` aller `dv3-*.js` ok.
 - **Nicht verifiziert:** Gerätewerte, Ursache der unvollständigen Welt auf dem iPhone (Hypothese: Lazy-Material-Pop-in, evtl. Speicherdruck), Effekt von Kompression auf dem Gerät.
 - **Nächste Aktion:** Owner sendet iPhone-Bericht inkl. „Ladephasen“; dann Avatare nach erstem Frame laden und GLB-Teiltexturen verkleinern (beides braucht Freigabe, da `dv3-play.js`/Asset-Änderung).
+
+
+### Update: Optimierungen nach Freigabe (17 December 2026)
+Umgesetzt je per Schalter (Details/Tabelle README „Optimierungen nach Freigabe“): `?avlate=1` Avatare nach erstem Bild, `?lod=mobile.lite` kleinere Avatar-Teiltexturen (`gen/shrink_avatar_textures.py`), `?opt=shadowcull`; KTX2-Encoder geprüft (`ktx2/encode_kit.mjs`, **nicht verdrahtet**). Spiel-Lab-Standard, Produktion, Mechanik unverändert; Teststand setzt die Defaults.
+- **Simuliert (Headless, keine Gerätewerte):** erstes Bild 17,7 → 9,6 s, Welt bereit 20,5 → 14,2 s, Avatare dafür später (≈ 28 s statt ≈ 20 s), GPU-Texturen 222 → 179 MB, KTX2 würde Kit-Texturen ≈ 91 → 23 MB bringen (Rechnung).
+- **Tests (headless):** rules 8/8, test_state ok, test_reference ok, `node --check` ok; Spiel-Lab lädt mit Standard und mit `avlate=1`.
+- **Offen:** iPhone-Messung, Frontal-Nahbild Avatar, KTX2-Loader + Browser-Test, Schatten-Gewinn nicht belegt.
