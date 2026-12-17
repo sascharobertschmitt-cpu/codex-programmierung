@@ -1,0 +1,20 @@
+{
+  // AFTERHOURS Teststand (isoliert). NICHT der Produktions-Worker `codex-programmierung`.
+  // Eigener Worker, eigene Durable-Object-Klasse, eigene Adresse https://afterhours-test.<konto>.workers.dev
+  // Nichts hiervon ist deployt. Freigabe und Schritte: deploy/ayt-test/README.md
+  "name": "afterhours-test",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // nur die API läuft durch Worker-Code, alle Dateien kommen direkt aus den (kostenlosen) statischen Assets
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "AytRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AytRoom"] }],
+  "observability": { "enabled": false }
+  // Geheimnis (nicht in dieser Datei): AYT_CREATE_KEY  ->  npx wrangler secret put AYT_CREATE_KEY
+}

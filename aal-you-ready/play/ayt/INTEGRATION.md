@@ -94,6 +94,13 @@ Szene gesamt: 1.550 Meshes, 341 Materialien, 218 Texturen. Ladezeit Welt + 16 Cl
 
 Screenshots: `aal-you-ready/tools/ayt/screenshots/wp01-*.jpg` (Start, Mitte Folgen/Übersicht, Ende Folgen/Übersicht).
 
+## WP03: Isolierter Multiplayer-Teststand (17.12.2026, vorbereitet, nicht deployt)
+Ziel: dauerhaft erreichbare, isolierte Umgebung für 2 bis 8 echte Handys. Unterlagen: `deploy/ayt-test/` (`README.md` Deployment und Owner-Schritte, `HOSTING_ENTSCHEIDUNG.md` Optionen und Sicherheit, `TESTABLAUF_4_HANDYS.md`).
+- **Empfehlung:** eigener Cloudflare-Worker `afterhours-test` + SQLite-Durable-Object je Raum (Free-Tarif). `ayt-room.js` und Reducer unverändert, nur die Ablage ist getauscht. Freigabe und Cloudflare-Zugang stehen aus.
+- **Neu:** `play/ayt/ayt-api.js` (gemeinsame API-Schicht für Node-Server und Durable Object: Eingabeprüfung, Aktionsfelder-Whitelist, Rate-Limit je Token, Einladungsschlüssel für die Raumanlage), `ayt-perf.js` (bindet das bestehende `dv3-perf.js`-Panel mit `?perf=1` an, ohne es zu ändern, ergänzt Netz- und Spielstand), `ayt-store.js` (Raumlimit, Aufräumen), `tools/ayt-server.js` auf `createApi` umgestellt (Signatur gleich), `ayt-app.js`/`ayt-net.js` (Schlüssel aus `?key=`, Fehlertexte, Adresse bleibt sauber).
+- **Tests (lokal/headless, keine Geräte):** `test_ayt_hardening.js` 12/12 Node, 11/11 gegen `wrangler dev`; `test_ayt_multiplayer.js` 11/11; `test_ayt_hosted_browser.mjs` mit 4 Handys bestanden (inkl. Neuladen); Regeln 8/8, `test_takeover` 38/38.
+- **Offen:** Owner-Freigabe Hosting, Cloudflare-Zugang, echter Gerätetest, WAF-Regel gegen Code-Raten, Host-Wechsel/Rauswerfen fehlen, `reactionMs` vom Client gemessen.
+
 ## Offene Aufgaben in Reihenfolge (für Sonnet)
 1. ~~3D-Ansicht an den Snapshot hängen~~ erledigt in WP01 (siehe oben). Rest daraus: echter Gerätetest (FPS, Speicher, Ladezeit auf iPhone und Android im WLAN über `--host 0.0.0.0`), Ladezeit verkürzen (Clubs bauen dauert headless 3 bis 4 s), Ringmitte gestalten (WP02, nicht WP01). Ursprüngliche Planung zur Einordnung: Neues Modul `play/ayt/ayt-3d.js`, geladen per `?view=3d`, 2D-Brett bleibt Standard/Rückfall.
    - Welt: `dv3-world.js` ist fest auf 12 Felder/Ringstraße (bounds, `FIELDS`) verdrahtet. Nicht umbauen, sondern eine zweite Weltfunktion `createWorld40(scene, kit, shadow)` neben `createWorld` anlegen, die aus `AytBoardMap.FIELDS` (x, z, yaw, outward) Straße/Gehweg legt.
@@ -115,6 +122,6 @@ Screenshots: `aal-you-ready/tools/ayt/screenshots/wp01-*.jpg` (Start, Mitte Folg
 ## Bekannte Grenzen
 - Kein echtes Gerät, keine Mobilfunk-/WLAN-Latenz getestet. Browsertest headless.
 - `seen`-Liste (Aktions-IDs) wächst je Partie (einige hundert Einträge, unkritisch).
-- Raum-Aufräumen (alte Räume löschen) fehlt.
+- Raum-Aufräumen: im Teststand nach 24 h Inaktivität (WP03), im lokalen Server über `roomTtlMs`.
 - Wer „Verlassen" drückt, kann nicht als dieselbe Person zurück (Token weg); Fristen spielen für ihn weiter.
 - Host-Wechsel gibt es nicht; ist für Start/Länge nur in der Lobby nötig.
