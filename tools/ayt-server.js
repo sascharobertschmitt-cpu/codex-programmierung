@@ -70,7 +70,8 @@ function createApp(opts) {
     }
     // statische Dateien, nur innerhalb von aal-you-ready/
     let p = decodeURIComponent(url.pathname);
-    if (p === '/' ) p = '/play/ayt/index.html';
+    if (p === '/') p = '/play/ayt/index.html';
+    if (p.endsWith('/')) p += 'index.html';
     const f = path.normalize(path.join(ROOT, p));
     if (!f.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end(); }
     fs.stat(f, (err, st) => {

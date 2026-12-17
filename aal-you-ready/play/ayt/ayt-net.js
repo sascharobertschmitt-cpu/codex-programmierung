@@ -26,7 +26,7 @@
     const storage = opts.storage || null;
     const timeoutMs = opts.timeoutMs || 12000;
     const retries = opts.retries == null ? 2 : opts.retries;
-    let session = null, snap = null, polling = false, timer = null;
+    let session = null, snap = null, timer = null;
     const listeners = [];
 
     function load() { try { const v = storage && storage.getItem(SESSION_KEY); session = v ? JSON.parse(v) : null; } catch (e) { session = null; } return session; }
@@ -44,15 +44,17 @@
     }
     function emit() { listeners.forEach(f => { try { f(snap, session); } catch (e) { console.error(e); } }); }
 
+    let inflight = null;
+    /** Snapshot holen. Läuft schon eine Abfrage, wird auf sie gewartet; force holt danach garantiert einen frischen Stand. */
     async function refresh(force) {
-      if (!session || polling) return snap;
-      polling = true;
-      try {
+      if (!session) return snap;
+      if (inflight) { await inflight.catch(() => {}); if (!force) return snap; }
+      inflight = (async () => {
         const d = await rpc('snapshot', { code: session.code, token: session.token, since: force || !snap ? null : snap.rev });
-        if (!d.unchanged) snap = d; else if (snap) { snap.serverNow = d.serverNow; snap.deadline = d.deadline; }
-        if (!d.unchanged) emit();
+        if (!d.unchanged) { snap = d; emit(); } else if (snap) { snap.serverNow = d.serverNow; snap.deadline = d.deadline; }
         return snap;
-      } finally { polling = false; }
+      })();
+      try { return await inflight; } finally { inflight = null; }
     }
 
     /** Aktion senden. Bei Netzfehler wird mit DERSELBEN ID wiederholt (Server verwirft Duplikate). */

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>AFTERHOURS</title>
+<link rel="stylesheet" href="ayt.css">
+</head>
+<body>
+<main id="app">
+  <section id="entry" class="screen">
+    <h1>AFTERHOURS</h1><p class="claim">OWN THE NIGHT.</p>
+    <label>Dein Name<input id="name" maxlength="24" autocomplete="nickname"></label>
+    <div class="row"><button id="create" class="primary">Neues Spiel</button></div>
+    <div class="row"><input id="joincode" maxlength="6" placeholder="CODE" autocapitalize="characters"><button id="join">Beitreten</button></div>
+    <p id="notice" class="notice hide"></p>
+  </section>
+
+  <section id="lobby" class="screen hide">
+    <h2>Lobby <span id="lcode" class="code"></span></h2>
+    <p class="small">Einladung: <a id="invite"></a> <button id="share" class="mini">Link kopieren</button></p>
+    <h3>Spieler <span id="lcount"></span></h3><ul id="lmembers" class="members"></ul>
+    <h3>Dein Avatar</h3><div id="avatars" class="avatars"></div>
+    <div id="hostbox" class="hide">
+      <label>Länge<select id="preset"><option value="short">Kurz (10 Runden)</option><option value="standard">Standard (20 Runden)</option><option value="long">Lang (30 Runden)</option></select></label>
+      <button id="start" class="primary">Spiel starten</button>
+    </div>
+    <p id="lwait" class="small">Warte auf den Host …</p>
+    <button id="leave1" class="ghost">Lobby verlassen</button>
+  </section>
+
+  <section id="game" class="screen hide">
+    <header class="top">
+      <div><b id="round"></b> · <span id="turnname"></span></div>
+      <div id="clock" class="clock"></div>
+    </header>
+    <div id="me" class="me"></div>
+    <div id="board" class="board"></div>
+    <div id="panel" class="panel"></div>
+    <div id="players" class="players"></div>
+    <details><summary>Verlauf</summary><ol id="log" class="log"></ol></details>
+    <button id="leave2" class="ghost">Spiel auf diesem Gerät verlassen</button>
+  </section>
+  <p id="net" class="net hide"></p>
+</main>
+<script src="../js/rng.js"></script><script src="../js/board-rules.js"></script><script src="../js/economy.js"></script>
+<script src="../js/characters.js"></script><script src="ayt-board-map.js"></script><script src="ayt-net.js"></script>
+<script src="ayt-app.js"></script>
+</body>
+</html>
