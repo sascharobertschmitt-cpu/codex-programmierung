@@ -231,3 +231,23 @@ Freigabe: **C2 (= `C` in `dv3-render.js`) ist vorläufiger Standard, ACES und di
 3. Messhinweise: Bildschirm anlassen, Energiesparmodus aus, vor jeder Serie Akku-/Temperaturzustand notieren, Test zweimal wiederholen; Zielwerte bleiben vorläufig 30 FPS (33,3 ms), optional 60 FPS (16,7 ms). Touch/HUD: `?hud=1` blendet das Spiel-HUD ein (Panel dann per „Panel“ einklappen).
 
 **Headless geprüft (390×844, DPR 2, Mobil-UserAgent, SwiftShader):** Seite lädt, Profilwechsel A→B→C2 wendet die erwarteten Effekte an (B: 3 Lichter, glowoff; C2: 7 Lichter), Bericht erzeugt. Die dort angezeigten FPS (≈ 4) sind Software-Rendering und **keine** Gerätewerte. Nicht geprüft: echte Geräte, Dauertestlauf bis 15 min, Panel auf iOS Safari. Bild: `screenshots/render2/mobiler-teststand-390x844-dpr2.png`.
+
+## Performance-Analyse nach erstem iPhone-Test (17 December 2026)
+
+**Stand:** Messwerkzeug und Ladeanzeige gebaut, Engpässe eingegrenzt. **Keine Grafikqualität reduziert**, Spiel-Lab, Produktion, Architektur unverändert. Alle Zeiten unten stammen aus Headless-Chromium/SwiftShader, optional mit CDP-Simulation (CPU 4×, 9 Mbit/s, RTT 170 ms). Das ist **keine Gerätemessung**; Größen und Zählwerte sind exakt, Zeiten nur relativ.
+
+**Neu (nur Teststand):** `labs/js/dv3-phases.js` (Ladefortschritt mit Balken, Phasenmarken, Netz aus Resource Timing, Texturen-Decode, Shader-Compile-Zähler, Frame-CPU über `SceneInstrumentation`; Canvas bleibt bis `scene.whenReadyAsync()` versteckt, damit keine halb aufgebaute Welt sichtbar wird), `labs/js/dv3-opt.js` (Schalter `?opt=freeze`, standardmäßig aus), Panel-Button „Ladephasen“ und Block im Bericht.
+
+**Netz (exakt, Übersicht, ohne Kompression gemessen; Babylon kommt vom CDN bereits komprimiert):** 155 Requests. Babylon 2 Dateien 1,01 MB übertragen (6,75 MB entpackt), Game-JS 16 Dateien 0,16 MB, Kit 5,24 MB (gzip-9 lokal ≈ 1,1 MB), Texturen 62 Requests 1,95 MB, Avatar-GLBs 4 Dateien 7,43 MB (gzip nur ≈ 46 %, enthält WebP). Größter Posten: Avatare, danach Kit.
+
+**Phasen (simuliert 4× CPU, 9 Mbit/s):** Skripte 1,9 s · Kit 5,2 s (Netz) · Welt+Lots+Marker 2,5 s · Avatare (parallel) bis 19,0 s, also ≈ 10 s nach Weltaufbau · Warten auf Texturen+Shader 2,2 s · bereit nach ≈ 21 s. Unsimuliert lokal: 3,2 s. Der Szenenaufbau (Welt/Lots) ist klein, der Rest ist Netz und Avatar-Laden.
+
+**Texturspeicher (Schätzung w·h·4·1,33, 193 GPU-Texturen ≈ 248 MB):** Kit-Texturen 51 Dateien ohne GPU-Duplikate; Avatare ≈ 90 MB (4× je 2 × 1024² plus ≈ 9 × 512² für Augen, Zähne, Zunge, Wimpern, Schuhe); Schattenkarte 2048² auf Tier high 21 MB (mid 1024² ≈ 5 MB); Fensteratlas 5 MB. Texturen nur für ausgeblendete Ausbaustufen: ≈ 13 MB, **lazy Stage-Laden lohnt sich also nicht**. Hebel: kleine Avatar-Teiltexturen (Augen, Zähne usw.) in der Auflösung reduzieren und KTX2/Basis (Encoder hier nicht verfügbar, nur Empfehlung, noch nicht umgesetzt).
+
+**Shader:** 41 (B) bis 50 (C2) Programme, CPU-Zeit zum Verlinken headless ≈ 0,6 s (auf iOS nicht übertragbar). C2 kostet gegenüber B ≈ +9 Programme.
+
+**Draw Calls / CPU je Frame (headless, 4× gedrosselt, nur relativ):** ≈ 300–320 Draw Calls, 215–222 aktive Meshes (von 654, 257 deaktiviert), 38 Instanzen. Schatten-Pass ≈ 20–25 % der Frame-CPU, aktive-Mesh-Auswertung ≈ 20 %. Schatten-Renderliste 321 Meshes. `?opt=freeze` (511 statische Meshes eingefroren) brachte **keinen messbaren Gewinn** in dieser Umgebung (Rauschen); nicht aktiviert.
+
+**Ursache „unvollständige Spielwelt“ (Hypothese, nicht auf dem Gerät bestätigt):** Materialien/Texturen werden lazy angelegt, Babylon rendert Meshes mit nicht fertigen Materialien nicht, bei langsamer Leitung erscheint die Welt stückweise. Mit dem Gate (Canvas versteckt bis `whenReadyAsync`) ist das im Teststand behoben. Zweite mögliche Ursache: Speicherdruck auf iOS (≈ 250 MB Texturen plus Schattenkarte), ggf. Context Loss; **ungeprüft**.
+
+**Empfehlungen in Reihenfolge Nutzen/Aufwand (nichts davon umgesetzt, Qualität bleibt):** (1) Preview mit gzip/Brotli ausliefern (Vercel automatisch) – spart ≈ 4 MB beim Kit; (2) Avatare nach dem ersten Frame laden (Spiel-Skript `dv3-play.js` betrifft das Spiel-Lab, braucht Freigabe) und GLB-Texturen verkleinern; (3) Avatar-Teiltexturen 512→128/256 px (Art-Abnahme nötig); (4) Texturen KTX2; (5) Skripte bündeln (16 Requests, bei HTTP/2 unkritisch); (6) Gerätemessung mit „Ladephasen“-Bericht, bevor weiter optimiert wird.
