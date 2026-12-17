@@ -138,7 +138,8 @@
       const sess = Mini.createSession({ matchId: pend.matchId, gameId: pend.gameId, participants: pend.participants, seed: s.seed }).start(0);
       pend.participants.forEach(pid => {
         const ms = Math.max(120, Math.round(skillOf[pid] + (botRng.next() + botRng.next() + botRng.next() - 1.5) * 120));
-        sess.submit(pid, { reactionMs: ms }, 100);
+        if (pend.gameId === 'tap') sess.submit(pid, { taps: 40 + botRng.int(60) }, 100);
+        else sess.submit(pid, { reactionMs: ms }, 100);
       });
       const act = sess.toAction('bot-' + (++n), Game.currentId(s));
       const r = apply(s, act);

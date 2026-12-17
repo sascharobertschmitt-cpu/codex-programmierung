@@ -147,7 +147,7 @@
     if (f.type === 'minigame') {
       s.minigameSeq++;
       s.phase = 'minigame';
-      s.pending = { matchId: 'mg-' + s.minigameSeq, gameId: 'reaction', participants: s.order.slice() };
+      s.pending = { matchId: 'mg-' + s.minigameSeq, gameId: s.minigameSeq % 2 === 1 ? 'reaction' : 'tap', participants: s.order.slice() };
       return;
     }
     if (f.type === 'battle') {

@@ -70,7 +70,7 @@ for (let k = 0; k < 400; k++) {
     const snap = await clients[i].refresh(true); if (snap.status !== 'playing') continue;
     const g = snap.game, me = snap.you.playerId;
     try {
-      if (g.phase === 'minigame' && g.minigame && g.minigame.submitted.indexOf(me) < 0) { await clients[i].act('minigame_submit', { matchId: g.minigame.matchId, reactionMs: 300 }); seen.mini = (seen.mini || 0) + 1; continue; }
+      if (g.phase === 'minigame' && g.minigame && g.minigame.submitted.indexOf(me) < 0) { if (g.pending.gameId === 'tap') { await new Promise(res => setTimeout(res, 7300)); await clients[i].act('minigame_submit', { matchId: g.minigame.matchId, taps: 60 }); } else await clients[i].act('minigame_submit', { matchId: g.minigame.matchId, reactionMs: 300 }); seen.mini = (seen.mini || 0) + 1; continue; }
       const a = Bots.nextAction(g, me, Bots.POLICIES.balanced, rs[i]); if (!a || a.type === '__minigame__') continue;
       const par = Object.assign({}, a); delete par.type; await clients[i].act(a.type, par); seen[a.type] = (seen[a.type] || 0) + 1;
     } catch (e) { seen['err:' + (e.code || e.message)] = (seen['err:' + (e.code || e.message)] || 0) + 1; }

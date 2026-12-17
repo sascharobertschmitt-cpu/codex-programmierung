@@ -16,12 +16,12 @@ const { createApp } = require('./ayt-server.js');
 
 const N = Number(process.argv[2] || 3), SHOTS = process.argv[3] || null;
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aytb-'));
-const app = createApp({ dataDir: dir, seed: 'browser', deadlines: { roll: 4000, buy: 4000, manage: 4000, minigame: 6000, battle_pick: 4000, battle: 4000 } });
+const app = createApp({ dataDir: dir, seed: 'browser', deadlines: { roll: 4000, buy: 4000, manage: 4000, minigame: 20000, battle_pick: 4000, battle: 4000 } });
 const server = await new Promise(r => { const s = http.createServer(app.handler).listen(0, '127.0.0.1', () => r(s)); });
 const URL0 = `http://127.0.0.1:${server.address().port}/play/ayt/`;
 const browser = await chromium.launch();
 const pages = [], errors = [];
-let ok = true;
+let ok = true, tapSeen = false, tapDone = false;
 const check = (c, m) => { console.log((c ? 'ok ' : 'FAIL ') + m); if (!c) ok = false; };
 try {
   for (let i = 0; i < N; i++) {
@@ -51,8 +51,10 @@ try {
     for (const [i, p] of pages.entries()) {
       const s = await p.evaluate(() => { const r = document.querySelector('#react'); const b = [...document.querySelectorAll('#panel button[data-a]:not([disabled])')];
         const prim = b.find(x => x.classList.contains('primary')) || b.find(x => x.dataset.a === 'buy') || b[0];
-        return { fin: document.querySelector('#round').textContent === 'Spielende', react: r ? r.textContent : null, btn: prim ? prim.dataset.a + '|' + prim.textContent : null }; });
+        return { tapLog: /Tap-Rennen:/.test((document.querySelector('#log') || {}).textContent || ''), fin: document.querySelector('#round').textContent === 'Spielende', react: r ? r.textContent : null, btn: prim ? prim.dataset.a + '|' + prim.textContent : null }; });
+      if (s.tapLog) tapDone = true;
       if (s.fin) { finished = true; continue; }
+      if (await p.$('#tapbtn')) { const t = await p.$eval('#tapbtn', b => b.textContent); if (/starten/i.test(t)) { await p.click('#tapbtn').catch(() => {}); for (let k = 0; k < 8; k++) await p.click('#tapbtn').catch(() => {}); tapSeen = true; } continue; }
       if (s.react) { await p.click('#react'); await p.waitForSelector('#react.go', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(150); if (await p.$('#react')) await p.click('#react').catch(() => {}); continue; }
       if (s.btn) { await p.click(`#panel button[data-a="${s.btn.split('|')[0]}"]:not([disabled])`).catch(() => {}); }
       if (!shot && SHOTS && s.btn && s.btn.startsWith('buy')) { await p.screenshot({ path: path.join(SHOTS, 'ayt-kauf.png') }); shot = true; }
@@ -66,6 +68,8 @@ try {
   for (const p of pages) await p.waitForFunction(() => document.querySelector('#round').textContent === 'Spielende', null, { timeout: 15000 }).catch(() => {});
   const ends = await Promise.all(pages.map(p => p.evaluate(() => document.querySelector('#panel table') ? document.querySelector('#panel table').innerText : '')));
   check(ends[0].length > 0, 'Endstand angezeigt');
+  const logs = await Promise.all(pages.map(p => p.evaluate(() => document.body.innerText)));
+  check(tapSeen && tapDone, 'Tap-Rennen im Browser gespielt und gewertet (tapSeen=' + tapSeen + ')');
   check(new Set(ends).size === 1, 'alle Handys zeigen denselben Endstand');
   if (SHOTS) await pages[0].screenshot({ path: path.join(SHOTS, 'ayt-ende.png'), fullPage: true });
   check(errors.length === 0, 'keine JS-Fehler ' + errors.slice(0, 3).join(' | '));

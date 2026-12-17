@@ -29,7 +29,7 @@ const FORBIDDEN = ['playerId', 'price', 'cost', 'amount', 'cash', 'fee', 'roll',
 // erlaubte Zusatzfelder je Aktionstyp (zusätzlich id, type, expectedRevision)
 const PARAMS = {
   roll: [], buy: ['siteId'], decline: [], upgrade: ['siteId'], end_turn: [], battle_challenge: ['opponentId'], battle_skip: [],
-  battle_choose: ['useMagic'], allocate: ['stat'], minigame_submit: ['matchId', 'reactionMs', 'falseStart'],
+  battle_choose: ['useMagic'], allocate: ['stat'], minigame_submit: ['matchId', 'reactionMs', 'falseStart', 'taps'],
 };
 
 function bad(code) { return Room.err(code); }
@@ -82,6 +82,7 @@ function cleanAction(a) {
   if ('useMagic' in out && typeof out.useMagic !== 'boolean') throw bad('invalid_action');
   if ('matchId' in out && !(isStr(out.matchId, 64) && ID_RE.test(out.matchId))) throw bad('invalid_action');
   if ('falseStart' in out && typeof out.falseStart !== 'boolean') throw bad('invalid_action');
+  if ('taps' in out && !(Number.isInteger(out.taps) && out.taps >= 0 && out.taps <= 1000)) throw bad('invalid_action');
   if ('reactionMs' in out && !(typeof out.reactionMs === 'number' && isFinite(out.reactionMs))) throw bad('invalid_action');
   return out;
 }

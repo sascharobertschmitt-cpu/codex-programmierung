@@ -51,7 +51,7 @@ async function step(c, r, stats) {
   if (!snap || snap.status !== 'playing') return snap;
   const g = snap.game, me = snap.you.playerId;
   try {
-    if (g.phase === 'minigame' && g.minigame && g.minigame.submitted.indexOf(me) < 0) { await c.act('minigame_submit', { matchId: g.minigame.matchId, reactionMs: 180 + r.int(500) }); return snap; }
+    if (g.phase === 'minigame' && g.minigame && g.minigame.submitted.indexOf(me) < 0) { if (g.pending.gameId === 'tap') { if (arg('--base')) await new Promise(res => setTimeout(res, 7300)); await c.act('minigame_submit', { matchId: g.minigame.matchId, taps: 30 + r.int(60) }); return snap; } await c.act('minigame_submit', { matchId: g.minigame.matchId, reactionMs: 180 + r.int(500) }); return snap; }
     const a = Bots.nextAction(g, me, Bots.POLICIES.balanced, r);
     if (!a || a.type === '__minigame__') return snap;
     const params = Object.assign({}, a); delete params.type;
@@ -75,7 +75,7 @@ async function playGame(cs, preset, tag, maxMs) {
 async function main() {
   if (!BASE) {
     const { createApp } = require('./ayt-server.js'); KEY = 'testkey-123';
-    local = createApp({ createKey: KEY });
+    local = createApp({ createKey: KEY, deadlines: { tapMinMs: 0 } });
     const srv = http.createServer(local.handler); await new Promise(r => srv.listen(0, '127.0.0.1', r));
     BASE = 'http://127.0.0.1:' + srv.address().port; local.srv = srv;
     console.log('Ziel: lokaler Node-Server ' + BASE);

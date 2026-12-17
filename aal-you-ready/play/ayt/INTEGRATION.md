@@ -101,6 +101,9 @@ Ziel: dauerhaft erreichbare, isolierte Umgebung für 2 bis 8 echte Handys. Unter
 - **Tests (lokal/headless, keine Geräte):** `test_ayt_hardening.js` 12/12 Node, 11/11 gegen `wrangler dev`; `test_ayt_multiplayer.js` 11/11; `test_ayt_hosted_browser.mjs` mit 4 Handys bestanden (inkl. Neuladen); Regeln 8/8, `test_takeover` 38/38.
 - **Offen:** Owner-Freigabe Hosting, Cloudflare-Zugang, echter Gerätetest, WAF-Regel gegen Code-Raten, Host-Wechsel/Rauswerfen fehlen, `reactionMs` vom Client gemessen.
 
+## WP05 (Start): Tap-Rennen als zweites Minispiel (18.12.2026)
+Minispiele wechseln je Partie abwechselnd (Reaktionsrunde, Tap-Rennen, …), Auswahl in `game-state.js` über `minigameSeq`. Tap-Rennen: Client zählt 10 s, sendet `taps`; Server: ganze Zahl 0..1000, Wertung 0 bei mehr als 12/s, Abgabe nicht früher als `deadlines.tapMinMs` (Standard 7000 ms) nach Phasenstart. Tests in `tools/test_ayt_tap.js`; lokale Test-Server setzen `tapMinMs: 0`. Offen: Air-Hockey, Gruppenspiel, Gerätetest, Anti-Cheat bleibt Vertrauensgrenze.
+
 ## Offene Aufgaben in Reihenfolge (für Sonnet)
 1. ~~3D-Ansicht an den Snapshot hängen~~ erledigt in WP01 (siehe oben). Rest daraus: echter Gerätetest (FPS, Speicher, Ladezeit auf iPhone und Android im WLAN über `--host 0.0.0.0`), Ladezeit verkürzen (Clubs bauen dauert headless 3 bis 4 s), Ringmitte gestalten (WP02, nicht WP01). Ursprüngliche Planung zur Einordnung: Neues Modul `play/ayt/ayt-3d.js`, geladen per `?view=3d`, 2D-Brett bleibt Standard/Rückfall.
    - Welt: `dv3-world.js` ist fest auf 12 Felder/Ringstraße (bounds, `FIELDS`) verdrahtet. Nicht umbauen, sondern eine zweite Weltfunktion `createWorld40(scene, kit, shadow)` neben `createWorld` anlegen, die aus `AytBoardMap.FIELDS` (x, z, yaw, outward) Straße/Gehweg legt.

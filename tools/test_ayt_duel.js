@@ -19,7 +19,7 @@ let ok = 0, bad = 0;
 async function test(name, fn) { try { await fn(); ok++; console.log('ok ' + name); } catch (e) { bad++; console.log('FAIL ' + name + '\n   ' + String(e.stack || e).split('\n').slice(0, 4).join('\n   ')); } }
 
 (async () => {
-  const app = createApp({ seed: 'duel-gate', perTokenPerWindow: 1e9, deadlines: { roll: 60000, buy: 60000, manage: 60000, minigame: 60000, battle_pick: 60000, battle: 60000 } });
+  const app = createApp({ seed: 'duel-gate', perTokenPerWindow: 1e9, deadlines: { tapMinMs: 0, roll: 60000, buy: 60000, manage: 60000, minigame: 60000, battle_pick: 60000, battle: 60000 } });
   const server = await new Promise(r => { const s = http.createServer(app.handler).listen(0, '127.0.0.1', () => r(s)); });
   const base = `http://127.0.0.1:${server.address().port}/api/ayt/`;
   const A = Net.createClient({ base, fetch, storage: store(), retries: 1 }), B = Net.createClient({ base, fetch, storage: store(), retries: 1 });
@@ -33,7 +33,7 @@ async function test(name, fn) { try { await fn(); ok++; console.log('ok ' + name
     if (sa.game.phase === 'battle') break;
     for (let i = 0; i < 2; i++) {
       const c = cs[i], s = await c.refresh(true), g = s.game, me = s.you.playerId;
-      if (g.phase === 'minigame' && g.minigame && g.minigame.submitted.indexOf(me) < 0) { await c.act('minigame_submit', { matchId: g.minigame.matchId, reactionMs: 200 + rs[i].int(400) }).catch(() => {}); continue; }
+      if (g.phase === 'minigame' && g.minigame && g.minigame.submitted.indexOf(me) < 0) { await c.act('minigame_submit', g.pending.gameId === 'tap' ? { matchId: g.minigame.matchId, taps: 30 + rs[i].int(60) } : { matchId: g.minigame.matchId, reactionMs: 200 + rs[i].int(400) }).catch(() => {}); continue; }
       const a = Bots.nextAction(g, me, Bots.POLICIES.balanced, rs[i]);
       if (!a || a.type === '__minigame__') continue;
       const p = Object.assign({}, a); delete p.type;

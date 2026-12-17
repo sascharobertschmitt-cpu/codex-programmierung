@@ -17,6 +17,7 @@
 
   const GAME_DEFS = {
     reaction: { id: 'reaction', title: 'Reaktionsrunde', maxScore: 1000, timeLimitMs: 30000 },
+    tap: { id: 'tap', title: 'Tap-Rennen', maxScore: 120, timeLimitMs: 30000 },
   };
 
   // ---------- Reaktionsspiel (original, ohne Fremdgrafik) ----------
@@ -29,6 +30,36 @@
     if (reactionMs < REACTION.minHumanMs) return 0;
     return Math.max(0, Math.min(GAME_DEFS.reaction.maxScore, Math.round(1000 - reactionMs)));
   }
+
+  // ---------- Tap-Rennen (original): 10 Sekunden so oft wie möglich tippen ----------
+  const TAP = { durationMs: 10000, maxTapsPerSec: 12 };
+  /** Punkte = Anzahl Taps. Ungültig oder über der menschlich möglichen Rate (12/s) = 0 (Verdacht auf Manipulation). */
+  function scoreTaps(taps) {
+    if (typeof taps !== 'number' || !isFinite(taps) || taps < 0 || Math.floor(taps) !== taps) return 0;
+    const cap = Math.round(TAP.maxTapsPerSec * TAP.durationMs / 1000);
+    return taps > cap ? 0 : taps;
+  }
+  function createTapGame(opts) {
+    const participants = opts.participants.slice();
+    const scores = {};
+    let state = 'created';
+    return {
+      init() { state = 'ready'; },
+      start() { if (state !== 'ready') throw new Error('Tap-Rennen nicht bereit'); state = 'running'; },
+      snapshot() { return { state, scores: Object.assign({}, scores) }; },
+      submit(playerId, input) {
+        if (state !== 'running') return { ok: false, error: 'not_running' };
+        if (participants.indexOf(playerId) < 0) return { ok: false, error: 'not_participant' };
+        if (playerId in scores) return { ok: false, error: 'already_submitted' };
+        const s = scoreTaps((input || {}).taps);
+        scores[playerId] = s;
+        return { ok: true, score: s };
+      },
+      timeout() { state = 'timeout'; },
+      dispose() { state = 'disposed'; },
+    };
+  }
+  GAME_DEFS.tap.create = createTapGame;
 
   function createReactionGame(opts) {
     const participants = opts.participants.slice();
@@ -156,5 +187,5 @@
     return out;
   }
 
-  return { GAME_DEFS, REACTION, scoreReaction, createSession, rank };
+  return { GAME_DEFS, REACTION, TAP, scoreReaction, scoreTaps, createSession, rank };
 }));

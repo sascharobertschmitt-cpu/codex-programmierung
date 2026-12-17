@@ -116,8 +116,10 @@
         g.result.table.map(r => `<tr><td>${r.rank}</td><td>${esc(g.players[r.playerId].name)}</td><td>${r.netWorth} ¢</td><td>${r.level}</td></tr>`).join('') + '</table>';
     } else if (g.phase === 'minigame' && g.minigame) {
       const done = g.minigame.submitted.indexOf(me) >= 0;
-      h = `<div class="title">Reaktionsrunde</div><div class="small">${g.minigame.submitted.length}/${g.pending.participants.length} fertig</div>`;
+      const isTap = g.pending.gameId === 'tap';
+      h = `<div class="title">${isTap ? 'Tap-Rennen' : 'Reaktionsrunde'}</div><div class="small">${g.minigame.submitted.length}/${g.pending.participants.length} fertig</div>`;
       if (done) h += `<div>Abgegeben${g.minigame.mine != null ? ': ' + g.minigame.mine + ' Punkte' : ''}. Warte auf die anderen …</div>`;
+      else if (isTap) h += `<button id="tapbtn" class="react ${tap && tap.running ? 'go' : 'wait'}">${tap ? (tap.running ? 'TIPPEN! ' + tap.count : 'Abgabe …') : 'Tippen zum Starten'}</button><div class="small">10 Sekunden so oft wie möglich tippen.</div>`;
       else h += `<button id="react" class="react ${react ? (react.go ? 'go' : 'wait') : ''}">${react ? (react.go ? 'JETZT!' : 'Warten …') : 'Tippen zum Starten'}</button><div class="small">Tippe, sobald das Feld grün wird. Zu früh = 0 Punkte.</div>`;
     } else if (g.phase === 'battle' && g.pending && me in g.pending.choices) {
       const opp = g.pending.a === me ? g.pending.b : g.pending.a;
@@ -143,6 +145,7 @@
     p.innerHTML = h;
     p.querySelectorAll('button[data-a]').forEach(b => { b.disabled = b.disabled || busy; b.onclick = () => act(b.dataset.a, b.dataset.p ? JSON.parse(b.dataset.p) : {}); });
     const rb = $('react'); if (rb) rb.onclick = () => reactTap(g);
+    const tb = $('tapbtn'); if (tb) tb.onclick = () => tapPress(g);
   }
   // Reaktionsspiel: Zufallsverzögerung lokal, gemessen mit performance.now(); Server prüft nur Grenzen und rechnet Punkte.
   function reactTap(g) {
@@ -152,10 +155,22 @@
     act('minigame_submit', r.go ? { matchId: r.matchId, reactionMs: Math.round(performance.now() - r.t0) } : { matchId: r.matchId, falseStart: true });
   }
 
+  // Tap-Rennen: zählt lokal 10 Sekunden lang, der Server prüft Rate (max. 12/s), Mindestdauer und rechnet die Punkte.
+  let tap = null;
+  function tapPress(g) {
+    if (!tap) {
+      tap = { matchId: g.minigame.matchId, count: 0, running: true };
+      tap.timer = setTimeout(() => { const t = tap; if (!t) return; t.running = false; render(net.snap); act('minigame_submit', { matchId: t.matchId, taps: t.count }).finally(() => { if (tap === t) tap = null; }); }, 10000);
+      render(net.snap); return;
+    }
+    if (tap.running) { tap.count++; const b = $('tapbtn'); if (b) b.textContent = 'TIPPEN! ' + tap.count; }
+  }
+
   function renderGame(s) {
     show('game');
     const g = s.game, me = s.you.playerId, my = g.players[me];
     if (react && (!g.minigame || g.minigame.matchId !== react.matchId)) { clearTimeout(react.timer); react = null; }
+    if (tap && (!g.minigame || g.minigame.matchId !== tap.matchId)) { clearTimeout(tap.timer); tap = null; }
     $('round').textContent = g.phase === 'finished' ? 'Spielende' : `Runde ${Math.min(g.round, g.rounds)}/${g.rounds}`;
     $('turnname').textContent = g.current ? (g.current === me ? 'Du bist dran' : g.players[g.current].name) : '';
     $('me').innerHTML = `<b style="color:${colorOf(my.avatarId)}">${esc(my.name)}</b> · ${my.cash} ¢ · Level ${my.level} · XP ${my.xp} · Feld ${my.pos}`;

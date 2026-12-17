@@ -178,9 +178,18 @@
     if (a.matchId !== room.mini.matchId) return { ok: false, error: 'wrong_match' };
     if (g.pending.participants.indexOf(pid) < 0) return { ok: false, error: 'not_participant' };
     if (pid in room.mini.scores) return { ok: false, error: 'already_submitted' };
-    const ms = a.reactionMs;
-    if (!(a.falseStart === true || (typeof ms === 'number' && isFinite(ms) && ms >= 0 && ms <= 60000))) return { ok: false, error: 'invalid_input' };
-    room.mini.scores[pid] = Mini.scoreReaction(ms, a.falseStart === true);
+    if (g.pending.gameId === 'tap') {
+      const n = a.taps;
+      if (!(typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= 1000)) return { ok: false, error: 'invalid_input' };
+      // Zeitprüfung: 10 s Spielzeit, Abgabe vor Ablauf (abzüglich Toleranz für Netz/Uhr) ist unplausibel
+      const minMs = typeof room.settings.deadlines.tapMinMs === 'number' ? room.settings.deadlines.tapMinMs : Mini.TAP.durationMs - 3000;
+      if (now - room.mini.startedAt < minMs) return { ok: false, error: 'too_early' };
+      room.mini.scores[pid] = Mini.scoreTaps(n);
+    } else {
+      const ms = a.reactionMs;
+      if (!(a.falseStart === true || (typeof ms === 'number' && isFinite(ms) && ms >= 0 && ms <= 60000))) return { ok: false, error: 'invalid_input' };
+      room.mini.scores[pid] = Mini.scoreReaction(ms, a.falseStart === true);
+    }
     if (g.pending.participants.every(p => p in room.mini.scores)) finishMinigame(room, now);
     return { ok: true, events: [] };
   }

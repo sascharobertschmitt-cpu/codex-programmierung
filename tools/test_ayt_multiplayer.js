@@ -155,7 +155,7 @@ async function clientStep(c, r, stats) {
   if (!snap || snap.status !== 'playing') return snap;
   const g = snap.game, me = snap.you.playerId;
   if (g.phase === 'minigame' && g.minigame && g.minigame.submitted.indexOf(me) < 0) {
-    await c.act('minigame_submit', { matchId: g.minigame.matchId, reactionMs: 180 + r.int(500) }).catch(e => { stats.err[e.code] = (stats.err[e.code] || 0) + 1; });
+    await c.act('minigame_submit', g.pending.gameId === 'tap' ? { matchId: g.minigame.matchId, taps: 30 + r.int(60) } : { matchId: g.minigame.matchId, reactionMs: 180 + r.int(500) }).catch(e => { stats.err[e.code] = (stats.err[e.code] || 0) + 1; });
     return snap;
   }
   const a = Bots.nextAction(g, me, Bots.POLICIES.balanced, r);
@@ -174,7 +174,7 @@ async function clientStep(c, r, stats) {
 
 async function playMatch(n, opts) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ayt-'));
-  let app = createApp({ dataDir: dir, seed: 'match' + n, deadlines: opts.deadlines, perTokenPerWindow: 1e9 });
+  let app = createApp({ dataDir: dir, seed: 'match' + n, deadlines: Object.assign({ tapMinMs: 0 }, opts.deadlines), perTokenPerWindow: 1e9 });
   let server = await listen(app);
   const base = () => `http://127.0.0.1:${server.address().port}/api/ayt/`;
   const mk = st => Net.createClient({ base: base(), fetch, storage: st, retries: 1 });
@@ -197,7 +197,7 @@ async function playMatch(n, opts) {
     // Server-Neustart mitten im Spiel: Zustand muss aus der Datei kommen
     if (opts.restart && stats.steps === 60) {
       await new Promise(r => server.close(r));
-      app = createApp({ dataDir: dir, seed: 'egal', deadlines: opts.deadlines, perTokenPerWindow: 1e9 }); server = await listen(app);
+      app = createApp({ dataDir: dir, seed: 'egal', deadlines: Object.assign({ tapMinMs: 0 }, opts.deadlines), perTokenPerWindow: 1e9 }); server = await listen(app);
       clients = clients.map((c, i) => { const nc = mk(storages[i]); nc.resume(); return nc; });
       stats.restarted++;
     }
