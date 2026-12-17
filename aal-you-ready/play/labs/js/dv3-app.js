@@ -16,9 +16,9 @@
     G.APP = app;
 
     /* ---- lighting: cold moon key, hemispheric fill, warm spill from windows is baked via emissives ---- */
-    const hemi = new B.HemisphericLight('sky', new B.Vector3(.1, 1, -.2), scene); hemi.diffuse = new B.Color3(.52, .6, .85); hemi.groundColor = new B.Color3(.16, .12, .2); hemi.intensity = 1.05;
-    const moon = new B.DirectionalLight('moon', new B.Vector3(.55, -.8, .5), scene); moon.diffuse = new B.Color3(.7, .78, 1); moon.intensity = 1.9; moon.position = new B.Vector3(-60, 80, -50);
-    const warm = new B.DirectionalLight('warmFill', new B.Vector3(-.5, -.35, -.7), scene); warm.diffuse = new B.Color3(1, .66, .4); warm.intensity = .55;
+    const hemi = new B.HemisphericLight('sky', new B.Vector3(.1, 1, -.2), scene); hemi.diffuse = new B.Color3(.52, .6, .85); hemi.groundColor = new B.Color3(.16, .12, .2); hemi.intensity = DV.FLAGS.on('light') ? .95 : 1.05; /* ?off=light restores the previous scene lighting and window glow */
+    const moon = new B.DirectionalLight('moon', new B.Vector3(.55, -.8, .5), scene); moon.diffuse = new B.Color3(.7, .78, 1); moon.intensity = DV.FLAGS.on('light') ? 1.75 : 1.9; moon.position = new B.Vector3(-60, 80, -50);
+    const warm = new B.DirectionalLight('warmFill', new B.Vector3(-.5, -.35, -.7), scene); warm.diffuse = new B.Color3(1, .66, .4); warm.intensity = DV.FLAGS.on('light') ? .38 : .55;
     let shadow = null;
     if (TIER !== 'low') {
       shadow = new B.ShadowGenerator(TIER === 'high' ? 2048 : 1024, moon); shadow.usePercentageCloserFiltering = TIER === 'high'; shadow.useBlurExponentialShadowMap = TIER !== 'high'; shadow.blurKernel = 12; shadow.bias = .0008; shadow.normalBias = .02; shadow.darkness = .35;

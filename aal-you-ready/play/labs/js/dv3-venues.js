@@ -42,7 +42,7 @@
     // night: windows are lit by stage (set via setLit); interiors glow warm, glass is dark with a tinted reflection
     const fi = M.MI_FakeInterior.clone('MI_FakeInterior_' + key); fi.emissiveTexture = fi.albedoTexture; fi.emissiveColor = C3(0, 0, 0); out.MI_FakeInterior = fi;
     const fis = [fi]; for (let n = 1; n <= 4; n++) { const c = M['MI_FakeInterior_' + n]; if (!c) continue; const cc = c.clone('MI_FakeInterior_' + n + '_' + key); if (n === 4 && M.MI_FakeInterior_2) cc.albedoTexture = M.MI_FakeInterior_2.albedoTexture; /* the 'dark' variant would leave shopfronts black */ cc.emissiveTexture = cc.albedoTexture; cc.emissiveColor = C3(0, 0, 0); out['MI_FakeInterior_' + n] = cc; fis.push(cc); } // prefab buildings use the numbered variants
-    out.__lit = lvl => { const k = [0.0, 0.5, 0.8][lvl] || 0; for (const f of fis) { f.emissiveColor = C3(1.0 * k, 0.74 * k, 0.44 * k); f.albedoColor = C3(.2 + .4 * k, .2 + .36 * k, .22 + .3 * k); } };
+    out.__lit = lvl => { const k = (DV.FLAGS.on('light') ? [0.0, 0.62, 1.0] : [0.0, 0.5, 0.8])[lvl] || 0; for (const f of fis) { f.emissiveColor = C3(1.0 * k, 0.74 * k, 0.44 * k); f.albedoColor = C3(.2 + .4 * k, .2 + .36 * k, .22 + .3 * k); } };
     out.__lit(0);
     for (const n of ['MI_Trim_Dark', 'MI_Trim_Green', 'MI_Concrete', 'MI_Glass', 'MI_InteriorWall', 'MI_Ornaments']) out[n] = M[n];
     if (CONS) out.MI_Asphalt = kit.tint(M.MI_Concrete, [.4, .39, .42]); else { const roof = M.MI_Concrete.clone('MI_Asphalt_roof_' + key); roof.albedoColor = new B.Color3(.4, .39, .42); out.MI_Asphalt = roof; } // gravel roofs read lighter than the road
