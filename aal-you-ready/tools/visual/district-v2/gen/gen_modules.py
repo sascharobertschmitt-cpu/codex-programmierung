@@ -354,6 +354,9 @@ def _facade(P):
         xm = (x0 + x1) / 2
         # every opening that spans this x range cuts the wall (stacked windows on several floors at the same x); wall pieces fill the gaps in between
         hits = sorted((o for o in ops if o.contains(xm)), key=lambda o: o.bottom(xm))
+        if P.get('first_opening_only'):
+            # KESSEL only: its approved look was built with the older single-cut behaviour (upper windows stay covered by wall). Do not use for new modules.
+            hits = [o for o in ops if o.contains(xm)][:1]
         segs, lo0, lo1 = [], 0.0, 0.0
         for o in hits:
             segs.append(((lo0, o.bottom(x0)), (lo1, o.bottom(x1))))

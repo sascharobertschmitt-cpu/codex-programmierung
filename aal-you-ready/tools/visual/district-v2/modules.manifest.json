@@ -1208,6 +1208,7 @@
    "name": "Gen_Front_Hall3",
    "gen": "facade",
    "params": {
+    "first_opening_only": true,
     "W": 12.6,
     "eave": 7.4,
     "pitch": 32,
@@ -1263,6 +1264,7 @@
    "name": "Gen_Side_Hall9",
    "gen": "facade",
    "params": {
+    "first_opening_only": true,
     "W": 9.0,
     "eave": 7.4,
     "belt": 3.75,
