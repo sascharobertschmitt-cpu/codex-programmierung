@@ -1,0 +1,98 @@
+[
+  {
+    "asset": "dark_brick_wall",
+    "map": "color",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_brick_wall/dark_brick_wall_diff_1k.jpg",
+    "source_md5": "b1e82a72dddf31ae97c3b0b8fab0e690",
+    "output": "dark_brick_wall_color.jpg",
+    "sha256": "32618b524aecb708e037f48fb158684b3d32241aadc94891ab0a9b2711ba9a6e"
+  },
+  {
+    "asset": "dark_brick_wall",
+    "map": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_brick_wall/dark_brick_wall_nor_gl_1k.jpg",
+    "source_md5": "656efc89b0c03084add1042cb77362ac",
+    "output": "dark_brick_wall_normal.jpg",
+    "sha256": "3cb9f655fa19ed8c21cea6705490bc2d489327e05d515b67f0cd8a7b5f3942f4"
+  },
+  {
+    "asset": "dark_brick_wall",
+    "map": "roughness",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_brick_wall/dark_brick_wall_rough_1k.jpg",
+    "source_md5": "8c08e7ffd512440ee076c1f7fd506561",
+    "output": "dark_brick_wall_roughness.jpg",
+    "sha256": "c31d12527a8c050445ae7087d732d1aa51e43924814b1c36fe66f952c17998de"
+  },
+  {
+    "asset": "rough_concrete",
+    "map": "color",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_diff_1k.jpg",
+    "source_md5": "82909f2db1e0453500703ae54e806f5c",
+    "output": "rough_concrete_color.jpg",
+    "sha256": "308eae10993234641a2ffb2dea4d8089684422f2c77f0b9f29734786344e2ac3"
+  },
+  {
+    "asset": "rough_concrete",
+    "map": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_nor_gl_1k.jpg",
+    "source_md5": "61f785d44cdbf0b9f3bc68e471177358",
+    "output": "rough_concrete_normal.jpg",
+    "sha256": "72b35d85cd9552390e43a4f9332237e27af461df2e0935fad8a5015bf474086a"
+  },
+  {
+    "asset": "rough_concrete",
+    "map": "roughness",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_rough_1k.jpg",
+    "source_md5": "4b530c64e200c3190f527ccc04a4c919",
+    "output": "rough_concrete_roughness.jpg",
+    "sha256": "528b37e8fd79436adda2e2fad3923899a9a4c6cf6b8abd72eacfa3af8e7334d1"
+  },
+  {
+    "asset": "rusty_corrugated_iron",
+    "map": "color",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_diff_1k.jpg",
+    "source_md5": "6e30158f4ff9f8492cfc800803b484dd",
+    "output": "rusty_corrugated_iron_color.jpg",
+    "sha256": "8a5d6c6930e70931f11d078ad07bfb72003eb44f69c9e3f147206f2f761a7786"
+  },
+  {
+    "asset": "rusty_corrugated_iron",
+    "map": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_nor_gl_1k.jpg",
+    "source_md5": "b4effdfcd2ec71faa91bb6c92f531f48",
+    "output": "rusty_corrugated_iron_normal.jpg",
+    "sha256": "cdb55920faac1ca25d1835d87798ea6d77d12cf58b28a395a867f201a846c4e8"
+  },
+  {
+    "asset": "rusty_corrugated_iron",
+    "map": "roughness",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_rough_1k.jpg",
+    "source_md5": "dda9d483f1326a56a1b70671b1a1f53b",
+    "output": "rusty_corrugated_iron_roughness.jpg",
+    "sha256": "e1807de881208ad9271d8be2078b18e76d2eece3d1f4ffa2a724f830faa1443d"
+  },
+  {
+    "asset": "asphalt_05",
+    "map": "color",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_05/asphalt_05_diff_1k.jpg",
+    "source_md5": "063c41ec9ae12ba3e684d41971bd9476",
+    "output": "asphalt_05_color.jpg",
+    "sha256": "26fa90a2c2b750360c37aa350bff4ddee0666957b8a4c0a8714373a2a5d2570e"
+  },
+  {
+    "asset": "asphalt_05",
+    "map": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_05/asphalt_05_nor_gl_1k.jpg",
+    "source_md5": "ea0a4da5691a59b39e8178df4df0b8c8",
+    "output": "asphalt_05_normal.jpg",
+    "sha256": "18e937a80abce5e3bd84877a4769e39d1c22fe2e34dec141cded51ec75f0544f"
+  },
+  {
+    "asset": "asphalt_05",
+    "map": "roughness",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_05/asphalt_05_rough_1k.jpg",
+    "source_md5": "9bbebc5fdd0e61c6edb933ad0d856464",
+    "output": "asphalt_05_roughness.jpg",
+    "sha256": "644f127c7e2443a384afcbb0a50f27e858bd780534e7a7a2419942f967945b1f"
+  }
+]
