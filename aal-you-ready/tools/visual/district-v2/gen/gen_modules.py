@@ -292,7 +292,7 @@ def glazing(M, op, zf, T, zc, sty):
         hC = wC * 0.75
         yC = op.crowd_y if op.crowd_y is not None else op.y0 + op.door + 0.1
         u0 = 0.0 if op.crowd == 'club' else 0.5
-        zz = zc - 0.55
+        zz = max(zc - 0.55, zf + 0.16)   # shallow (lit) windows: the crowd stays behind the wall plane
         M.quad(MAT['crowd'], V(cx - wC / 2, yC, zz), V(cx - wC / 2, yC + hC, zz), V(cx + wC / 2, yC + hC, zz), V(cx + wC / 2, yC, zz), V(0, 0, -1),
                ((u0, 1), (u0, 0), (u0 + .5, 0), (u0 + .5, 1)))
 

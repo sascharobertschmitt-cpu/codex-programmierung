@@ -334,5 +334,69 @@
     };
   }
 
+  // ====================================================================================================================================
+  // f09 KATHODE — narrow art-deco tower between old brick party walls, mansard with arched dormer, vertical name sign. Lot 8 x 10.
+  // ====================================================================================================================================
+  {
+    const v = V.nacht, CZ = -1.8, D = 6.0, W = 6.0, H = 11.9;
+    REF.nacht = {
+      fx: { beam: .04, laser: .05 }, lightShadows: true, tint: { GEN_Stone: [1.05, .93, .76], GEN_Brick: [1.12, .98, .88] },
+      sign: { club: [0, 3.82, CZ + 5 - .34, 3.0, .66], bar: [0, 2.96, CZ + 5 - .28, 2.8, .56], side: [W / 2 + .2, 6.6, CZ + 5 - .42, 3.4, .72] },
+      plot(kit, key, S) {
+        const b = start(kit, key, S, '_s0');
+        ground(b, v, (x, z) => z < -2 ? 'Slabs' : 'Concrete');
+        b.put('KA_Wall_Side', -3.7, 0, .4, LW); b.put('KA_Wall_Side', 3.7, 0, .4, LW); b.put('KA_Wall_Back', 0, 0, 4.7, 0);
+        for (const x of [-3.7, 3.7]) for (const z of [-3.8, 4.6]) b.put('Gen_Cap_Stone', x, 3.4, z, 0, { s: .8 });
+        b.put('Gen_Rubble', -1.6, GY, 3.2, 10, { s: .9 }); b.put('Gen_Rubble', -.4, GY, 3.9, 80, { s: .6 });
+        for (const [x, z, y] of [[1.0, 3.8, 0], [1.6, 3.8, 0], [1.3, 3.8, .36]]) b.put('Gen_Cap_Stone', x, GY + y, z, x * 30, { s: .8 });
+        b.put('Gen_Pallets', 2.9, GY, 1.4, 76, { sy: .7 });
+        for (const x of [-2.6, 2.4]) b.put('Gen_Railing_2', x, GY, -3.9, x * 3, { sx: 1.05 });
+        for (const [x, z] of [[-2.9, -3.3], [-2.3, -3.2]]) b.put('Gen_Cone', x, GY, z, 0);
+        b.put('Gen_Puddle_A', -.6, GY, .2, 20); b.put('Gen_Puddle_B', .9, GY, -1.4, 0);
+        b.put('Gen_Ivy_Low', 3.34, .2, 2.6, LW); b.put('Gen_Ivy_Tall', -4.05, .2, .6, LW, { sy: .5 });
+        weeds(b, [[-3.2, -2.4], [-3.2, 1.8], [3.2, -1.6], [3.1, 3.9], [-3.1, 4.2], [-4.0, -4.2]]);
+        tufts(b, [[-1.6, -1.8], [1.8, .4], [.2, 1.8], [-2.4, .8]]);
+        street(b, v);
+        return b.emit(null);
+      },
+      bar(kit, key, S) {
+        const b = start(kit, key, S, '_s1'), HB = 4.5;
+        ground(b, v, () => 'Slabs');
+        b.put('KA_Front_Bar', 0, 0, CZ, 0);
+        for (const s of [-1, 1]) b.put('KA_Side_Bar', s * W / 2, 0, CZ + D / 2, s < 0 ? LW : LE);
+        b.put('KA_Roof_Bar', 0, 0, CZ, 0);
+        b.put('KA_Crest_Bar', 0, HB + .28, CZ - .02, 0);
+        for (const s of [-1, 1]) b.put('Gen_Cap_Stone', s * 2.7, HB + .24, CZ + .1, 0);
+        wallLights(b, [-2.7, 2.7], CZ - .2, 2.3); upLights(b, [-2.7, 2.7].map(x => [x, CZ - .5]), 0, 3.2);
+        sideLights(b, -W / 2, [CZ + 1.4, CZ + 4.2], 2.4);
+        sit(b, -2.3, -3.3, [[200, 'Sit_B'], [320, 'Sit_C']]);
+        sit(b, 2.3, -3.2, [[40, 'Sit_D'], [160, 'Sit_B']]);
+        planter(b, -3.5, -2.4); planter(b, 3.5, -2.3, 'B');
+        weeds(b, [[-3.6, .4], [-3.6, 2.8]]);
+        street(b, v);
+        return b.emit(null);
+      },
+      club(kit, key, S) {
+        const b = start(kit, key, S, '_s2');
+        ground(b, v, () => 'Slabs');
+        b.put('KA_Front_Club', 0, 0, CZ, 0);
+        for (const s of [-1, 1]) b.put('KA_Side_Club', s * W / 2, 0, CZ + D / 2, s < 0 ? LW : LE);
+        b.put('KA_Roof_Club', 0, H + .12, CZ, 0);
+        b.put('KA_Crest_Club', 0, H - .25, CZ - .28, 0);
+        for (const s of [-1, 1]) b.put('Gen_Cap_Stone', s * 2.75, H, CZ + .05, 0);
+        b.put('KA_Awning_Club', 0, 0, CZ - .04, 0);
+        upLights(b, [-2.75, -.85, .85, 2.75].map(x => [x, CZ - .42]), 0, 6.4);
+        sideLights(b, -W / 2, [CZ + .9, CZ + 4.8], 2.6);
+        b.put('Gen_Ivy_Tall', -W / 2 - .34, .2, CZ + 2.2, LW, { sy: 1.3 }); b.put('Gen_Ivy_Low', -W / 2 - .34, .2, CZ + 3.6, LW);
+        carpet(b, CZ);
+        people(b, [[-.9, -3.2, 'Stand_A', 180], [-.3, -3.7, 'Talk_D', 160], [1.0, -3.3, 'Door_A', 10], [2.4, -3.7, 'Talk_A', 205], [2.9, -3.2, 'Talk_E', 140]]);
+        planter(b, -3.4, -2.5); planter(b, 3.4, -2.5, 'B');
+        street(b, v);
+        return b.emit(null);
+      },
+      equip: equipAt([2.2, 2.9, 3.4], -3.9)
+    };
+  }
+
   DV.ROLLOUT_READY = true;
 })(window);

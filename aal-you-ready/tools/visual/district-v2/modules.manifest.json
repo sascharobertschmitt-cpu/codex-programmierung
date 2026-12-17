@@ -4063,6 +4063,307 @@
     "d": 0.42,
     "color": "concrete"
    }
+  },
+  {
+   "name": "KA_Front_Club",
+   "gen": "facade",
+   "params": {
+    "W": 6.0,
+    "eave": 11.9,
+    "wall": "stone",
+    "pilasters": [
+     -2.75,
+     -0.85,
+     0.85,
+     2.75
+    ],
+    "pilaster_w": 0.34,
+    "belts": [
+     3.7
+    ],
+    "frame": "steel",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.18
+    },
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 3.2,
+      "y0": 0.0,
+      "spring": 3.0,
+      "interior": "violet",
+      "door": 2.5,
+      "foyer": "violet",
+      "crowd": "club"
+     },
+     {
+      "cx": -1.7,
+      "ow": 0.95,
+      "y0": 4.3,
+      "spring": 5.7,
+      "interior": "magenta",
+      "lit": true
+     },
+     {
+      "cx": 0,
+      "ow": 0.95,
+      "y0": 4.3,
+      "spring": 5.7,
+      "interior": "violet",
+      "lit": true
+     },
+     {
+      "cx": 1.7,
+      "ow": 0.95,
+      "y0": 4.3,
+      "spring": 5.7,
+      "interior": "magenta",
+      "lit": true
+     },
+     {
+      "cx": -1.7,
+      "ow": 0.95,
+      "y0": 6.7,
+      "spring": 8.4,
+      "interior": "amber",
+      "lit": true
+     },
+     {
+      "cx": 0,
+      "ow": 0.95,
+      "y0": 6.7,
+      "spring": 8.4,
+      "interior": "magenta",
+      "lit": true
+     },
+     {
+      "cx": 1.7,
+      "ow": 0.95,
+      "y0": 6.7,
+      "spring": 8.4,
+      "interior": "foyer",
+      "lit": true
+     },
+     {
+      "cx": -1.7,
+      "ow": 0.95,
+      "y0": 9.3,
+      "spring": 11.0,
+      "interior": "foyer",
+      "lit": true
+     },
+     {
+      "cx": 0,
+      "ow": 0.95,
+      "y0": 9.3,
+      "spring": 11.0,
+      "interior": "amber",
+      "lit": true
+     },
+     {
+      "cx": 1.7,
+      "ow": 0.95,
+      "y0": 9.3,
+      "spring": 11.0,
+      "interior": "amber",
+      "lit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "KA_Side_Club",
+   "gen": "facade",
+   "params": {
+    "W": 6.0,
+    "eave": 11.9,
+    "frame": "steel",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.18
+    },
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": [
+     {
+      "cx": 1.3,
+      "ow": 0.9,
+      "y0": 6.7,
+      "spring": 8.3,
+      "interior": "warm",
+      "lit": true
+     },
+     {
+      "cx": 1.3,
+      "ow": 0.9,
+      "y0": 9.3,
+      "spring": 10.9,
+      "interior": "amber",
+      "lit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "KA_Roof_Club",
+   "gen": "mansard",
+   "params": {
+    "W": 6.0,
+    "D": 6.0,
+    "h": 2.5,
+    "inset": 0.75,
+    "dormer": true,
+    "dw": 1.3,
+    "dh": 1.4
+   }
+  },
+  {
+   "name": "KA_Crest_Club",
+   "gen": "deco_crest",
+   "params": {
+    "w": 2.0,
+    "h": 1.25
+   }
+  },
+  {
+   "name": "KA_Front_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 6.0,
+    "eave": 4.5,
+    "pilasters": [
+     -2.7,
+     2.7
+    ],
+    "pilaster_w": 0.55,
+    "wall": "brick",
+    "frame": "steel",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.18
+    },
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 2.8,
+      "y0": 0.0,
+      "spring": 2.5,
+      "interior": "amber",
+      "door": 2.1,
+      "foyer": "foyer",
+      "crowd": "bar"
+     },
+     {
+      "cx": 0,
+      "ow": 3.6,
+      "y0": 3.45,
+      "spring": 4.1,
+      "interior": "foyer",
+      "lit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "KA_Side_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 6.0,
+    "eave": 4.5,
+    "frame": "steel",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.18
+    },
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": []
+   }
+  },
+  {
+   "name": "KA_Roof_Bar",
+   "gen": "roof_flat",
+   "params": {
+    "W": 6.0,
+    "D": 6.0,
+    "eave": 4.5,
+    "wall": "brick",
+    "parapet": 0.3
+   }
+  },
+  {
+   "name": "KA_Crest_Bar",
+   "gen": "deco_crest",
+   "params": {
+    "w": 2.4,
+    "h": 1.0
+   }
+  },
+  {
+   "name": "KA_Awning_Club",
+   "gen": "awning",
+   "params": {
+    "w": 3.6,
+    "d": 1.0,
+    "y": 3.3,
+    "drop": 0.18,
+    "color": "slate"
+   }
+  },
+  {
+   "name": "KA_Wall_Side",
+   "gen": "facade",
+   "params": {
+    "W": 8.4,
+    "eave": 3.4,
+    "frame": "steel",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.18
+    },
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": []
+   }
+  },
+  {
+   "name": "KA_Wall_Back",
+   "gen": "facade",
+   "params": {
+    "W": 7.6,
+    "eave": 3.6,
+    "frame": "steel",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.18
+    },
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": []
+   }
   }
  ]
 }

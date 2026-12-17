@@ -30,6 +30,7 @@
       lot.signBar = h.signPlane(scene, 'signBar_' + f.id, v.name, v.accent, (RS && RS.bar && RS.bar[3]) || Math.min(v.W - 5, 5.2), (RS && RS.bar && RS.bar[4]) || .85, { fs: 54 }); lot.signBar.parent = root; lot.signBar.position.set(-v.W / 2 + (v.W - 4 > 10 ? 5 : 2) + Math.min(v.W - 4, 10) / 2 - 0, 3.65, E.z0 - .12); if (RS && RS.bar) lot.signBar.position.set(RS.bar[0], RS.bar[1], E.z0 + RS.bar[2]); lot.signBar.setEnabled(false);
       if (v.W < 12 && !(RS && RS.bar)) lot.signBar.position.x = -v.W / 2 + Math.min(v.W - 4, 10) / 2;
       lot.sign = h.signPlane(scene, 'sign_' + f.id, v.name, v.accent, sp[3], sp[4], { fs: sp[4] > 1.3 ? 70 : 58 }); lot.sign.parent = root; lot.sign.position.set(sp[0], sp[1], E.z0 + sp[2]); lot.sign.setEnabled(false);
+      if (RS && RS.side) { const [sx, sy, sz, sw, sh] = RS.side; lot.signSide = h.signPlane(scene, 'signSide_' + f.id, v.name, v.accent, sw, sh, { fs: 58 }); lot.signSide.parent = root; lot.signSide.position.set(sx, sy, E.z0 + sz); lot.signSide.rotation.z = Math.PI / 2; lot.signSide.setEnabled(false); } // vertical blade sign
       lot.board = h.plotBoard(scene, f.venue, DV3State.LOTS[f.id].plot); lot.board.parent = root;
       // owner flag
       const pole = B.MeshBuilder.CreateCylinder('pole_' + f.id, { diameter: .1, height: 5.2, tessellation: 6 }, scene); pole.parent = root; pole.position.set(v.W / 2 + .8, 2.6, E.z0 - 1.6); pole.material = kit.procMetal; pole.useVertexColors = false; pole.isPickable = false;
@@ -56,7 +57,7 @@
     const s0 = st.stage, eq = st.equip | 0, S = lot.S, v = lot.v;
     lot.groups.s0.forEach(m => m.setEnabled(s0 === 0)); lot.groups.s1.forEach(m => m.setEnabled(s0 === 1)); lot.groups.s2.forEach(m => m.setEnabled(s0 === 2));
     for (let i = 1; i <= 3; i++) lot.groups['e' + i].forEach(m => m.setEnabled(s0 >= 1 && eq >= i));
-    lot.board.setEnabled(s0 === 0); lot.signBar.setEnabled(s0 === 1); lot.sign.setEnabled(s0 === 2);
+    lot.board.setEnabled(s0 === 0); lot.signBar.setEnabled(s0 === 1); lot.sign.setEnabled(s0 === 2); if (lot.signSide) lot.signSide.setEnabled(s0 === 2);
     S.__lit(s0 === 0 ? 0 : s0 === 1 ? 1 : 2);
     lot.pool.material.alpha = s0 === 0 ? 0 : s0 === 1 ? .12 : .16 + eq * .04;
     lot.beams.forEach(c => c.setEnabled(s0 >= 1 && eq >= 2)); lot.lasers.forEach(c => c.setEnabled(s0 >= 1 && eq >= 3));
