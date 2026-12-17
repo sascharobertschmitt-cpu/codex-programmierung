@@ -39,9 +39,9 @@
     const mats = kit.mats, g = kit.build('ground', n => mats[n]);
     // ---- land (one tinted, tiled concrete slab) ----
     const landTex = mats.MI_Concrete.albedoTexture.clone(); landTex.uScale = landTex.vScale = 22; const landN = mats.MI_Concrete.bumpTexture && mats.MI_Concrete.bumpTexture.clone();
-    const land = new B.PBRMaterial('landM', scene); land.albedoTexture = landTex; land.albedoColor = new B.Color3(.62, .62, .7); land.metallic = 0; land.roughness = .9; if (landN) { landN.uScale = landN.vScale = 22; land.bumpTexture = landN; }
+    const land = new B.PBRMaterial('landM', scene); land.albedoTexture = landTex; const WALK = DV.FLAGS.on('walk'); /* ground family: warm weathered stone like the lot forecourts (?off=walk restores the old cool blue-grey) */ land.albedoColor = WALK ? new B.Color3(.7, .66, .62) : new B.Color3(.62, .62, .7); land.metallic = 0; land.roughness = .9; if (landN) { landN.uScale = landN.vScale = 22; land.bumpTexture = landN; }
     const lp = B.MeshBuilder.CreateGround('land', { width: bw, height: bdz }, scene); lp.position.set(cx, 0, cz); lp.parent = root; lp.material = land; lp.receiveShadows = true; lp.isPickable = false; world.land = lp;
-    const walk = mats.MI_Concrete.clone('walkM'); walk.albedoColor = new B.Color3(.95, .95, 1.0); const lane = 0.16;
+    const walk = (WALK ? mats.MI_Trim_MetalConcrete : mats.MI_Concrete).clone('walkM'); walk.albedoColor = WALK ? new B.Color3(1.12, 1.03, .92) : new B.Color3(.95, .95, 1.0); const lane = 0.16;
     // ---- ring road: 6 m asphalt tiles, closed rectangle; lane paint ----
     // wet look (global, ?off=wet restores the dry road): slightly darker, glossier asphalt that reflects the generated night sky, a few shallow puddles and soft lamp reflections
     const WET = DV.FLAGS.on('wet'); let roadO = null;
