@@ -46,3 +46,28 @@ Requires Blender 4.3+, Python/Pillow and Internet for the source asset fetch. Th
 5. Connect visual board to existing state contract only after visual gate; demonstrate a full offline turn with buy/upgrade, avatar movement and selection. Existing rules/test branches remain independent, no production mutation or release merge without approval. Use the existing HANDOFF/skills gates and actual screenshots.
 
 The user disliked the dark, developer-oriented street demo. Do not spend another batch polishing that lab. This experiment provides an asset-first alternative, not a final approved style.
+
+
+---
+## District V3 — hybrid reference location (current work, owner approval pending)
+Lab: `play/labs/afterhours-district-party.html` (serve `play/` over HTTP). The old street demo and the V2 art-study lab are untouched.
+**Scope of this step:** one reference location only — **Kesselhaus (f08)** with the three build stages *Grundstück → Bar → Club* (+ equipment levels). All other lots still use the previous modular/procedural builders on purpose, so the quality gap is visible; they are **not** converted until the owner approves the look. `?legacy=1` restores the old Kesselhaus; `?only=f08&focus=f08&half=9&alpha=-2.356&hud=0&stage=N&equip=M` reproduces the identical-perspective screenshots.
+
+**Approach (approved hybrid):** prefab `Building_Medium_2_001` (Quaternius) is the shell, trimmed at runtime to the stage height (`clipY`); modular facade (side bays, Cornice, Roof_Slate mansard with dormers, canopy built from Roof/Cornice modules) and imported props complete it. Code: `js/dv3-ref.js`.
+**Finding that drove it:** the free Quaternius subset contains only 5 props. Imported extras: Kenney barrier/cone (CC0), Quaternius fern (CC0 per mirror README), repo-own speakers (decimated) and sofa. The Kenney awnings, lamps, AC unit and the other plants were evaluated and **rejected** (flat pastel low-poly colormap, red/purple foliage; clash with the PBR style).
+**Global calming (applies to all lots):** signs (charcoal plate, thin frame, no halo), pools/beams/lasers/glow layer/owner-flag emissive reduced, hemisphere and exposure raised, vignette reduced.
+
+### Reproduce the asset kit
+```sh
+cd aal-you-ready
+python3 tools/visual/district-v2/fetch_modules.py /tmp/kitraw 512        # SHA-verified download (+ extras), needs Pillow
+python3 tools/visual/district-v2/pack_kit.py /tmp/kitraw play/labs/assets/district-v3   # needs numpy + fast-simplification
+```
+Verified: a fresh fetch+pack produced **byte-identical** `kit.bin`, `kit.json` and all 45 textures. The raw `assets/district-v3/kit/` directory (253 files, ~9 MB) was therefore removed from the tree and git-ignored; history is untouched.
+
+### Known gaps (honest)
+- Stage 1 (bar) is still a plain flat roof with terrace furniture; the roof surface texture is bland. Sign is small. Rooftop sofas read as dark blobs.
+- Only one prefab (25.6k tris) used; the two other prefabs are in the manifest but not packed. Kesselhaus costs 19.1k (bar) / 29.5k (club) triangles + 6–7k per equipment level; scaling this to eight lots needs a budget decision.
+- Neighbouring lots (Nachtschicht, Dachboden) share the mansard typology; typology table for the rollout is not done.
+- Plaza chimney/Lagerhalle chimney can occlude the Kesselhaus entrance from the home camera. Lasers (equip 3) remain visually busy.
+- No real-device or 15-minute performance measurement; no canonical state contract on this branch (mock adapter only).

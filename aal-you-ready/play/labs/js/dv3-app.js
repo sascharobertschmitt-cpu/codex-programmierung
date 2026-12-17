@@ -16,7 +16,7 @@
     G.APP = app;
 
     /* ---- lighting: cold moon key, hemispheric fill, warm spill from windows is baked via emissives ---- */
-    const hemi = new B.HemisphericLight('sky', new B.Vector3(.1, 1, -.2), scene); hemi.diffuse = new B.Color3(.52, .6, .85); hemi.groundColor = new B.Color3(.16, .12, .2); hemi.intensity = .85;
+    const hemi = new B.HemisphericLight('sky', new B.Vector3(.1, 1, -.2), scene); hemi.diffuse = new B.Color3(.52, .6, .85); hemi.groundColor = new B.Color3(.16, .12, .2); hemi.intensity = 1.05;
     const moon = new B.DirectionalLight('moon', new B.Vector3(.55, -.8, .5), scene); moon.diffuse = new B.Color3(.7, .78, 1); moon.intensity = 1.9; moon.position = new B.Vector3(-60, 80, -50);
     const warm = new B.DirectionalLight('warmFill', new B.Vector3(-.5, -.35, -.7), scene); warm.diffuse = new B.Color3(1, .66, .4); warm.intensity = .55;
     let shadow = null;
@@ -24,9 +24,9 @@
       shadow = new B.ShadowGenerator(TIER === 'high' ? 2048 : 1024, moon); shadow.usePercentageCloserFiltering = TIER === 'high'; shadow.useBlurExponentialShadowMap = TIER !== 'high'; shadow.blurKernel = 12; shadow.bias = .0008; shadow.normalBias = .02; shadow.darkness = .35;
       moon.shadowMinZ = 1; moon.shadowMaxZ = 260;
     }
-    const ip = scene.imageProcessingConfiguration; ip.toneMappingEnabled = true; ip.toneMappingType = B.ImageProcessingConfiguration.TONEMAPPING_ACES; ip.exposure = 1.25; ip.contrast = 1.18; ip.vignetteEnabled = true; ip.vignetteWeight = 2.2; ip.vignetteColor = new B.Color4(0, 0, .02, 0); ip.vignetteStretch = .4;
+    const ip = scene.imageProcessingConfiguration; ip.toneMappingEnabled = true; ip.toneMappingType = B.ImageProcessingConfiguration.TONEMAPPING_ACES; ip.exposure = 1.4; ip.contrast = 1.18; ip.vignetteEnabled = true; ip.vignetteWeight = 1.3; ip.vignetteColor = new B.Color4(0, 0, .02, 0); ip.vignetteStretch = .4;
     scene.environmentIntensity = .9;
-    if (TIER === 'high') { const gl = new B.GlowLayer('glow', scene, { mainTextureFixedSize: 512, blurKernelSize: 24 }); gl.intensity = .85; app.glow = gl; }
+    if (TIER === 'high') { const gl = new B.GlowLayer('glow', scene, { mainTextureFixedSize: 512, blurKernelSize: 24 }); gl.intensity = .35; app.glow = gl; }
     scene.skipPointerMovePicking = true;
 
     /* ---- kit + world ---- */

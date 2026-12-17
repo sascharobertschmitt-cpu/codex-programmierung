@@ -20,6 +20,18 @@ def rot(q,v):
     # v' = v + 2*w*(q×v) + 2*(q×(q×v))
     cx=y*vz-z*vy;cy=z*vx-x*vz;cz=x*vy-y*vx
     return (vx+2*(w*cx+y*cz-z*cy),vy+2*(w*cy+z*cx-x*cz),vz+2*(w*cz+x*cy-y*cx))
+DEC=manifest.get('decimate',{})
+def decimate(P,I,U,ratio_keep):
+    # quadric edge-collapse (fast_simplification); UVs are re-fetched from the nearest source vertex, normals recomputed (area weighted)
+    import numpy as np,fast_simplification as fs
+    pts=np.array(P,dtype=np.float32);faces=np.array(I,dtype=np.int32).reshape(-1,3)
+    p2,f2=fs.simplify(pts,faces,target_reduction=1-ratio_keep)
+    p2=np.asarray(p2,dtype=np.float32);f2=np.asarray(f2,dtype=np.int64).reshape(-1,3)
+    fn=np.cross(p2[f2[:,1]]-p2[f2[:,0]],p2[f2[:,2]]-p2[f2[:,0]]);nn=np.zeros_like(p2)
+    for k in range(3):np.add.at(nn,f2[:,k],fn)
+    ln=np.linalg.norm(nn,axis=1,keepdims=True);ln[ln==0]=1;nn=nn/ln
+    idx=np.concatenate([np.argmin(((p2[i:i+512,None,:]-pts[None,:,:])**2).sum(-1),axis=1) for i in range(0,len(p2),512)]);uv=np.array(U,dtype=np.float32)[idx]
+    return [tuple(map(float,v)) for v in p2],[tuple(map(float,v)) for v in nn],[tuple(map(float,v)) for v in uv],[int(x) for x in f2.ravel()]
 blob=bytearray();meshes={};materials={};texfiles=set()
 def push(fmt,vals):
     while len(blob)%4:blob.append(0)
@@ -37,6 +49,9 @@ for name in manifest['modules']:
             for v,n in zip(P,N):
                 v=rot(q,(v[0]*s[0],v[1]*s[1],v[2]*s[2]));v=(v[0]+t[0],v[1]+t[1],v[2]+t[2]);n=rot(q,n);P2.append((v[0],v[1],-v[2]));N2.append((n[0],n[1],-n[2]))
             I2=[];[I2.extend((I[k],I[k+2],I[k+1])) for k in range(0,len(I),3)]
+            if name in DEC:
+                tot=sum(j['accessors'][q['indices']]['count']//3 for nd in j['nodes'] if 'mesh' in nd for q in j['meshes'][nd['mesh']]['primitives']);keep=min(1.0,DEC[name]/tot)
+                if keep<1.0 and len(I2)//3>60:P2,N2,U,I2=decimate(P2,I2,U,keep)
             m=j['materials'][p['material']];mn=m['name']
             if mn not in materials:
                 pb=m.get('pbrMetallicRoughness',{});u=lambda t:img[tex[t['index']]['source']]['uri']

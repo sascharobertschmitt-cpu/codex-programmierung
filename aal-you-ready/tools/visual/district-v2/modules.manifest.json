@@ -111,7 +111,14 @@
   "Trim_FirstFloor_Window_Columns",
   "Trim_Plain_3",
   "Trim_Wall_Guard",
-  "Trim_Window"
+  "Trim_Window",
+  "Building_Medium_2_001",
+  "Kn_Barrier",
+  "Kn_Cone",
+  "Pl_Fern",
+  "Own_SpeakerPA",
+  "Own_Sub",
+  "Own_Sofa"
  ],
  "source_files": [
   {
@@ -1101,6 +1108,99 @@
   {
    "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_lit_interior_2.png",
    "sha": "9530a2cde7975dc24352bee4859390fb4959f2a9"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Small_1.gltf",
+   "sha": "37eaa76383487c3ea11ac52d38c24242b917d0c7",
+   "bytes": 27435
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Medium_2_001.gltf",
+   "sha": "392268fe925825bd876bff7904d11ed81dfc671e",
+   "bytes": 25244
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Large_2.gltf",
+   "sha": "ff04cd5b6c1afecbde2cc7b0e54d6132f50962cc",
+   "bytes": 22880
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Large_2.bin",
+   "sha": "59b7d5a55257302a437e6376d49594b10928d292",
+   "bytes": 3345228
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Medium_2_001.bin",
+   "sha": "28cb721ec67dfc01f4a32f92b740fb01e7ecdde5",
+   "bytes": 2443288
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Small_1.bin",
+   "sha": "c91185b4907e9e8df46beb792ac857488ffdde73",
+   "bytes": 1556100
   }
- ]
+ ],
+ "extras": [
+  {
+   "name": "Kn_Barrier",
+   "repo": "petroulacl/fps-buildings-env-kit",
+   "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+   "path": "props/kenney-city-kit-roads/Models/GLB format/construction-barrier.glb",
+   "sha": "c53751cb98f52dc9ffb62b0cf23fafee5a4ee3a9",
+   "bytes": 6556,
+   "tex": [
+    {
+     "path": "props/kenney-city-kit-roads/Models/GLB format/Textures/colormap.png",
+     "sha": "7c87ab943d4f1782633576f64249ebe10c8de559",
+     "bytes": 8658
+    }
+   ]
+  },
+  {
+   "name": "Kn_Cone",
+   "repo": "petroulacl/fps-buildings-env-kit",
+   "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+   "path": "props/kenney-city-kit-roads/Models/GLB format/construction-cone.glb",
+   "sha": "dd5f7fb2195bcb4c9d7ea68aa9d6f1c9ac31a08c",
+   "bytes": 7068,
+   "tex": [
+    {
+     "path": "props/kenney-city-kit-roads/Models/GLB format/Textures/colormap.png",
+     "sha": "7c87ab943d4f1782633576f64249ebe10c8de559",
+     "bytes": 8658
+    }
+   ]
+  },
+  {
+   "name": "Pl_Fern",
+   "repo": "petroulacl/fps-buildings-env-kit",
+   "commit": "1dd8e932402deb82422920df2e7fd079391e55d3",
+   "path": "environment/vegetation/polypizza-stylized-nature-gltf/Fern.glb",
+   "sha": "6bd76b079acd39a7b6595404e6970ed75156f68f",
+   "bytes": 692724,
+   "tex": []
+  },
+  {
+   "name": "Own_SpeakerPA",
+   "local": "aal-you-ready/play/assets/club_speaker_pa212.glb",
+   "sha": "08c6537c04b859323d0c858eda48b18c1191c5bc",
+   "bytes": 811492
+  },
+  {
+   "name": "Own_Sub",
+   "local": "aal-you-ready/play/assets/club_sub_118.glb",
+   "sha": "2d72f0b6a028a73e2b443ec92464a401fcd562e2",
+   "bytes": 695156
+  },
+  {
+   "name": "Own_Sofa",
+   "local": "aal-you-ready/play/assets/sofa_02.glb",
+   "sha": "6349e2e95ffd9d9a514b400853b5f1c32a0b436b",
+   "bytes": 425576
+  }
+ ],
+ "decimate": {
+  "Own_SpeakerPA": 2400,
+  "Own_Sub": 1800
+ }
 }

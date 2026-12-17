@@ -56,8 +56,9 @@
     const s = o.s == null ? 1 : o.s, sx = o.sx == null ? s : o.sx, sy = o.sy == null ? s : o.sy, sz = o.sz == null ? s : o.sz;
     const M = B.Matrix.Scaling(sx, sy, sz).multiply(B.Matrix.RotationY((yaw || 0) * D2R)).multiply(B.Matrix.Translation(x, y, z));
     for (const p of prims) {
+      if (o.skip && o.skip.indexOf(p.mat) >= 0) continue;
       const mat = (o.mat && o.mat[p.mat]) || this.styleFor(p.mat); if (!mat) continue;
-      const vd = cloneVD(p.vd); vd.transform(M);
+      let vd = cloneVD(p.vd); if (o.clipY != null) { vd = clipY(vd, o.clipY); if (!vd) continue; } vd.transform(M);
       this._add(mat, vd); this.tris += p.tris;
     }
     this.count++; return this;
@@ -89,6 +90,11 @@
     }
     this.groups.clear(); return out;
   };
+  // keep only triangles lying completely below height y (module space) - used to trim a prefab building to a lot's floor count
+  function clipY(v, y) {
+    const P = v.positions, I = v.indices, keep = []; for (let t = 0; t < I.length; t += 3) if (P[I[t] * 3 + 1] <= y && P[I[t + 1] * 3 + 1] <= y && P[I[t + 2] * 3 + 1] <= y) keep.push(I[t], I[t + 1], I[t + 2]);
+    if (!keep.length) return null; const c = cloneVD(v); c.indices = keep; return c;
+  }
   function cloneVD(v) { const c = new B.VertexData(); c.positions = v.positions.slice(); c.normals = v.normals.slice(); if (v.uvs) c.uvs = v.uvs.slice(); c.indices = v.indices.slice(); return c; }
   G.DV3 = G.DV3 || {}; G.DV3.Kit = Kit;
 })(window);

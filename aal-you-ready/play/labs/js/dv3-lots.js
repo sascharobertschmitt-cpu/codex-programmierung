@@ -24,24 +24,24 @@
       lot.groups.e1 = DV.build.equip(kit, f.venue, S, 1); lot.groups.e2 = DV.build.equip(kit, f.venue, S, 2); lot.groups.e3 = DV.build.equip(kit, f.venue, S, 3);
       for (const k in lot.groups) lot.groups[k].forEach(m => { m.parent = root; if (shadow && !/ground/.test(m.name)) shadow.addShadowCaster(m); m.setEnabled(false); });
       // signs
-      const sp = SIGN[v.arch], E = h.edges(v);
-      lot.signBar = h.signPlane(scene, 'signBar_' + f.id, v.name, v.accent, Math.min(v.W - 5, 5.2), .85, { fs: 54 }); lot.signBar.parent = root; lot.signBar.position.set(-v.W / 2 + (v.W - 4 > 10 ? 5 : 2) + Math.min(v.W - 4, 10) / 2 - 0, 3.65, E.z0 - .12); lot.signBar.setEnabled(false);
-      if (v.W < 12) lot.signBar.position.x = -v.W / 2 + Math.min(v.W - 4, 10) / 2;
+      const RS = DV.REF && DV.REF[f.venue] && DV.REF[f.venue].sign, sp = (RS && RS.club) || SIGN[v.arch], E = h.edges(v);
+      lot.signBar = h.signPlane(scene, 'signBar_' + f.id, v.name, v.accent, Math.min(v.W - 5, 5.2), .85, { fs: 54 }); lot.signBar.parent = root; lot.signBar.position.set(-v.W / 2 + (v.W - 4 > 10 ? 5 : 2) + Math.min(v.W - 4, 10) / 2 - 0, 3.65, E.z0 - .12); if (RS && RS.bar) lot.signBar.position.set(RS.bar[0], RS.bar[1], E.z0 + RS.bar[2]); lot.signBar.setEnabled(false);
+      if (v.W < 12 && !(RS && RS.bar)) lot.signBar.position.x = -v.W / 2 + Math.min(v.W - 4, 10) / 2;
       lot.sign = h.signPlane(scene, 'sign_' + f.id, v.name, v.accent, sp[3], sp[4], { fs: sp[4] > 1.3 ? 70 : 58 }); lot.sign.parent = root; lot.sign.position.set(sp[0], sp[1], E.z0 + sp[2]); lot.sign.setEnabled(false);
       lot.board = h.plotBoard(scene, f.venue, DV3State.LOTS[f.id].plot); lot.board.parent = root;
       // owner flag
       const pole = B.MeshBuilder.CreateCylinder('pole_' + f.id, { diameter: .1, height: 5.2, tessellation: 6 }, scene); pole.parent = root; pole.position.set(v.W / 2 + .8, 2.6, E.z0 - 1.6); pole.material = kit.procMetal; pole.useVertexColors = false; pole.isPickable = false;
       const flag = B.MeshBuilder.CreatePlane('flag_' + f.id, { width: 1.7, height: 1.0, sideOrientation: B.Mesh.DOUBLESIDE }, scene); flag.parent = root; flag.position.set(v.W / 2 + .8 + .9, 4.6, E.z0 - 1.6);
-      const fm = new B.StandardMaterial('flagM_' + f.id, scene); fm.disableLighting = true; fm.emissiveColor = C3(1, 1, 1); fm.specularColor = C3(0, 0, 0); flag.material = fm; flag.isPickable = false; lot.flag = flag; lot.pole = pole;
+      const fm = new B.StandardMaterial('flagM_' + f.id, scene); fm.disableLighting = true; fm.emissiveColor = C3(.8, .8, .8); fm.specularColor = C3(0, 0, 0); flag.material = fm; flag.isPickable = false; lot.flag = flag; lot.pole = pole;
       // entrance light pool
       const lp = B.MeshBuilder.CreateGround('pool_' + f.id, { width: 11, height: 7 }, scene); lp.parent = root; lp.position.set(0, .06, E.z0 - 3); const pmx = new B.StandardMaterial('poolM_' + f.id, scene);
       pmx.diffuseTexture = pool; pmx.opacityTexture = pool; pmx.emissiveColor = H(v.accent); pmx.disableLighting = true; pmx.specularColor = C3(0, 0, 0); pmx.alphaMode = B.Engine.ALPHA_ADD; pmx.alpha = .0; lp.material = pmx; lp.isPickable = false; lot.pool = lp;
       // beams (equipment 2/3)
-      const bm = new B.StandardMaterial('beamM_' + f.id, scene); bm.emissiveColor = H(v.accent); bm.disableLighting = true; bm.opacityTexture = beamTexture(scene); bm.backFaceCulling = false; bm.alphaMode = B.Engine.ALPHA_ADD; bm.alpha = .38; bm.specularColor = C3(0, 0, 0);
+      const bm = new B.StandardMaterial('beamM_' + f.id, scene); bm.emissiveColor = H(v.accent); bm.disableLighting = true; bm.opacityTexture = beamTexture(scene); bm.backFaceCulling = false; bm.alphaMode = B.Engine.ALPHA_ADD; bm.alpha = .15; bm.specularColor = C3(0, 0, 0);
       const top = v.floors * 3 + (v.arch === 'factory' || v.arch === 'depot' ? 0 : 0);
       for (let i = 0; i < 3; i++) { const c = B.MeshBuilder.CreateCylinder('beam_' + f.id + i, { diameterTop: 1.6, diameterBottom: .08, height: 20, tessellation: 12, cap: B.Mesh.NO_CAP }, scene); c.material = bm; c.parent = root; c.isPickable = false; c.position.set((i - 1) * 2.2, top + 1.0 + 10, E.z0 + 1.2); c.rotation.x = Math.PI; c.metadata = { i }; c.setEnabled(false); lot.beams.push(c); }
-      const lm = new B.StandardMaterial('laserM_' + f.id, scene); lm.emissiveColor = H(v.accent).scale(1.0).add(new B.Color3(.35, .35, .35)); lm.disableLighting = true; lm.alphaMode = B.Engine.ALPHA_ADD; lm.alpha = .9; lot.lasers = [];
-      for (let i = 0; i < 3; i++) { const c = B.MeshBuilder.CreateCylinder('laser_' + f.id + i, { diameter: .09, height: 26, tessellation: 4 }, scene); c.material = lm; c.parent = root; c.isPickable = false; c.position.set(0, top + 2.4, E.z0 + 1.2); c.setPivotPoint(new B.Vector3(0, -13, 0)); c.setEnabled(false); c.metadata = { i }; lot.lasers.push(c); }
+      const lm = new B.StandardMaterial('laserM_' + f.id, scene); lm.emissiveColor = H(v.accent).scale(1.0).add(new B.Color3(.35, .35, .35)); lm.disableLighting = true; lm.alphaMode = B.Engine.ALPHA_ADD; lm.alpha = .45; lot.lasers = [];
+      for (let i = 0; i < 3; i++) { const c = B.MeshBuilder.CreateCylinder('laser_' + f.id + i, { diameter: .09, height: 15, tessellation: 4 }, scene); c.material = lm; c.parent = root; c.isPickable = false; c.position.set(0, top + 2.4, E.z0 + 1.2); c.setPivotPoint(new B.Vector3(0, -7.5, 0)); c.setEnabled(false); c.metadata = { i }; lot.lasers.push(c); }
       lot.anchor = { entrance: new B.Vector3(0, 0, E.z0 - 1.5) };
       lot.setState = st => setState(lot, st, scene);
       lots[f.id] = lot;
@@ -56,11 +56,11 @@
     for (let i = 1; i <= 3; i++) lot.groups['e' + i].forEach(m => m.setEnabled(s0 >= 1 && eq >= i));
     lot.board.setEnabled(s0 === 0); lot.signBar.setEnabled(s0 === 1); lot.sign.setEnabled(s0 === 2);
     S.__lit(s0 === 0 ? 0 : s0 === 1 ? 1 : 2);
-    lot.pool.material.alpha = s0 === 0 ? 0 : s0 === 1 ? .35 : .5 + eq * .12;
+    lot.pool.material.alpha = s0 === 0 ? 0 : s0 === 1 ? .12 : .16 + eq * .04;
     lot.beams.forEach(c => c.setEnabled(s0 >= 1 && eq >= 2)); lot.lasers.forEach(c => c.setEnabled(s0 >= 1 && eq >= 3));
     // owner flag colour
     const owned = st.owner != null; lot.flag.setEnabled(owned); lot.pole.setEnabled(owned);
-    if (owned) lot.flag.material.emissiveColor = H(st.ownerColor);
+    if (owned) lot.flag.material.emissiveColor = H(st.ownerColor).scale(.8);
     lot.state = { stage: s0, equip: eq, owner: st.owner };
   }
   DV.buildLots = buildLots;

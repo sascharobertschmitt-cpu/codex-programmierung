@@ -111,6 +111,7 @@
     /* ---------- test/demo API ---------- */
     app.api = { roll: f => turnRoll(f), action, render, view: (m, id) => m === 'overview' ? overview() : m === 'follow' ? follow() : m === 'interior' ? toggleInterior() : close(id), toast, game: g, setAuto: v => { auto = v; }, busy: () => busy, sleep,
       cheat: (id, st, eq, owner) => { const l = g.lots[id]; l.stage = st; l.equip = eq; l.owner = owner; render(); }, teleport: (pi, id) => { g.players[pi].pos = S.ROUTE.indexOf(id); const p = spot(pi, id); avatars[pi].place(p.x, p.y, p.z); render(); } };
+    if (q.get('only')) for (const id in app.lots) if (id !== q.get('only')) for (const k in app.lots[id].groups) app.lots[id].groups[k].forEach(m => m.dispose()); // reference shots: isolate one lot
     // debug presets for screenshots: ?stage=..&equip=.. sets every lot; ?focus=f08 frames it
     if (q.get('stage')) for (const id in g.lots) { g.lots[id].stage = +q.get('stage'); g.lots[id].equip = +q.get('equip') || 0; g.lots[id].owner = +(q.get('owner') || 0) % nPlayers; }
     if (q.get('demo')) { const D = { f01: [0, 0, 0], f02: [1, 0, 1], f04: [2, 1, 2], f05: [1, 1, 3], f07: [2, 2, 0], f08: [2, 3, 1], f09: [1, 0, 2] }; for (const id in D) { const l = g.lots[id]; l.stage = D[id][0]; l.equip = D[id][1]; l.owner = D[id][2] % nPlayers; } }

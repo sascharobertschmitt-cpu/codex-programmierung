@@ -76,14 +76,14 @@
   /* ---------- text sign textures ---------- */
   function signTexture(scene, text, hex, o) {
     o = o || {}; const w = o.w || 512, h = o.h || 128, t = new B.DynamicTexture('sign_' + text, { width: w, height: h }, scene, true), c = t.getContext();
-    c.clearRect(0, 0, w, h); c.fillStyle = o.bg || 'rgba(8,10,14,0.9)'; c.fillRect(0, 0, w, h);
+    c.clearRect(0, 0, w, h); c.fillStyle = o.bg || 'rgba(16,15,17,0.96)'; c.fillRect(0, 0, w, h);
     let fs = o.fs || 62; c.font = '700 ' + fs + 'px "Arial Narrow",Arial,sans-serif'; while (c.measureText(text).width > w * .86 && fs > 14) { fs -= 2; c.font = '700 ' + fs + 'px "Arial Narrow",Arial,sans-serif'; } c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.shadowColor = hex; c.shadowBlur = 22; c.fillStyle = hex; c.fillText(text, w / 2, h / 2 + 3); c.shadowBlur = 8; c.fillStyle = '#fff'; c.fillText(text, w / 2, h / 2 + 3);
-    c.lineWidth = 4; c.strokeStyle = hex; c.shadowBlur = 12; c.strokeRect(8, 8, w - 16, h - 16); t.update(); t.hasAlpha = false; return t;
+    c.shadowColor = hex; c.shadowBlur = 5; c.fillStyle = '#f4efe6'; c.fillText(text, w / 2, h / 2 + 3);
+    c.shadowBlur = 0; c.lineWidth = 3; c.strokeStyle = hex; c.globalAlpha = .8; c.strokeRect(9, 9, w - 18, h - 18); c.globalAlpha = 1; t.update(); t.hasAlpha = false; return t;
   }
   function signPlane(scene, name, text, hex, wM, hM, o) {
     const m = B.MeshBuilder.CreatePlane(name, { width: wM, height: hM, sideOrientation: B.Mesh.DOUBLESIDE }, scene), mat = new B.StandardMaterial(name + 'M', scene);
-    const t = signTexture(scene, text, hex, o); mat.diffuseTexture = t; mat.emissiveTexture = t; mat.emissiveColor = C3(1, 1, 1); mat.disableLighting = true; mat.specularColor = C3(0, 0, 0); m.material = mat; m.isPickable = false; return m;
+    const t = signTexture(scene, text, hex, o); mat.diffuseTexture = t; mat.emissiveTexture = t; mat.emissiveColor = C3(.78, .78, .78); mat.disableLighting = true; mat.specularColor = C3(0, 0, 0); m.material = mat; m.isPickable = false; return m;
   }
 
   /* ---------- Stage 0: vacant plot (identical for all, varied by seed) ---------- */

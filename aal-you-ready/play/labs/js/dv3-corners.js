@@ -23,7 +23,7 @@
       const tx = tileTexture(scene, f, lab, i); mat.diffuseTexture = tx; mat.opacityTexture = tx; mat.emissiveTexture = tx; mat.emissiveColor = C3(.9, .9, .9); mat.disableLighting = true; mat.specularColor = C3(0, 0, 0); mat.zOffset = -3;
       m.material = mat; m.position.set(f.pos[0], .19, f.pos[1]); m.rotation.y = Math.PI / 4; m.parent = world.root; m.metadata = { field: f.id };
       const rg = B.MeshBuilder.CreateGround('own_' + f.id, { width: 4.8, height: 4.8 }, scene), rm = new B.StandardMaterial('ownM_' + f.id, scene);
-      rm.diffuseTexture = ring; rm.opacityTexture = ring; rm.emissiveColor = C3(1, 1, 1); rm.disableLighting = true; rm.alphaMode = B.Engine.ALPHA_ADD; rm.specularColor = C3(0, 0, 0); rm.zOffset = -4;
+      rm.diffuseTexture = ring; rm.opacityTexture = ring; rm.emissiveColor = C3(1, 1, 1); rm.disableLighting = true; rm.alphaMode = B.Engine.ALPHA_ADD; rm.specularColor = C3(0, 0, 0); rm.zOffset = -4; rm.alpha = .6;
       rg.material = rm; rg.position.set(f.pos[0], .21, f.pos[1]); rg.parent = world.root; rg.setEnabled(false); rg.isPickable = false;
       tiles[f.id] = { mesh: m, ring: rg, setOwner: col => { if (!col) { rg.setEnabled(false); return; } rg.setEnabled(true); rm.emissiveColor = H(col); } };
       f.world = { x: f.pos[0], y: .15, z: f.pos[1] };

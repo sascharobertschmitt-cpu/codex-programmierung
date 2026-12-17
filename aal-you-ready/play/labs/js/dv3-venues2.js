@@ -201,5 +201,5 @@
     return b.emit(null);
   }
   DV.build = { bar: buildBar, club: buildClub, equip: buildEquip };
-  DV._h.row = row; DV._h.pm = pm; DV._h.emis = emis; DV._h.queue = queue; DV._h.slab = slab;
+  DV._h.row = row; DV._h.pm = pm; DV._h.emis = emis; DV._h.queue = queue; DV._h.slab = slab; DV._h.mansard = mansard;
 })(window);
