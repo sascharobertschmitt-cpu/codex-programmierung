@@ -8,12 +8,17 @@
   const q = new URLSearchParams(location.search);
   const API = q.get('api') || (location.origin + '/api/ayt/');
   const net = window.AytNet.createClient({ base: API, storage: window.localStorage });
+  // Einladungsschlüssel zum Anlegen neuer Spiele (nur im Host-Link): aus der Adresse nehmen, nur für diesen Tab merken
+  let KEY = null;
+  try { if (q.get('key')) sessionStorage.setItem('afterhours-key', q.get('key')); KEY = sessionStorage.getItem('afterhours-key'); } catch (e) { KEY = q.get('key'); }
   window.AYT_NET = net;   // für Tests/Diagnose (nur lesend genutzt)
   const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ERR = { room_not_found: 'Lobby nicht gefunden', room_full: 'Lobby ist voll (8 Spieler)', game_running: 'Spiel läuft bereits', name_taken: 'Name ist schon vergeben',
     invalid_name: 'Name: 1 bis 24 Zeichen', avatar_taken: 'Avatar ist schon vergeben', not_enough_players: 'Mindestens 2 Spieler', host_only: 'Nur der Host kann das',
     not_your_turn: 'Du bist nicht am Zug', wrong_phase: 'Gerade nicht möglich', stale_revision: 'Stand war veraltet, bitte nochmal', insufficient_funds: 'Zu wenig Geld',
-    no_access: 'Kein Zugang zu dieser Lobby', already_submitted: 'Schon abgegeben' };
+    no_access: 'Kein Zugang zu dieser Lobby', already_submitted: 'Schon abgegeben',
+    invite_required: 'Zum Anlegen brauchst du den Host-Link (mit Einladungsschlüssel)', create_disabled: 'Anlegen ist auf diesem Server gesperrt', rate_limited: 'Zu viele Anfragen, kurz warten',
+    invalid_code: 'Code ungültig (6 Zeichen)', server_full: 'Server ist gerade voll', too_large: 'Anfrage zu groß' };
   const say = e => ERR[e && e.code] || (e && e.code) || 'Verbindung unterbrochen, bitte nochmal';
   let busy = false, react = null, lastLogRev = -1;
   // ---------- 3D-Ansicht (Standard) mit 2D-Brett als Rückfall ----------
@@ -30,6 +35,7 @@
       for (const src of SCRIPTS) await loadScript(src);
       view3d = await window.AYT3D.mount($('c3'), { tier: q.get('tier') || undefined, maxFps: +q.get('maxfps') || 0, cull: q.get('cull') !== '0', onStatus: t => { $('v3status').textContent = t; } });
       window.AYT_VIEW = view3d;
+      if (q.get('perf') === '1') { await loadScript('ayt-perf.js'); window.AytPerf.install(view3d, net); }   // Messpanel nur auf Wunsch
       if (net.snap) { view3d.render(net.snap); render(net.snap); }
     })().catch(e => { console.error(e); toast('3D-Ansicht nicht verfügbar, 2D-Brett aktiv'); want3d = false; view3d = null; render(net.snap); });
     return loading3d;
@@ -51,9 +57,10 @@
   $('name').value = localStorage.getItem('afterhours-name') || '';
   if (q.get('code')) $('joincode').value = q.get('code').toUpperCase();
   function name() { const n = $('name').value.trim(); if (!n) { notice('Bitte zuerst deinen Namen eingeben.'); $('name').focus(); return null; } localStorage.setItem('afterhours-name', n); return n; }
-  $('create').onclick = () => { const n = name(); if (n) run(async () => { await net.create(n); afterJoin(); }); };
+  $('create').onclick = () => { const n = name(); if (n) run(async () => { await net.create(n, undefined, KEY); afterJoin(); }); };
   $('join').onclick = () => { const n = name(), c = $('joincode').value.trim(); if (!n) return; if (c.length !== 6) return notice('Bitte den 6-stelligen Code eingeben.'); run(async () => { await net.join(c, n); afterJoin(); }); };
-  function afterJoin() { notice(''); history.replaceState(null, '', location.pathname + (q.get('api') ? '?api=' + encodeURIComponent(q.get('api')) : '')); net.startPolling(1800); }
+  function afterJoin() { notice(''); const keep = new URLSearchParams(); ['api', 'perf', 'tier', 'view', 'maxfps', 'cull'].forEach(k => { if (q.get(k) != null) keep.set(k, q.get(k)); });
+    history.replaceState(null, '', location.pathname + (keep.toString() ? '?' + keep : '')); net.startPolling(1800); }
   function leave() { if (!confirm('Spiel auf diesem Gerät verlassen? Mit dem Code kannst du nicht als dieselbe Person zurück.')) return; net.stopPolling(); net.leave(); show('entry'); }
   $('leave1').onclick = leave; $('leave2').onclick = leave;
 
