@@ -127,5 +127,69 @@
       equip: equipAt([3.9, 5.0, 6.2], -3.0)
     };
   }
+  // ====================================================================================================================================
+  // f02 ARKADE — brick market hall with round arches, green awnings, seamed roof and a glazed lantern. Lot 14 x 10.
+  // ====================================================================================================================================
+  {
+    const v = V.markt, CZ = -2.1, BZ = -1.6, D = 6.8;
+    REF.markt = {
+      fx: { beam: .04, laser: .05 }, lightShadows: true, tint: { GEN_Brick: [1.38, 1.05, .84] },
+      sign: { club: [0, 7.55, CZ + 5 - .2, 4.4, .85], bar: [0, 4.2, BZ + 5 - .46, 3.4, .66] },
+      plot(kit, key, S) {
+        const b = start(kit, key, S, '_s0');
+        ground(b, v, (x, z) => z < -2 ? 'Slabs' : 'Concrete');
+        fence(b, v, 'Gen_Fence_2p4', 'Gen_Gate_2p2', { gw: 2.2 });
+        b.put('Gen_Stall_Bare', -4.0, GY, -.6, 6); b.put('Gen_Stall_Tarp', 2.6, GY, 1.7, -4);
+        b.put('Gen_Bench_Wood', -4.3, GY, -.2, 6); b.put('Gen_Bench_Wood', -3.0, GY, -2.2, -8, { s: .8 }); b.put('Gen_Bench_Wood', 2.4, GY, 2.6, -4);
+        b.put('Gen_TarpPile', 4.8, GY, -.9, 14);
+        for (const [x, z, r, n] of [[-1.2, 3.6, 12, 2], [3.9, -2.2, -18, 1], [5.6, -2.0, 8, 2], [-.2, 3.8, -6, 1]]) for (let i = 0; i < n; i++) b.put('Gen_Crate_Wood', x, GY + i * .65, z, r + i * 14);
+        b.put('Gen_Crate_Green', -2.0, GY, -2.9, 22); b.put('Gen_Pallets', 5.3, GY, .6, -10, { sy: .6 });
+        b.put('Gen_Puddle_A', .4, GY, -.8, 0); b.put('Gen_Puddle_B', -1.6, GY, 1.4, 50);
+        weeds(b, [[-6.4, -3.6], [-6.4, -.8], [-6.4, 2.2], [6.4, -3.0], [6.4, 1.0], [6.4, 3.8], [-3.8, 4.3], [1.4, 4.4]]);
+        tufts(b, [[-1.0, .6], [1.6, -3.4], [-5.2, 3.0], [3.2, -.4], [-2.8, 1.8], [.8, 2.6]]);
+        street(b, v);
+        return b.emit(null);
+      },
+      bar(kit, key, S) {
+        const b = start(kit, key, S, '_s1'), W = 9.6, BD = 5.8, H = 4.7;
+        ground(b, v, () => 'Slabs');
+        b.put('AR_Front_Bar', 0, 0, BZ, 0);
+        for (const s of [-1, 1]) b.put('AR_Side_Bar', s * W / 2, 0, BZ + BD / 2, s < 0 ? LW : LE);
+        b.put('AR_Roof_Bar', 0, 0, BZ, 0);
+        for (const x of [-2.25, 2.25]) b.put('AR_Awning_Bar', x, 0, BZ - .04, 0);
+        for (const s of [-1, 1]) for (const z of [BZ + .05, BZ + BD - .1]) b.put('Gen_Cap_Stone', s * (W / 2 - .2), H + .2, z, 0);
+        for (const dx of [-1.0, 0, 1.0]) b.put('Gen_Lamp_Wall', dx, 4.72, BZ - .12, 0, { s: .7 });
+        wallLights(b, [-4.55, 0, 4.55], BZ - .28, 2.2); upLights(b, [-4.5, 0, 4.5].map(x => [x, BZ - .5]), 0, 3.4);
+        b.put('Gen_AC', -3.2, H + .06, BZ + 4.7, 0, { s: .8 });
+        b.put('Gen_Ivy_Tall', -W / 2 - .36, .2, BZ + .9, LW, { sy: .8 });
+        sit(b, -3.3, -3.4, [[200, 'Sit_B'], [320, 'Sit_C'], [80, 'Sit_D']]);
+        sit(b, 3.5, -3.2, [[340, 'Sit_D'], [215, 'Sit_B'], [95, 'Sit_C']]);
+        planter(b, -5.8, -3.0); planter(b, 5.8, -2.4, 'B'); planter(b, -5.9, .2, 'B');
+        street(b, v);
+        return b.emit(null);
+      },
+      club(kit, key, S) {
+        const b = start(kit, key, S, '_s2'), W = 12.6;
+        ground(b, v, () => 'Slabs');
+        b.put('AR_Front_Club', 0, 0, CZ, 0);
+        for (const s of [-1, 1]) b.put('AR_Side_Club', s * W / 2, 0, CZ + D / 2, s < 0 ? LW : LE);
+        b.put('AR_Roof_Hall', 0, 0, CZ, 0);
+        b.put('AR_Lantern', 0, 8.45, CZ + 4.0, LW);
+        for (const x of [-4.0, 0, 4.0]) b.put('AR_Awning_Club', x, 0, CZ - .04, 0);
+        for (const x of [-6.05, -3.1, 3.1, 6.05]) b.put('Gen_Cap_Stone', x, Math.abs(x) < 4 ? 8.75 : 7.65, CZ + .1, 0);
+        for (const dx of [-1.3, 0, 1.3]) b.put('Gen_Lamp_Wall', dx, 8.2, CZ - .12, 0, { s: .75 });
+        upLights(b, [-5.95, -2.05, 2.05, 5.95].map(x => [x, CZ - .5]), 0, 5.6);
+        sideLights(b, -W / 2, [CZ + 2.35, CZ + 4.45], 2.9);
+        b.put('Gen_Ivy_Tall', -W / 2 - .36, .2, CZ + .7, LW);
+        carpet(b, CZ);
+        people(b, [[-1.1, -3.4, 'Stand_A', 180], [-.4, -3.9, 'Talk_D', 160], [1.0, -3.6, 'Door_A', 10], [3.6, -3.8, 'Talk_A', 205], [4.3, -3.3, 'Talk_E', 140], [-4.6, -3.7, 'Stand_C', 185]]);
+        for (const [x, z] of [[-5.3, -3.0], [-4.5, -2.9], [5.2, -2.9]]) b.put('Gen_Crate_Green', x, GY, z, x * 20);
+        planter(b, -6.1, -3.2); planter(b, -2.2, -2.8, 'B'); planter(b, 2.2, -2.8); planter(b, 6.3, -3.0, 'B'); planter(b, -6.6, .8, 'B');
+        street(b, v);
+        return b.emit(null);
+      },
+      equip: equipAt([3.9, 5.0, 6.2], -3.8)
+    };
+  }
   DV.ROLLOUT_READY = true;
 })(window);

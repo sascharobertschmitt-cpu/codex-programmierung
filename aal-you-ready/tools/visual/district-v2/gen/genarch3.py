@@ -421,9 +421,20 @@ def frame_stall(P):
     for z, y in ((0.0, h), (d / 2, h + 0.5), (d, h)):
         rod(M, S, (-w / 2, y, z), (w / 2, y, z), 0.035, 5)
     if P.get('tarp'):
-        C = MAT['canvas']
+        C = MAT[P.get('color', 'canvas')]
         M.quad(C, V(0.0, h + 0.02, 0.0), V(0.0, h + 0.52, d / 2), V(w / 2 + 0.1, h + 0.52, d / 2), V(w / 2 + 0.1, h + 0.02, 0.0), V(0, 1, -0.45))
         M.quad(C, V(0.0, h + 0.52, d / 2), V(0.0, h + 0.02, d), V(w / 2 + 0.1, h + 0.02, d), V(w / 2 + 0.1, h + 0.52, d / 2), V(0, 1, 0.45))
+    return M
+
+
+def cap(P):
+    """stone pier cap: plinth block, overhanging slab, small top"""
+    M = Mesh(UVS)
+    w, d, h = P.get('w', 0.7), P.get('d', 0.7), P.get('h', 0.4)
+    C = MAT['concrete']
+    M.box(C, -w * 0.4, w * 0.4, 0.0, h * 0.55, -d * 0.4, d * 0.4, 'fklr')
+    M.box(C, -w / 2, w / 2, h * 0.55, h * 0.82, -d / 2, d / 2, 'fklrtb')
+    M.box(C, -w * 0.32, w * 0.32, h * 0.82, h, -d * 0.32, d * 0.32, 'fklrt')
     return M
 
 
@@ -568,7 +579,7 @@ def antenna(P):
 
 GENS = {'container': container, 'roller_gate': roller_gate, 'awning': awning, 'railing': railing, 'sawtooth_roof': sawtooth_roof, 'lantern': lantern,
         'mansard': mansard, 'deco_crest': deco_crest, 'pergola': pergola, 'string_lights': string_lights, 'chain_fence': chain_fence,
-        'loading_dock': loading_dock, 'frame_stall': frame_stall, 'crate': crate, 'barrel': barrel, 'tote': tote, 'tarp_pile': tarp_pile,
+        'loading_dock': loading_dock, 'cap': cap, 'frame_stall': frame_stall, 'crate': crate, 'barrel': barrel, 'tote': tote, 'tarp_pile': tarp_pile,
         'barrier': barrier, 'tyres': tyres, 'wheel_stop': wheel_stop, 'paint_marks': paint_marks, 'cabinet': cabinet, 'antenna': antenna}
 
 
