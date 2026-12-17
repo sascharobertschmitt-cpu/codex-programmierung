@@ -126,3 +126,7 @@ Umgesetzt je per Schalter (Details/Tabelle README „Optimierungen nach Freigabe
 - **Simuliert (Headless, keine Gerätewerte):** erstes Bild 17,7 → 9,6 s, Welt bereit 20,5 → 14,2 s, Avatare dafür später (≈ 28 s statt ≈ 20 s), GPU-Texturen 222 → 179 MB, KTX2 würde Kit-Texturen ≈ 91 → 23 MB bringen (Rechnung).
 - **Tests (headless):** rules 8/8, test_state ok, test_reference ok, `node --check` ok; Spiel-Lab lädt mit Standard und mit `avlate=1`.
 - **Offen:** iPhone-Messung, Frontal-Nahbild Avatar, KTX2-Loader + Browser-Test, Schatten-Gewinn nicht belegt.
+
+### Update: Frontalvergleich Avatar-Texturen + Preview-Prüfung (17 December 2026)
+- **Frontal-Nahaufnahme** (Headless, hohe Kamera, links `mobile`, rechts `mobile.lite`): `screenshots/perf/avatar-frontal-{raver,diva}-vorher-nachher.png`; Augen, Brauen, Wimpern, Bart/Zähne-Bereich visuell nicht unterscheidbar. Teiltexturen-Reduktion damit bestätigt (Headless, kein Gerät).
+- **Preview:** Der Vercel-Connector sieht im Team `sascharobertschmitt-cpu` nur `sascha-und-luna` und `koko-world`, **kein** Projekt `afterhours-render-test` und keine Deployments zum Commit `5c69b75`. Ob das Preview aktualisiert wurde, ist von hier **nicht prüfbar** (Host `*.vercel.app` ist für die Session gesperrt). Nächste Aktion: Owner nennt die Preview-URL bzw. prüft im Vercel-Dashboard, ob Projekt, Git-Verbindung und Production Branch `claude/zealous-feynman-7l2evv` stehen.
