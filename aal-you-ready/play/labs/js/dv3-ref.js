@@ -137,17 +137,17 @@
   const RZ = -2.0;                   // club front plane (depth 7 m behind it)
   const RB = -1.5;                   // bar front plane (smaller building, bigger terrace)
   const RY = 10.8;                   // club roof level
-  // natural ground: concrete slabs, asphalt patches and cast-concrete pieces mixed by a fixed pattern, each tile turned by a multiple of 90 degrees
+  // ground in coherent areas, never rotated (the generated textures use world-projected UVs, so unrotated neighbours tile without seams)
   function groundR(b, withWalk, stage) {
-    let k = 0;
-    for (let x = -6; x <= 6; x += 2) for (let z = -4; z <= 4; z += 2, k++) {
-      const r = (k * 7 + (x + 7) * 3 + (z + 5) * 5) % 11;
-      const m = stage === 0 ? (r < 1 ? 'Gen_Ground_Asphalt_2x2' : r < 5 ? 'Gen_Ground_Slabs_2x2' : 'Gen_Ground_Concrete_2x2')
-              : (z < -2 ? (r < 7 ? 'Gen_Ground_Slabs_2x2' : 'Gen_Ground_Concrete_2x2') : (r < 1 ? 'Gen_Ground_Asphalt_2x2' : 'Gen_Ground_Concrete_2x2'));
-      b.put(m, x, GY, z, 90 * (r % 4));
+    for (let x = -6; x <= 6; x += 2) for (let z = -4; z <= 4; z += 2) {
+      const m = stage === 0 ? (x <= -2 && z >= 0 ? 'Gen_Ground_Concrete_2x2' : 'Gen_Ground_Asphalt_2x2')   // worn yard, one remaining floor slab of the old plant
+              : (z <= -2 ? 'Gen_Ground_Slabs_2x2' : 'Gen_Ground_Concrete_2x2');                              // terrace / forecourt in slabs, yard in concrete
+      b.put(m, x, GY, z, 0);
     }
-    if (withWalk) for (let x = -6; x <= 6; x += 2) for (const z of [-8, -6]) b.put('Gen_Ground_Slabs_2x2', x, GY + .07, z, 90 * (((x + 7) + z) % 4));
+    if (withWalk) for (let x = -6; x <= 6; x += 2) for (const z of [-8, -6]) b.put('Gen_Ground_Slabs_2x2', x, GY + .07, z, 0);
   }
+  // warm up-light washes on concrete piers (additive cards of the existing kit: no light source, no new material or texture)
+  function upLights(b, spots, yaw, h) { for (const [x, z] of spots) b.put('Gen_Wash_Chimney', x, GY, z, yaw, { sx: .3, sy: h / 6.5 }); }
   function streetR(b) { lamp(b, -7.3, -4.4); lamp(b, 7.3, -4.4); bollards(b, [-6.3, -4.5, -2.7, 2.7, 4.5, 6.3], -7.7); }
   REF.fabrik = {
     fx: { beam: .04, laser: .05 },
@@ -168,8 +168,10 @@
       b.put('Gen_Cone', -3.4, GY, -3.6, 0); b.put('Gen_Cone', 3.4, GY, -3.9, 0); b.put('Gen_Cone', -.4, GY, -2.2, 0);
       b.put('Gen_Puddle_A', -2.6, GY, 3.0, 0); b.put('Gen_Puddle_B', 1.4, GY, -1.0, 0); b.put('Gen_Puddle_B', 5.2, GY, 4.0, 70);
       for (const [x, z, a] of [[-6.3, -3.8, 0], [-6.3, 1.0, 40], [-6.3, 4.2, 80], [6.3, -3.4, 20], [6.3, 2.0, 60], [5.2, 4.2, 10], [-4.0, 4.2, 30], [-1.0, -4.0, 0], [1.2, -4.0, 90]]) b.put('Gen_Weeds', x, GY, z, a);
-      for (const [x, z, a, k] of [[-2.2, -3.2, 20, 'A'], [2.6, -4.2, 70, 'B'], [-5.8, 3.4, 110, 'A'], [5.9, .4, 160, 'B'], [-.4, 1.2, 40, 'A'], [3.2, 3.6, 10, 'B'], [-3.6, -1.6, 90, 'B'], [1.0, 4.2, 150, 'A']]) b.put('Gen_Tuft_' + k, x, GY, z, a);   // grass pushing through the slabs and joints
-      for (const [x, z, a] of [[-5.0, .8, 30], [4.9, -2.2, 100], [-1.8, 3.8, 60], [2.2, 2.3, 140], [5.6, 4.1, 0], [-6.0, -4.0, 70]]) b.put('Gen_Weeds', x, GY, z, a, { s: .9 });
+      for (const [x, z, a, k] of [[-2.2, -3.2, 20, 'A'], [2.6, -4.2, 70, 'B'], [-5.8, 3.4, 110, 'A'], [5.9, .4, 160, 'B'], [-.4, 1.2, 40, 'A'], [3.2, 3.6, 10, 'B'], [-3.6, -1.6, 90, 'B'], [1.0, 4.2, 150, 'A']]) b.put('Gen_Tuft_' + k, x, GY, z, a, { s: 1.7 });   // grass pushing through the joints
+      for (const [x, z, a] of [[-5.0, .8, 30], [4.9, -2.2, 100], [-1.8, 3.8, 60], [2.2, 2.3, 140], [5.6, 4.1, 0], [-6.0, -4.0, 70]]) b.put('Gen_Weeds', x, GY, z, a, { s: 1.5 });
+      // volunteer growth along the hoarding (the flat tufts alone do not read from the game camera)
+      for (const [x, z, k, sc] of [[-6.0, 4.1, 'C', .8], [-5.9, 1.9, 'D', .5], [-2.6, 4.3, 'D', .6], [6.0, 3.9, 'C', .65], [6.1, -3.6, 'D', .55], [-6.1, -3.5, 'C', .55], [2.4, 4.3, 'C', .5]]) b.put('Gen_Shrub_' + k, x, GY, z, x * 40, { s: sc });
       b.put('Gen_Rubble', -2.0, GY, 1.6, 110, { s: .7 }); b.put('Gen_Rubble', 5.4, GY, -.2, 15, { s: .6 });
       streetR(b);
       return b.emit(null);
@@ -182,6 +184,9 @@
       b.put('Gen_Side_FabBar6', -4.8, 0, RB + 3.2, LW); b.put('Gen_Side_FabBar6', 4.8, 0, RB + 3.2, LE);
       b.put('Gen_Roof_Flat_Bar', 0, 0, RB, 0);
       b.put('Gen_Canopy_FabBar', 0, 0, RB, 0);
+      upLights(b, [-4.5, -1.7, 1.7, 4.5].map(x => [x, RB - .42]), 0, 3.6);
+      upLights(b, [RB + 3.2 - 2.95, RB + 3.2 + 2.95].map(z => [4.8 + .42, z]), LE, 3.6);
+      b.put('Gen_SignFrame_Bar', 0, 4.88, RB - .08, 0, { s: .89 });
       b.put('Gen_AC', -4.0, 4.44, RB + 3.4, 0, { s: .9 }); b.put('Gen_Vent', 3.6, 4.44, RB + 5.9, 0, { s: .7 });
       wallLights(b, [-3.4, 3.4], RB, 2.7);
             sit(b, -3.3, -3.5, [[200, 'Sit_B'], [320, 'Sit_C'], [80, 'Sit_D']]);
@@ -201,6 +206,9 @@
       b.put('Gen_Side_Fab7', -6.3, 0, RZ + 3.5, LW); b.put('Gen_Side_Fab7', 6.3, 0, RZ + 3.5, LE);
       b.put('Gen_Roof_Flat_Club', 0, 0, RZ, 0);
       b.put('Gen_Canopy_FabClub', 0, 0, RZ, 0);
+      upLights(b, [-6, -2, 2, 6].map(x => [x, RZ - .42]), 0, 6.2);
+      upLights(b, [RZ + 3.5 - 3.2, RZ + 3.5 + 3.2].map(z => [6.3 + .42, z]), LE, 6.2);
+      b.put('Gen_SignFrame_Club', 0, 11.5, RZ - .08, 0);
       b.put('Gen_FireEscape_3', 6.3, 0, RZ + 2.0, LE);   // on the side wall that faces the game camera
       // roof: water tank on its frame, AC units, pipe run, rear exhaust stack and vents
       b.put('Gen_WaterTank', 3.7, RY + .04, RZ + 5.3, 0, { s: .8 });

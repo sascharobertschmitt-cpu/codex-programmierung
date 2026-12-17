@@ -147,3 +147,7 @@ Umgesetzt je per Schalter (Details/Tabelle README „Optimierungen nach Freigabe
 - Tests (headless): rules 8/8, test_state ok, test_reference ok, test_facade ok, `node --check` ok. Budget eingehalten (Club 19,0k Dreiecke). Autor-Scorecard 13/16 (<14).
 - **Nicht verifiziert:** Gerät/FPS, iOS/Android; Boden/Vegetation noch schwach.
 - **Nächste Aktion:** Owner-Abnahme von REAKTOR 23 und Bestätigung der KESSEL-Änderung; erst danach weitere Lots.
+
+
+### Update: REAKTOR 23 Revision 3 (17 December 2026)
+Ausgangs-SHA `697a028`. Nur `play/labs/js/dv3-ref.js` (REF.fabrik) + Bilder/Doku: ruhiger Boden, Pfeiler-Aufwärtslicht, Schildrahmen, Sträucher. Tests headless grün. Scorecard Autor 13/16; 14 erst mit Arbeit an Viertel, Figuren oder HUD erreichbar. **Offen:** Owner-Abnahme (inkl. KESSEL-Okulus/Seitenfenster aus Revision 2), Gerätemessung, `AFTERHOURS_Art_Direction.zip` lag der Session nicht vor. Details: District-V2-README.

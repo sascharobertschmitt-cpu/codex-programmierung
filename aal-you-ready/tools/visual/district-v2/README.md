@@ -306,3 +306,14 @@ Jede Änderung ist einzeln abschaltbar. **Standardverhalten des Spiel-Labs (`aft
 - **Zählwerte (Headless, keine FPS), Lot f04 sichtbar:** Grundstück 5,8k (vorher 5,1k) / Bar 9,8k (10,2k) / Club 19,0k (18,4k) Dreiecke; 15 / 18 / 21 Meshes und Materialien (14 / 19 / 22). Gesamtes Viertel, alle Lots Stufe 2: 243,7k aktive Dreiecke, 343 Meshes, 278 Materialien, 268 Texturobjekte (identisch zu vorher bis auf +0,6k Dreiecke). Keine zusätzlichen Lichtquellen. Provisorisches Budget (≤ 60k je Club-Stufe) eingehalten. `kit.bin` 6,4 MB.
 - **Offen / ehrlich:** Boden des Grundstücks wirkt als Patchwork mit sichtbaren Kachelkanten und Textur-Streifen, Gras und Unkraut kaum erkennbar (Tufts zu klein); Fenster sind größer, aber der Club zeigt Fenster mit gleichem Raster in jedem Geschoss (wenig Variation); das Cyan wirkt im Club weiter relativ kräftig; Schilder sind Laufzeit-UI, schweben leicht über der Kante; Statisten statisch; B-vs.-C2-Messung auf Gerät und FPS stehen aus; iPhone-Bericht weiter erwartet.
 - **Autor-Scorecard (keine Freigabe):** World composition 1 · Architecture 2 · Materials 2 · Lighting 2 · Character identity 1 · Game readability 2 · Quality and fit 2 · Interface 1 → **13/16, unter der 14/16-Schwelle.**
+
+
+### REAKTOR 23 — Revision 3 (17 December 2026)
+**Status: umgesetzt, visuelle Abnahme AUSSTEHEND. Nur `REF.fabrik` in `play/labs/js/dv3-ref.js`; kein Pack-Rebuild, kein neues Material/Textur/Licht.**
+- `facade()`-Korrektur aus Revision 2 nachgeprüft (`gen/test_facade.py` ok).
+- Boden: zusammenhängende Flächen ohne gedrehte Kacheln (die Drehung brach die welt-projizierten UVs, daher das Flickenmuster). Grundstück: Asphalt mit einem Rest Hallenboden. Bar/Club: Platten vorn, Beton hinten. Sträucher am Bauzaun.
+- Warme Aufwärtsstrahler an den Betonpfeilern (additive Karten `Gen_Wash_Chimney`), Schildrahmen `Gen_SignFrame_Bar/Club` hinter den Dachschildern.
+- Bilder `screenshots/reaktor/v3-*` (Headless-SwiftShader, kein Gerät): drei Stufen in B und C2, Vorher/Nachher, B/C2 nebeneinander, Nahaufnahmen, Quartier, Hochformat ohne/mit HUD. Hinweis wie bisher: die lokalen C2-Effekte (Spots) gelten nur fürs Kesselhaus.
+- Tests: rules 8/8, test_state ok, test_facade ok, test_reference ok (Grundstück 7,6k / Bar 9,9k / Club 19,1k Dreiecke), `node --check` ok. Der Draw-Call-Zähler schwankt headless stark und wird nicht als Messwert gewertet.
+- Offen: Asphalt wirkt kühl-blau, Betontextur mit diagonalen Streifen, Grasbüschel aus Spielkamera kaum sichtbar, gleiches Fensterraster je Geschoss, Duell-Ring verdeckt den Gebäudefuß rechts, Statisten statisch, keine Gerätemessung.
+- **Autor-Scorecard (keine Freigabe):** World composition 1 · Architecture 2 · Materials 2 · Lighting 2 · Character identity 1 · Game readability 2 · Quality and fit 2 · Interface 1 → **13/16.** Die drei Einsen betreffen Viertel, Figuren und HUD und sind innerhalb eines reinen Lot-Umbaus nicht lösbar.
