@@ -3155,6 +3155,386 @@
     "d": 1.3,
     "h": 1.1
    }
+  },
+  {
+   "name": "DE_Front_Club",
+   "gen": "facade",
+   "params": {
+    "W": 10.6,
+    "eave": 6.8,
+    "piers": [
+     -5.05,
+     -1.75,
+     1.75,
+     5.05
+    ],
+    "pier_w": 0.45,
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 2.5,
+      "y0": 0.0,
+      "spring": 3.1,
+      "interior": "violet",
+      "door": 2.5,
+      "foyer": "violet",
+      "crowd": "club"
+     },
+     {
+      "cx": -3.4,
+      "ow": 2.8,
+      "y0": 4.45,
+      "spring": 5.95,
+      "interior": "magenta"
+     },
+     {
+      "cx": 0,
+      "ow": 2.8,
+      "y0": 4.45,
+      "spring": 5.95,
+      "interior": "violet"
+     },
+     {
+      "cx": 3.4,
+      "ow": 2.8,
+      "y0": 4.45,
+      "spring": 5.95,
+      "interior": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "DE_Side_Club",
+   "gen": "facade",
+   "params": {
+    "W": 6.0,
+    "eave": 6.8,
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": -1.4,
+      "ow": 2.2,
+      "y0": 4.45,
+      "spring": 5.95,
+      "interior": "amber"
+     },
+     {
+      "cx": 1.4,
+      "ow": 2.2,
+      "y0": 4.45,
+      "spring": 5.95,
+      "interior": "violet"
+     },
+     {
+      "cx": -1.4,
+      "ow": 1.8,
+      "y0": 1.2,
+      "spring": 2.6,
+      "interior": "warm"
+     }
+    ]
+   }
+  },
+  {
+   "name": "DE_Roof_Club",
+   "gen": "roof_flat",
+   "params": {
+    "W": 10.6,
+    "D": 6.0,
+    "eave": 6.8,
+    "wall": "panel",
+    "parapet": 0.28
+   }
+  },
+  {
+   "name": "DE_Front_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 8.6,
+    "eave": 4.2,
+    "piers": [
+     -4.05,
+     4.05
+    ],
+    "pier_w": 0.42,
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": 1.6,
+      "ow": 3.2,
+      "y0": 0.0,
+      "spring": 3.0,
+      "interior": "amber",
+      "door": 2.5,
+      "foyer": "foyer",
+      "crowd": "bar"
+     }
+    ]
+   }
+  },
+  {
+   "name": "DE_Side_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 5.6,
+    "eave": 4.2,
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 3.8,
+      "y0": 2.1,
+      "spring": 3.2,
+      "interior": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "DE_Roof_Bar",
+   "gen": "roof_flat",
+   "params": {
+    "W": 8.6,
+    "D": 5.6,
+    "eave": 4.2,
+    "wall": "panel",
+    "parapet": 0.26
+   }
+  },
+  {
+   "name": "DE_Tower_Front",
+   "gen": "facade",
+   "params": {
+    "W": 2.6,
+    "eave": 3.9,
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 2.2,
+      "y0": 2.35,
+      "spring": 3.45,
+      "interior": "amber"
+     },
+     {
+      "cx": 0.6,
+      "ow": 0.6,
+      "y0": 0.6,
+      "spring": 1.4,
+      "interior": "warm"
+     }
+    ]
+   }
+  },
+  {
+   "name": "DE_Tower_Side",
+   "gen": "facade",
+   "params": {
+    "W": 2.4,
+    "eave": 3.9,
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.09,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.18
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 2.0,
+      "y0": 2.35,
+      "spring": 3.45,
+      "interior": "warm"
+     }
+    ]
+   }
+  },
+  {
+   "name": "DE_Tower_Roof",
+   "gen": "roof_flat",
+   "params": {
+    "W": 2.6,
+    "D": 2.4,
+    "eave": 3.9,
+    "wall": "panel",
+    "parapet": 0.18
+   }
+  },
+  {
+   "name": "DE_Gate_01",
+   "gen": "roller_gate",
+   "params": {
+    "w": 2.5,
+    "h": 3.0,
+    "color": "blue",
+    "number": "01",
+    "lights": 4
+   }
+  },
+  {
+   "name": "DE_Gate_03",
+   "gen": "roller_gate",
+   "params": {
+    "w": 2.5,
+    "h": 3.0,
+    "color": "blue",
+    "number": "03",
+    "lights": 4
+   }
+  },
+  {
+   "name": "DE_Gate_Bar",
+   "gen": "roller_gate",
+   "params": {
+    "w": 2.9,
+    "h": 3.0
+   }
+  },
+  {
+   "name": "DE_Band_Club",
+   "gen": "band",
+   "params": {
+    "L": 10.8,
+    "h": 0.24,
+    "d": 0.1,
+    "color": "blue"
+   }
+  },
+  {
+   "name": "DE_Band_ClubSide",
+   "gen": "band",
+   "params": {
+    "L": 6.0,
+    "h": 0.24,
+    "d": 0.1,
+    "color": "blue"
+   }
+  },
+  {
+   "name": "DE_Band_Bar",
+   "gen": "band",
+   "params": {
+    "L": 8.8,
+    "h": 0.3,
+    "d": 0.1,
+    "color": "blue"
+   }
+  },
+  {
+   "name": "DE_Band_BarSide",
+   "gen": "band",
+   "params": {
+    "L": 5.6,
+    "h": 0.3,
+    "d": 0.1,
+    "color": "blue"
+   }
+  },
+  {
+   "name": "Gen_Antenna",
+   "gen": "antenna",
+   "params": {}
+  },
+  {
+   "name": "Gen_Cabinet_Blue",
+   "gen": "cabinet",
+   "params": {
+    "color": "blue"
+   }
+  },
+  {
+   "name": "Gen_Barrier",
+   "gen": "barrier",
+   "params": {
+    "L": 2.0
+   }
+  },
+  {
+   "name": "Gen_Tyres",
+   "gen": "tyres",
+   "params": {}
+  },
+  {
+   "name": "Gen_WheelStop",
+   "gen": "wheel_stop",
+   "params": {}
+  },
+  {
+   "name": "Gen_Parking_F05",
+   "gen": "paint_marks",
+   "params": {
+    "xs": [
+     -3.6,
+     -1.2,
+     1.2,
+     3.6
+    ],
+    "z0": 0.6,
+    "z1": 2.8,
+    "text": "F05",
+    "th": 1.2,
+    "tz": -0.8
+   }
+  },
+  {
+   "name": "Gen_ChainGate_Band",
+   "gen": "chain_fence",
+   "params": {
+    "w": 2.0,
+    "h": 1.9,
+    "band": true
+   }
   }
  ]
 }

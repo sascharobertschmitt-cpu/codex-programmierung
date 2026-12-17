@@ -125,7 +125,7 @@ def roller_gate(P):
         x = (k - (P['slots'] - 1) / 2) * (w * 0.8 / P['slots'])
         M.box(MAT['warm_glow'] if False else 'GEN_Bulb', x - w * 0.3 / P['slots'], x + w * 0.3 / P['slots'], h * 0.62, h * 0.70, -0.085, -0.07, 'f')
     if P.get('number'):
-        digits(M, P['number'], 0.0, h * 0.2, -0.085, 0.55, MAT['white'])
+        digits(M, P['number'], 0.0, h * 0.14, -0.085, P.get('nh', 0.95), MAT['white'])
     return M
 
 
@@ -438,6 +438,14 @@ def cap(P):
     return M
 
 
+def band(P):
+    """painted steel/concrete band along a wall, centred on x, back face on z=0. P: L, h, d, color"""
+    M = Mesh(UVS)
+    L, h, d = P['L'], P.get('h', 0.24), P.get('d', 0.1)
+    M.box(MAT[P.get('color', 'blue')], -L / 2, L / 2, 0.0, h, -d, 0.0, 'fklrtb')
+    return M
+
+
 def crate(P):
     """slatted wooden pallet stack or crate. P: w, d, h, slats, color"""
     M = Mesh(UVS)
@@ -579,7 +587,7 @@ def antenna(P):
 
 GENS = {'container': container, 'roller_gate': roller_gate, 'awning': awning, 'railing': railing, 'sawtooth_roof': sawtooth_roof, 'lantern': lantern,
         'mansard': mansard, 'deco_crest': deco_crest, 'pergola': pergola, 'string_lights': string_lights, 'chain_fence': chain_fence,
-        'loading_dock': loading_dock, 'cap': cap, 'frame_stall': frame_stall, 'crate': crate, 'barrel': barrel, 'tote': tote, 'tarp_pile': tarp_pile,
+        'loading_dock': loading_dock, 'cap': cap, 'band': band, 'frame_stall': frame_stall, 'crate': crate, 'barrel': barrel, 'tote': tote, 'tarp_pile': tarp_pile,
         'barrier': barrier, 'tyres': tyres, 'wheel_stop': wheel_stop, 'paint_marks': paint_marks, 'cabinet': cabinet, 'antenna': antenna}
 
 

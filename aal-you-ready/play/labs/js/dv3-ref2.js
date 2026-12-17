@@ -191,5 +191,72 @@
       equip: equipAt([3.9, 5.0, 6.2], -3.8)
     };
   }
+  // ====================================================================================================================================
+  // f05 DEPOT — precast logistics hall with blue bands, roller gates 01/03 and a control tower. Lot 12 x 10, yaw 90 (+X flank visible).
+  // ====================================================================================================================================
+  {
+    const v = V.hof, CZ = -1.9, BZ = -1.4, D = 6.0, RY = 6.8;
+    REF.hof = {
+      fx: { beam: .04, laser: .05 }, lightShadows: true, tint: { GEN_Panel: [.98, .9, .76] },
+      sign: { club: [0, 3.8, CZ + 5 - .24, 3.8, .78], bar: [1.6, 3.62, BZ + 5 - .24, 3.3, .68] },
+      plot(kit, key, S) {
+        const b = start(kit, key, S, '_s0');
+        ground(b, v, (x, z) => z < -3 ? 'Slabs' : 'Asphalt');
+        fence(b, v, 'Gen_ChainFence_2p4', 'Gen_ChainGate_Band');
+        b.put('Gen_Parking_F05', 0, GY + .012, 0, 0);
+        for (const x of [-2.4, 0, 2.4]) b.put('Gen_WheelStop', x, GY, 2.9, 0);
+        b.put('Gen_Barrier', -4.0, GY, 3.6, 4); b.put('Gen_Cabinet_Blue', 4.7, GY, 3.6, 0); b.put('Gen_Tyres', 4.3, GY, 2.1, 20);
+        for (const [x, z] of [[-4.6, -3.0], [-3.9, -3.2]]) b.put('Gen_Cone', x, GY, z, 0);
+        b.put('Gen_Puddle_A', 2.0, GY, -2.0, 30); b.put('Gen_Puddle_B', -2.6, GY, -.4, 0);
+        weeds(b, [[-5.4, -3.4], [-5.4, -.4], [-5.4, 2.6], [5.4, -3.2], [5.4, .2], [-2.0, 4.3], [1.8, 4.4]]);
+        tufts(b, [[-4.4, 1.4], [3.2, -3.4], [1.2, 3.8], [-1.0, -3.0]]);
+        street(b, v);
+        return b.emit(null);
+      },
+      bar(kit, key, S) {
+        const b = start(kit, key, S, '_s1'), W = 8.6, BD = 5.6, H = 4.2;
+        ground(b, v, () => 'Slabs');
+        b.put('DE_Front_Bar', 0, 0, BZ, 0);
+        for (const s of [-1, 1]) b.put('DE_Side_Bar', s * W / 2, 0, BZ + BD / 2, s < 0 ? LW : LE);
+        b.put('DE_Roof_Bar', 0, 0, BZ, 0);
+        b.put('DE_Gate_Bar', -2.0, 0, BZ - .02, 0);
+        b.put('DE_Band_Bar', 0, H + .02, BZ - .04, 0); b.put('DE_Band_BarSide', W / 2 + .04, H + .02, BZ + BD / 2, LE);
+        for (const dx of [-.9, 0, .9]) b.put('Gen_Lamp_Wall', 1.6 + dx, 4.1, BZ - .1, 0, { s: .65 });
+        wallLights(b, [-3.9, -.35, 3.9], BZ, 2.4); sideLights(b, W / 2, [BZ + .5, BZ + BD - .5], 2.3);
+        b.put('Gen_AC', -1.8, H + .06, BZ + 3.6, 0); b.put('Gen_PipeRun', .4, H + .06, BZ + 3.8, 0, { s: .8 }); b.put('Gen_Vent', 2.4, H + .06, BZ + 4.4, 0, { s: .8 });
+        sit(b, -3.0, -3.2, [[200, 'Sit_B'], [320, 'Sit_C'], [80, 'Sit_D']]);
+        sit(b, 3.4, -3.1, [[340, 'Sit_D'], [215, 'Sit_B'], [95, 'Sit_C']]);
+        planter(b, -5.0, -2.4); planter(b, 5.0, -2.0, 'B');
+        street(b, v);
+        return b.emit(null);
+      },
+      club(kit, key, S) {
+        const b = start(kit, key, S, '_s2'), W = 10.6, TX = 4.0, TZ = CZ + D - 2.4;
+        ground(b, v, () => 'Slabs');
+        b.put('DE_Front_Club', 0, 0, CZ, 0);
+        for (const s of [-1, 1]) b.put('DE_Side_Club', s * W / 2, 0, CZ + D / 2, s < 0 ? LW : LE);
+        b.put('DE_Roof_Club', 0, 0, CZ, 0);
+        b.put('DE_Gate_01', -3.4, 0, CZ - .02, 0); b.put('DE_Gate_03', 3.4, 0, CZ - .02, 0);
+        for (const y of [3.45 + .9, 6.55]) { b.put('DE_Band_Club', 0, y, CZ - .04, 0); b.put('DE_Band_ClubSide', W / 2 + .04, y, CZ + D / 2, LE); }
+        for (const x of [-3.4, 0, 3.4]) for (const dx of [-.6, .6]) b.put('Gen_Lamp_Wall', x + dx, 4.22, CZ - .14, 0, { s: .6 });
+        sideLights(b, W / 2, [CZ + .4, CZ + D - .4], 2.9);
+        // control tower, rear right
+        b.put('DE_Tower_Front', TX, RY, TZ, 0);
+        for (const s of [-1, 1]) b.put('DE_Tower_Side', TX + s * 1.3, RY, TZ + 1.2, s < 0 ? LW : LE);
+        b.put('DE_Tower_Roof', TX, RY, TZ, 0);
+        for (const [x, z, yaw] of [[TX, TZ + .1, 0], [TX + 1.2, TZ + 1.2, LE], [TX - 1.2, TZ + 1.2, LW]]) b.put('Gen_Railing_2', x, RY + 4.1, z, yaw, { sx: 1.15, sy: .6 });
+        b.put('Gen_Antenna', TX + .3, RY + 3.98, TZ + 1.4, 0);
+        b.put('Gen_AC', -.6, RY + .06, CZ + 4.0, 0); b.put('Gen_AC', .9, RY + .06, CZ + 4.6, 0, { s: .8 }); b.put('Gen_PipeRun', -3.0, RY + .06, CZ + 2.4, 0); b.put('Gen_Vent', -3.8, RY + .06, CZ + 4.4, 0);
+        b.put('Gen_Ivy_Tall', W / 2 + .36, .2, CZ + 1.0, LE); b.put('Gen_Ivy_Low', W / 2 + .36, .2, CZ + 4.6, LE);
+        carpet(b, CZ);
+        people(b, [[-.9, -3.3, 'Stand_A', 180], [-.3, -3.8, 'Talk_D', 160], [.9, -3.4, 'Door_A', 10], [3.4, -3.6, 'Talk_A', 205], [4.0, -3.1, 'Talk_E', 140]]);
+        planter(b, -5.4, -2.8); planter(b, -1.9, -2.5, 'B'); planter(b, 1.9, -2.5); planter(b, 5.5, -2.8, 'B');
+        street(b, v);
+        return b.emit(null);
+      },
+      equip: equipAt([3.4, 4.4, 5.3], -3.8)
+    };
+  }
+
   DV.ROLLOUT_READY = true;
 })(window);
