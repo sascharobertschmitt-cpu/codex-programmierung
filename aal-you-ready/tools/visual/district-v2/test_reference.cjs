@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), assert = require('assert'); co
 const root = path.resolve(__dirname, '../../../play/labs'), asset = p => path.join(root, 'assets/district-v3', p);
 global.window = global; global.BABYLON = B; global.location = { search: '' };
 global.fetch = async u => { const f = asset(u.split('district-v3/')[1]); return { json: async () => JSON.parse(fs.readFileSync(f)), arrayBuffer: async () => { const b = fs.readFileSync(f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } }; };
-['dv3-state', 'dv3-kit', 'dv3-venues', 'dv3-venues2', 'dv3-ref'].forEach(n => { const s = fs.readFileSync(path.join(root, 'js', n + '.js'), 'utf8'); (0, eval)(s); });
+['dv3-state', 'dv3-kit', 'dv3-venues', 'dv3-venues2', 'dv3-ref', 'dv3-ref2'].forEach(n => { const s = fs.readFileSync(path.join(root, 'js', n + '.js'), 'utf8'); (0, eval)(s); });
 (async () => {
   const engine = new B.NullEngine(), scene = new B.Scene(engine), DV = global.DV3, kit = new DV.Kit(scene, 'assets/district-v3/'); await kit.load();
   const need = ['Gen_Front_Hall3', 'Gen_Side_Hall9', 'Gen_Roof_Gable_12p6x9_P32', 'Gen_Front_Bar', 'Gen_Side_Bar', 'Gen_Roof_Bar', 'Gen_Chimney', 'Gen_Canopy_Club', 'Gen_Canopy_Bar', 'Gen_Lamp_Street', 'Gen_Fence_2p4', 'Gen_Gate_2p2', 'Gen_Person_Stand_A', 'Gen_Person_Sit_B', 'Gen_Table', 'Gen_Chair', 'Gen_Shrub_A', 'Gen_Ivy_Tall', 'Gen_Ground_Slabs_2x2', 'Prop_Bollard', 'Own_SpeakerPA', 'Own_Sub'];
@@ -50,5 +50,19 @@ global.fetch = async u => { const f = asset(u.split('district-v3/')[1]); return 
   const rl = kit.src['Gen_Roof_Flat_Bar']; assert.ok(rl, 'bar roof module');
   // the other reference lot keeps its own builder (Kesselhaus unchanged)
   assert.ok(DV.REF.kessel && DV.REF.fabrik !== DV.REF.kessel);
+  // ---- rollout lots (dv3-ref2.js): stages grow, stay in budget and keep their building geometry on the lot ---------------------------
+  rep.rollout = {};
+  for (const key of ['fruh', 'markt', 'hof', 'loft', 'nacht', 'lager']) {
+    const R = DV.REF[key]; if (!R) continue; const V = DV.VENUES[key], S3 = DV._h.styleFor(kit, key), o = {};
+    o.plot = DV._h.buildPlot(kit, key, S3, 11); o.bar = DV.build.bar(kit, key, S3); o.club = DV.build.club(kit, key, S3);
+    for (let l = 1; l <= 3; l++) o['eq' + l] = DV.build.equip(kit, key, S3, l);
+    const r = rep.rollout[V.name] = {};
+    for (const k in o) {
+      assert.ok(o[k].length > 0, key + ' ' + k + ' empty'); r[k] = { meshes: o[k].length, tris: Math.round(tri(o[k])) };
+      for (const m of o[k]) { if (!m.material || !/GEN_Panel|GEN_Paint/.test(m.material.name)) continue; m.computeWorldMatrix(true); const hi = m.getBoundingInfo().boundingBox.maximumWorld, lo = m.getBoundingInfo().boundingBox.minimumWorld; assert.ok(hi.x < V.W / 2 + .5 && lo.x > -V.W / 2 - .5 && hi.z < V.D / 2 + .5 && lo.z > -V.D / 2 - .5, key + ' ' + k + ' geometry outside the lot: ' + m.name + ' ' + [lo.x, lo.z, hi.x, hi.z].map(v => v.toFixed(1))); }
+    }
+    assert.ok(r.club.tris > r.bar.tris && r.bar.tris > r.plot.tris, V.name + ': stages must grow plot < bar < club ' + JSON.stringify(r));
+    assert.ok(r.club.tris <= 60000, V.name + ' club over the provisional 60k budget');
+  }
   console.log(JSON.stringify(rep)); console.log('reference tests passed');
 })().catch(e => { console.error(e); process.exit(1); });

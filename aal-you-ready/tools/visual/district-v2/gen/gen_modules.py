@@ -216,7 +216,7 @@ def glazing(M, op, zf, T, zc, sty):
     optional glass door zone with a differently lit foyer behind it"""
     w1, w2, d = 0.095, 0.042, 0.085
     c, cx = op.c, op.cx
-    S = MAT['steel']
+    S = MAT[sty or 'steel']
     if op.kind == 'round':
         M.arc_bar(S, op.cx, op.cy, op.r - 0.05, 0, 2 * math.pi, 0.09, d, zf, 24)
         M.bar(S, (op.cx - op.r + 0.04, op.cy), (op.cx + op.r - 0.04, op.cy), w2, d, zf)
@@ -303,10 +303,10 @@ def corbel_line(M, p0, p1, courses=3, h=0.085, prot0=0.16, step=0.05, coping_w=0
     sweep(M, TRIM, p0, p1, [(0.0, coping_back), (0.0, -coping_w), (0.075, -coping_w + 0.03), (0.095, -coping_w + 0.075), (0.095, coping_back)])
 
 
-def pilaster(M, cx, ytop, w=0.8, base_h=0.75, cap_h=0.62):
+def pilaster(M, cx, ytop, w=0.8, base_h=0.75, cap_h=0.62, mat='brick'):
     vbox(M, TRIM, cx, 0.0, base_h * 0.82, w + 0.18, -0.30, 0.2, 0.03)
     vbox(M, TRIM, cx, base_h * 0.82, base_h, w + 0.09, -0.27, 0.2, 0.025)
-    vbox(M, 'brick', cx, base_h, ytop - cap_h, w, -0.22, 0.2, 0.025)
+    vbox(M, mat, cx, base_h, ytop - cap_h, w, -0.22, 0.2, 0.025)
     vbox(M, TRIM, cx, ytop - cap_h, ytop - cap_h * 0.62, w + 0.08, -0.25, 0.2, 0.02)
     vbox(M, TRIM, cx, ytop - cap_h * 0.62, ytop - cap_h * 0.30, w + 0.17, -0.30, 0.2, 0.02)
     vbox(M, TRIM, cx, ytop - cap_h * 0.30, ytop, w + 0.26, -0.35, 0.2, 0.025)
@@ -377,7 +377,7 @@ def _facade(P):
         stone_surround(M, o)
         glazing(M, o, T * 0.5, T, zc, P.get('frame'))
     for px in P.get('pilasters', []):
-        pilaster(M, px, top(px) - 0.18, P.get('pilaster_w', 0.8))
+        pilaster(M, px, top(px) - 0.18, P.get('pilaster_w', 0.8), mat=P.get('wall', 'brick'))
     pw_ = P.get('pier_w', 0.6)
     for px in P.get('piers', []):  # plain structural piers of the wall material, proud of the facade, on a stone footing
         vbox(M, P.get('wall', 'brick'), px, 0.0, top(px), pw_, -0.17, 0.2, 0.02)
@@ -540,13 +540,15 @@ GENS = {'facade': facade, 'roof_gable': roof_gable}
 
 
 def build_all(spec, out):
-    import genarch, genarch2
+    import genarch, genarch2, genarch3
     GENS.update(genarch.GENS)
     GENS.update(genarch2.GENS)
+    GENS.update(genarch3.GENS)
     mats = write_textures(out)
+    mats.update(genarch3.paint_materials(out))
     mods = {}
     for s in spec:
         M = GENS[s['gen']](s['params'])
-        mods[s['name']] = M.export()
+        mods[s['name']] = genarch3.merge_paint(M.export())
         print(f"  {s['name']}: {M.stats()} tris")
     return mods, mats

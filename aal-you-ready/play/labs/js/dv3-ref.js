@@ -244,6 +244,7 @@
     }
   };
   if (!DV.FLAGS.on('reaktor')) delete REF.fabrik;
+  DV.refKit = { sit, wallLights };   // shared helpers for the rollout lots (dv3-ref2.js)
 
   DV.REF = legacy ? {} : REF;
   if (!legacy) {

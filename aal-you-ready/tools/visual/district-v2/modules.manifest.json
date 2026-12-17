@@ -2444,6 +2444,373 @@
     "r1": 0.6,
     "trim": "panel"
    }
+  },
+  {
+   "name": "AW_Front_Club",
+   "gen": "facade",
+   "params": {
+    "W": 12,
+    "eave": 7.2,
+    "piers": [
+     -5.75,
+     -1.95,
+     1.95,
+     5.75
+    ],
+    "pier_w": 0.5,
+    "belts": [
+     3.55,
+     6.55
+    ],
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.08,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.16
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 2.8,
+      "y0": 0.0,
+      "spring": 3.0,
+      "interior": "amber",
+      "door": 2.5,
+      "foyer": "foyer",
+      "crowd": "club"
+     },
+     {
+      "cx": -3.85,
+      "ow": 3.0,
+      "y0": 0.55,
+      "spring": 3.0,
+      "interior": "magenta",
+      "crowd": "club"
+     },
+     {
+      "cx": 3.85,
+      "ow": 3.0,
+      "y0": 0.55,
+      "spring": 3.0,
+      "interior": "magenta",
+      "crowd": "club"
+     },
+     {
+      "cx": -3.85,
+      "ow": 3.1,
+      "y0": 4.55,
+      "spring": 6.2,
+      "interior": "magenta"
+     },
+     {
+      "cx": 0,
+      "ow": 3.1,
+      "y0": 4.55,
+      "spring": 6.2,
+      "interior": "warm"
+     },
+     {
+      "cx": 3.85,
+      "ow": 3.1,
+      "y0": 4.55,
+      "spring": 6.2,
+      "interior": "magenta"
+     }
+    ]
+   }
+  },
+  {
+   "name": "AW_Side_Club",
+   "gen": "facade",
+   "params": {
+    "W": 5.4,
+    "eave": 7.2,
+    "belts": [
+     3.55,
+     6.55
+    ],
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.08,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.16
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": -1.2,
+      "ow": 1.6,
+      "y0": 0.8,
+      "spring": 3.0,
+      "interior": "amber"
+     },
+     {
+      "cx": 1.2,
+      "ow": 1.6,
+      "y0": 0.8,
+      "spring": 3.0,
+      "interior": "violet"
+     },
+     {
+      "cx": -1.2,
+      "ow": 1.6,
+      "y0": 4.55,
+      "spring": 6.2,
+      "interior": "violet"
+     },
+     {
+      "cx": 1.2,
+      "ow": 1.6,
+      "y0": 4.55,
+      "spring": 6.2,
+      "interior": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "AW_Roof_Club",
+   "gen": "roof_flat",
+   "params": {
+    "W": 12,
+    "D": 5.4,
+    "eave": 7.2,
+    "wall": "panel",
+    "parapet": 0.25
+   }
+  },
+  {
+   "name": "AW_Front_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 8.4,
+    "eave": 4.0,
+    "piers": [
+     -4.0,
+     4.0
+    ],
+    "pier_w": 0.42,
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.08,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.16
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": 0.9,
+      "ow": 2.6,
+      "y0": 0.0,
+      "spring": 2.75,
+      "interior": "amber",
+      "door": 2.35,
+      "foyer": "foyer",
+      "crowd": "bar"
+     },
+     {
+      "cx": -2.25,
+      "ow": 2.2,
+      "y0": 0.7,
+      "spring": 2.9,
+      "interior": "amber",
+      "crowd": "bar"
+     }
+    ]
+   }
+  },
+  {
+   "name": "AW_Side_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 5.4,
+    "eave": 4.0,
+    "wall": "panel",
+    "trim": "panel",
+    "corbel": {
+     "courses": 1,
+     "h": 0.08,
+     "prot0": 0.1,
+     "step": 0.04,
+     "coping_w": 0.16
+    },
+    "frame": "steel",
+    "openings": [
+     {
+      "cx": -1.1,
+      "ow": 1.7,
+      "y0": 0.7,
+      "spring": 2.9,
+      "interior": "amber"
+     },
+     {
+      "cx": 1.3,
+      "ow": 1.7,
+      "y0": 0.7,
+      "spring": 2.9,
+      "interior": "amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "AW_Roof_Bar",
+   "gen": "roof_flat",
+   "params": {
+    "W": 8.4,
+    "D": 5.4,
+    "eave": 4.0,
+    "wall": "panel",
+    "parapet": 0.22,
+    "lights": [
+     {
+      "x": -1.2,
+      "z": 2.6,
+      "a": 2.8,
+      "b": 1.9,
+      "curb": 0.24,
+      "depth": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "name": "AW_Canopy_Club",
+   "gen": "canopy",
+   "params": {
+    "W": 3.8,
+    "D": 1.2,
+    "y": 3.15,
+    "drop": 0.25,
+    "posts": [],
+    "bulbs": 10
+   }
+  },
+  {
+   "name": "AW_Canopy_Bar",
+   "gen": "canopy",
+   "params": {
+    "W": 3.5,
+    "D": 1.1,
+    "y": 2.95,
+    "drop": 0.25,
+    "posts": [],
+    "bulbs": 9
+   }
+  },
+  {
+   "name": "AW_Container_Plot",
+   "gen": "container",
+   "params": {
+    "L": 4.6,
+    "H": 2.5,
+    "D": 2.3,
+    "color": "yellow"
+   }
+  },
+  {
+   "name": "AW_Container_Roof",
+   "gen": "container",
+   "params": {
+    "L": 3.2,
+    "H": 2.1,
+    "D": 1.9,
+    "color": "yellow",
+    "window": true
+   }
+  },
+  {
+   "name": "AW_Container_Lounge",
+   "gen": "container",
+   "params": {
+    "L": 4.0,
+    "H": 2.3,
+    "D": 2.2,
+    "color": "red",
+    "window": true
+   }
+  },
+  {
+   "name": "AW_Container_Annex",
+   "gen": "container",
+   "params": {
+    "L": 3.3,
+    "H": 2.75,
+    "D": 3.4,
+    "color": "red",
+    "window": true
+   }
+  },
+  {
+   "name": "Gen_Ladder_7",
+   "gen": "ladder",
+   "params": {
+    "h": 7.2
+   }
+  },
+  {
+   "name": "Gen_Railing_2",
+   "gen": "railing",
+   "params": {
+    "L": 2.0
+   }
+  },
+  {
+   "name": "Gen_StringLights_5",
+   "gen": "string_lights",
+   "params": {
+    "L": 5.0,
+    "h": 2.3,
+    "n": 14
+   }
+  },
+  {
+   "name": "Gen_ChainFence_2p4",
+   "gen": "chain_fence",
+   "params": {
+    "w": 2.4,
+    "h": 2.0
+   }
+  },
+  {
+   "name": "Gen_ChainGate_2p0",
+   "gen": "chain_fence",
+   "params": {
+    "w": 2.0,
+    "h": 1.9
+   }
+  },
+  {
+   "name": "Gen_Tote",
+   "gen": "tote",
+   "params": {}
+  },
+  {
+   "name": "Gen_Barrel_Rust",
+   "gen": "barrel",
+   "params": {
+    "color": "wood"
+   }
+  },
+  {
+   "name": "Gen_Pallets",
+   "gen": "crate",
+   "params": {
+    "w": 1.1,
+    "d": 0.9,
+    "h": 0.6,
+    "slats": 4
+   }
   }
  ]
 }
