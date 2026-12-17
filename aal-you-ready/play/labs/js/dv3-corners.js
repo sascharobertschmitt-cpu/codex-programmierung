@@ -11,6 +11,19 @@
     c.fillStyle = col; c.font = '700 96px system-ui,Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(num).padStart(2, '0'), 128, 100);
     c.fillStyle = '#eef2f8'; let fs = 34; c.font = '600 ' + fs + 'px system-ui,Arial'; while (c.measureText(label.toUpperCase()).width > 216 && fs > 16) { fs -= 2; c.font = '600 ' + fs + 'px system-ui,Arial'; } c.fillText(label.toUpperCase(), 128, 180); t.update(); t.hasAlpha = true; return t;
   }
+  // flush pavement inlay: an opaque weathered stone plate with a bevelled frame, a thin painted colour line and flat painted number / label (no glow, no transparency); ?off=tiles restores the old floating glass card
+  function inlayTexture(scene, f, label, num) {
+    const t = new B.DynamicTexture('tile_' + f.id, { width: 256, height: 256 }, scene, true), c = t.getContext(), col = DV.KIND_COLOR[f.kind];
+    c.fillStyle = '#6b665f'; c.fillRect(0, 0, 256, 256); // stone frame (light bevel top-left, dark bottom-right)
+    c.fillStyle = '#8a847a'; c.fillRect(0, 0, 256, 7); c.fillRect(0, 0, 7, 256); c.fillStyle = '#3a3733'; c.fillRect(0, 249, 256, 7); c.fillRect(249, 0, 7, 256);
+    const g = c.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, '#2b2e36'); g.addColorStop(1, '#1f2229'); c.fillStyle = g; c.fillRect(16, 16, 224, 224); // dark slate field
+    for (let i = 0; i < 520; i++) { const a = Math.random() * .08; c.fillStyle = 'rgba(' + (Math.random() < .5 ? '255,255,255' : '0,0,0') + ',' + a + ')'; c.fillRect(16 + Math.random() * 224, 16 + Math.random() * 224, 1 + Math.random() * 3, 1 + Math.random() * 2); }
+    c.lineWidth = 4; c.strokeStyle = col; c.strokeRect(22, 22, 212, 212); c.lineWidth = 1.5; c.strokeStyle = 'rgba(0,0,0,.55)'; c.strokeRect(19, 19, 218, 218);
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 100px system-ui,Arial'; const n = String(num).padStart(2, '0');
+    c.lineWidth = 6; c.strokeStyle = 'rgba(0,0,0,.6)'; c.strokeText(n, 128, 96); c.fillStyle = col; c.fillText(n, 128, 96);
+    let fs = 32; c.font = '700 ' + fs + 'px system-ui,Arial'; while (c.measureText(label.toUpperCase()).width > 190 && fs > 15) { fs -= 2; c.font = '700 ' + fs + 'px system-ui,Arial'; }
+    c.fillStyle = '#e9e4da'; c.fillText(label.toUpperCase(), 128, 176); t.update(); return t;
+  }
   function ringTexture(scene) { const t = new B.DynamicTexture('ownRing', { width: 128, height: 128 }, scene, true), c = t.getContext(); c.clearRect(0, 0, 128, 128); const g = c.createRadialGradient(64, 64, 34, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.55, 'rgba(255,255,255,.95)'); g.addColorStop(.8, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); t.update(); t.hasAlpha = true; return t; }
 
   async function buildCorners(scene, kit, world, shadow) {
@@ -20,8 +33,9 @@
     world.fields.forEach((f, i) => {
       const lab = f.kind === 'lot' ? DV.VENUES[f.venue].short : f.label;
       const m = B.MeshBuilder.CreateGround('tile_' + f.id, { width: 2.7, height: 2.7 }, scene), mat = new B.StandardMaterial('tileM_' + f.id, scene);
-      const tx = tileTexture(scene, f, lab, i); mat.diffuseTexture = tx; mat.opacityTexture = tx; mat.emissiveTexture = tx; mat.emissiveColor = C3(.9, .9, .9); mat.disableLighting = true; mat.specularColor = C3(0, 0, 0); mat.zOffset = -3;
-      m.material = mat; m.position.set(f.pos[0], .19, f.pos[1]); m.rotation.y = Math.PI / 4; m.parent = world.root; m.metadata = { field: f.id };
+      let tx, y = .19; if (DV.FLAGS.on('tiles')) { tx = inlayTexture(scene, f, lab, i); mat.diffuseTexture = tx; mat.emissiveTexture = tx; mat.emissiveColor = C3(.62, .62, .62); mat.specularColor = C3(0, 0, 0); mat.zOffset = -3; y = .176; }
+      else { tx = tileTexture(scene, f, lab, i); mat.diffuseTexture = tx; mat.opacityTexture = tx; mat.emissiveTexture = tx; mat.emissiveColor = C3(.9, .9, .9); mat.disableLighting = true; mat.specularColor = C3(0, 0, 0); mat.zOffset = -3; }
+      m.material = mat; m.position.set(f.pos[0], y, f.pos[1]); m.rotation.y = Math.PI / 4; m.parent = world.root; m.metadata = { field: f.id };
       const rg = B.MeshBuilder.CreateGround('own_' + f.id, { width: 4.8, height: 4.8 }, scene), rm = new B.StandardMaterial('ownM_' + f.id, scene);
       rm.diffuseTexture = ring; rm.opacityTexture = ring; rm.emissiveColor = C3(1, 1, 1); rm.disableLighting = true; rm.alphaMode = B.Engine.ALPHA_ADD; rm.specularColor = C3(0, 0, 0); rm.zOffset = -4; rm.alpha = .6;
       rg.material = rm; rg.position.set(f.pos[0], .21, f.pos[1]); rg.parent = world.root; rg.setEnabled(false); rg.isPickable = false;
