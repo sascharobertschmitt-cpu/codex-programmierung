@@ -32,6 +32,15 @@
     for (let i = 0; i < d.length; i += 4) { const n = (r() - 0.5) * amt; d[i] += n * tint[0]; d[i+1] += n * tint[1]; d[i+2] += n * tint[2]; }
     c.putImageData(img, 0, 0);
   }
+  // height canvas -> tangent-space normal map (Sobel). Gives bricks, concrete, asphalt real relief under neon light.
+  function normalTex(scene, size, drawHeight, strength) {
+    return canvasTex(scene, size, (c, w, h) => {
+      const hc = document.createElement('canvas'); hc.width = w; hc.height = h; const hx = hc.getContext('2d'); drawHeight(hx, w, h);
+      const src = hx.getImageData(0, 0, w, h).data, out = c.createImageData(w, h), o = out.data, H = (x, y) => src[(((y + h) % h) * w + ((x + w) % w)) * 4] / 255;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = (H(x + 1, y) - H(x - 1, y)) * strength, dy = (H(x, y + 1) - H(x, y - 1)) * strength, l = Math.hypot(dx, dy, 1), i = (y * w + x) * 4; o[i] = (-dx / l * 0.5 + 0.5) * 255; o[i + 1] = (dy / l * 0.5 + 0.5) * 255; o[i + 2] = (1 / l * 0.5 + 0.5) * 255; o[i + 3] = 255; }
+      c.putImageData(out, 0, 0);
+    });
+  }
   // ---- procedural material library (originals; no third-party art) ----
   function makeMaterials(scene, tier) {
     const S = tier.texSize, M = {};
@@ -72,6 +81,14 @@
     M.blackMetal = pbr('blackMetal', { albedoColor: new B.Color3(0.03, 0.03, 0.04), metallic: 0.8, roughness: 0.5 });
     M.rubber = pbr('rubber', { albedoColor: new B.Color3(0.02, 0.02, 0.025), metallic: 0, roughness: 0.9 });
     M.gravel = pbr('gravel', { albedoTexture: (() => { const t = canvasTex(scene, S, (c, w, h) => { const r = rng(17); c.fillStyle = '#34322f'; c.fillRect(0, 0, w, h); for (let i = 0; i < 1600; i++) { const g = 40 + r() * 70; c.fillStyle = `rgb(${g},${g-4},${g-9})`; c.beginPath(); c.arc(r()*w, r()*h, 1 + r() * 2.8, 0, 7); c.fill(); } }); t.uScale = t.vScale = 3; return t; })(), metallic: 0, roughness: 0.95 });
+    const nb = normalTex(scene, S, (c, w, h) => { const r = rng(3); c.fillStyle = '#000'; c.fillRect(0, 0, w, h); const rows = 16, bw = w / 6, bh = h / rows; for (let y = 0; y < rows; y++) for (let x = -1; x < 7; x++) { const o = (y % 2) * bw / 2, g = 150 + r() * 80 | 0; c.fillStyle = `rgb(${g},${g},${g})`; c.fillRect(x * bw + o + 3, y * bh + 3, bw - 6, bh - 6); } noise(c, w, h, r, 40, [1, 1, 1]); }, 3.2);
+    M.brick.bumpTexture = nb; M.brick.bumpTexture.level = 1.2; M.brick.metallicF0Factor = 0.3;
+    const nc = normalTex(scene, S, (c, w, h) => { const r = rng(8); c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); noise(c, w, h, r, 120, [1, 1, 1]); c.strokeStyle = '#000'; c.lineWidth = 6; c.strokeRect(0, 0, w, h); c.beginPath(); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.stroke(); }, 1.6); M.concrete.bumpTexture = nc;
+    const na = normalTex(scene, S, (c, w, h) => { const r = rng(11); c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); noise(c, w, h, r, 200, [1, 1, 1]); }, 2.2); na.uScale = na.vScale = 6; M.asphalt.bumpTexture = na;
+    const np = normalTex(scene, S, (c, w, h) => { const r = rng(5), n = 8, cs = w / n; c.fillStyle = '#000'; c.fillRect(0, 0, w, h); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const g = 160 + r() * 70 | 0; c.fillStyle = `rgb(${g},${g},${g})`; c.fillRect(x * cs + 3, y * cs + 3, cs - 6, cs - 6); } noise(c, w, h, r, 40, [1, 1, 1]); }, 3); np.uScale = np.vScale = 5; M.paving.bumpTexture = np;
+    const nm = normalTex(scene, S, (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); const ribs = 14; for (let i = 0; i < ribs; i++) { const x = i * w / ribs, g = c.createLinearGradient(x, 0, x + w / ribs, 0); g.addColorStop(0, '#fff'); g.addColorStop(0.5, '#000'); g.addColorStop(1, '#808080'); c.fillStyle = g; c.fillRect(x, 0, w / ribs, h); } }, 2.4); M.cladding.bumpTexture = nm;
+    for (const m of [M.brick, M.concrete, M.asphalt, M.paving, M.cladding]) { m.invertNormalMapX = false; m.invertNormalMapY = false; m.useParallax = false; }
+    M.brick.albedoColor = new B.Color3(1.7, 1.55, 1.5); M.cladding.albedoColor = new B.Color3(1.9, 1.9, 2.0); M.concrete.albedoColor = new B.Color3(1.5, 1.5, 1.6); M.paving.albedoColor = new B.Color3(1.5, 1.5, 1.6);
     M.wood = pbr('wood', { albedoColor: new B.Color3(0.2, 0.12, 0.07), metallic: 0, roughness: 0.7 });
     M.glassDark = pbr('glassDark', { albedoColor: new B.Color3(0.02, 0.03, 0.04), metallic: 0.1, roughness: 0.08, alpha: 0.85 });
     // window grid atlas: lit/unlit cells
@@ -109,5 +126,5 @@
       if (opts.frame) { c.shadowBlur = 16; c.shadowColor = color; c.strokeStyle = color; c.lineWidth = 6; c.strokeRect(10, 10, W - 20, H - 20); }
     }, { w, h, wrap: false });
   }
-  G.AH3D = Object.assign(G.AH3D || {}, { TIERS, defaultTier, rng, canvasTex, makeMaterials, radialTex, emissiveMat, signMat, additiveMat, neonTexture });
+  G.AH3D = Object.assign(G.AH3D || {}, { TIERS, defaultTier, rng, canvasTex, makeMaterials, radialTex, emissiveMat, signMat, normalTex, additiveMat, neonTexture });
 })(window);

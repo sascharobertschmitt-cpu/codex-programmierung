@@ -64,11 +64,13 @@
     // post-processing by tier
     const cam = new A.CameraRig(scene, canvas);
     let pipe = null;
-    if (tier.bloom) { pipe = new B.DefaultRenderingPipeline('pipe', true, scene, [cam.cam]); pipe.bloomEnabled = true; pipe.bloomThreshold = 0.62; pipe.bloomWeight = tierName === 'high' ? 0.55 : 0.4; pipe.bloomKernel = tierName === 'high' ? 56 : 32; pipe.bloomScale = 0.5; pipe.fxaaEnabled = tier.aa; pipe.imageProcessingEnabled = true; const ip = pipe.imageProcessing; ip.toneMappingEnabled = true; ip.toneMappingType = B.ImageProcessingConfiguration.TONEMAPPING_ACES; ip.exposure = 1.35; ip.contrast = 1.18; ip.vignetteEnabled = true; ip.vignetteWeight = 2.2; ip.vignetteColor = new B.Color4(0.02, 0, 0.06, 0); }
+    if (tier.bloom) { pipe = new B.DefaultRenderingPipeline('pipe', true, scene, [cam.cam]); pipe.bloomEnabled = true; pipe.bloomThreshold = 0.62; pipe.bloomWeight = tierName === 'high' ? 0.55 : 0.4; pipe.bloomKernel = tierName === 'high' ? 56 : 32; pipe.bloomScale = 0.5; pipe.samples = tierName === 'high' ? 4 : 1; pipe.fxaaEnabled = tierName !== 'high'; pipe.sharpenEnabled = true; pipe.sharpen.edgeAmount = 0.25; pipe.imageProcessingEnabled = true; const ip = pipe.imageProcessing; ip.toneMappingEnabled = true; ip.toneMappingType = B.ImageProcessingConfiguration.TONEMAPPING_ACES; ip.exposure = 1.35; ip.contrast = 1.18; ip.vignetteEnabled = true; ip.vignetteWeight = 2.2; ip.vignetteColor = new B.Color4(0.02, 0, 0.06, 0); }
     else { scene.imageProcessingConfiguration.toneMappingEnabled = true; scene.imageProcessingConfiguration.toneMappingType = B.ImageProcessingConfiguration.TONEMAPPING_ACES; scene.imageProcessingConfiguration.exposure = 1.5; scene.imageProcessingConfiguration.contrast = 1.15; }
     scene.skipPointerMovePicking = true; scene.autoClear = false; scene.autoClearDepthAndStencil = true; scene.clearColor = C3('#05060d').toColor4(1);
     // freeze static materials to save per-frame work
     scene.blockMaterialDirtyMechanism = false;
+    if (tier.shadows) { const sg = new B.ShadowGenerator(2048, moon); sg.usePercentageCloserFiltering = true; sg.filteringQuality = B.ShadowGenerator.QUALITY_MEDIUM; sg.bias = 0.0008; sg.normalBias = 0.02; moon.shadowMinZ = 5; moon.shadowMaxZ = 120; moon.autoUpdateExtends = true; world.shadowGen = sg; world.shadowGen.getShadowMap().refreshRate = B.RenderTargetTexture.REFRESHRATE_RENDER_ONCE; kit.shadowGen = sg; }
+    if (tierName === 'high') { try { const ssao = new B.SSAO2RenderingPipeline('ssao', scene, { ssaoRatio: 0.5, blurRatio: 0.5 }, [cam.cam]); ssao.radius = 2.2; ssao.totalStrength = 1.1; ssao.expensiveBlur = false; ssao.samples = 12; ssao.maxZ = 80; world.ssao = ssao; } catch (e) { console.warn('ssao unavailable', e.message); } }
     world.scene = scene; world.engine = engine; world.cam = cam; world.pipe = pipe; world.M = M; world.moon = moon;
     return world;
   }

@@ -11,6 +11,9 @@
     this.poolWarm = this.pool; this.beamTex = A.canvasTex(scene, 128, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(.12, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }, { alpha: true, wrap: false, mip: false });
   }
   const K = WorldKit.prototype;
+  K.bevel = function (list, name, w, h, d, mat, x, y, z, ry, r) { // beveled box: catches highlights on edges (reads premium, not blocky)
+    r = r || 0.06; const m = B.MeshBuilder.CreateBox(name, { width: w, height: h, depth: d }, this.scene); m.position.set(x, y, z); if (ry) m.rotation.y = ry; m.material = mat; list.push(m);
+    const lip = B.MeshBuilder.CreateBox(name + 'e', { width: w + r * 2, height: r * 1.4, depth: d + r * 2 }, this.scene); lip.position.set(x, y + h / 2, z); lip.material = mat; if (ry) lip.rotation.y = ry; list.push(lip); return m; };
   K.box = function (list, name, w, h, d, mat, x, y, z, ry) { const m = B.MeshBuilder.CreateBox(name, { width: w, height: h, depth: d }, this.scene); m.position.set(x, y, z); if (ry) m.rotation.y = ry; m.material = mat; list.push(m); return m; };
   K.cyl = function (list, name, dTop, dBot, h, mat, x, y, z, tess, rx, rz) { const m = B.MeshBuilder.CreateCylinder(name, { diameterTop: dTop, diameterBottom: dBot, height: h, tessellation: tess || 10 }, this.scene); m.position.set(x, y, z); if (rx) m.rotation.x = rx; if (rz) m.rotation.z = rz; m.material = mat; list.push(m); return m; };
   K.plane = function (list, name, w, h, mat, x, y, z, ry, rx) { const m = B.MeshBuilder.CreatePlane(name, { width: w, height: h }, this.scene); m.position.set(x, y, z); if (ry) m.rotation.y = ry; if (rx) m.rotation.x = rx; m.material = mat; list.push(m); return m; };
@@ -24,7 +27,7 @@
   K.mergeStatic = function (list, label) {
     const by = new Map(), keep = [], out = [];
     for (const m of list) { if (m.metadata && m.metadata.dynamic) { keep.push(m); continue; } const k = m.material ? m.material.uniqueId : 0; if (!by.has(k)) by.set(k, []); by.get(k).push(m); }
-    for (const [k, arr] of by) { const merged = arr.length > 1 ? B.Mesh.MergeMeshes(arr, true, true, undefined, false, false) : arr[0]; if (merged) { merged.name = label + '_m' + k; merged.freezeWorldMatrix(); merged.doNotSyncBoundingInfo = true; out.push(merged); } }
+    for (const [k, arr] of by) { const merged = arr.length > 1 ? B.Mesh.MergeMeshes(arr, true, true, undefined, false, false) : arr[0]; if (merged) { merged.name = label + '_m' + k; merged.freezeWorldMatrix(); merged.doNotSyncBoundingInfo = true; if (this.shadowGen && merged.getTotalVertices() > 0 && label.indexOf('street') < 0) { this.shadowGen.addShadowCaster(merged); } if (label.indexOf('street') >= 0 || label.indexOf('plot') >= 0 || label.indexOf('bar') >= 0 || label.indexOf('club') >= 0) merged.receiveShadows = !!this.shadowGen; out.push(merged); } }
     return out.concat(keep);
   };
 
@@ -142,6 +145,7 @@
     p.upd.push({ stage: 0, enabled: true, fn: t => { const f = 0.85 + 0.15 * Math.sin(t * 31) * Math.sin(t * 7.3); fl.material = fl.material; pool.visibility = f; } });
     this.addToMirror(p.stages[0].meshes);
   };
+  K.wash = function (list, x, y, z, ww, hh, color, vis) { const tex = A.canvasTex(this.scene, 128, (c, W, H) => { const g = c.createRadialGradient(W / 2, H * 0.55, 0, W / 2, H * 0.55, W * 0.62); g.addColorStop(0, color.replace('A', '0.75')); g.addColorStop(0.5, color.replace('A', '0.28')); g.addColorStop(1, color.replace('A', '0')); c.fillStyle = g; c.fillRect(0, 0, W, H); }, { alpha: true, wrap: false, mip: false }); const m = this.plane(list, 'wash', ww, hh, A.additiveMat(this.scene, 'wash', tex, null), x, y, z, 0); m.metadata = { dynamic: true }; m.visibility = vis || 1; m.isPickable = false; return m; };
   K.coloured = function (hex, metallic, rough) { const m = new B.PBRMaterial('c' + hex, this.scene); m.albedoColor = C3(hex); m.metallic = metallic == null ? 0.2 : metallic; m.roughness = rough == null ? 0.6 : rough; return m; };
 
   // --- stage 1: bar
@@ -187,6 +191,7 @@
     this.box(L, 'sideA', 0.4, 8.6, D - 1, M.concrete, x0 - W / 2 + 0.2, 4.4, z0 + D / 2 + .5); this.box(L, 'sideB', 0.4, 8.6, D - 1, M.concrete, x0 + W / 2 - 0.2, 4.4, z0 + D / 2 + .5);
     // tiny DJ/bar light show in the window: coloured moving blobs
     const blobs = [0, 1, 2].map(i => { const b = this.plane(L, 'blob', 0.9, 0.9, A.additiveMat(S, 'bl' + i, A.radialTex(S, ['rgba(255,60,200,A)', 'rgba(0,229,255,A)', 'rgba(182,255,60,A)'][i]), null), x0 - 3 + i * 1.5, winY, zf - 0.06, 0); b.metadata = { dynamic: true }; return b; });
+    this.wash(L, x0 - 0.5, 4.4, zf - 0.2, 10, 8, 'rgba(255,150,70,A)', 0.8); this.wash(L, x0 - 0.8, 6.9, zf - 0.2, 7, 4, 'rgba(0,229,255,A)', 0.45);
     p.stages[1].meshes = this.mergeStatic(L, 'bar' + p.id); this.addToMirror(p.stages[1].meshes);
     // real light: warm spill (single cheap point light, only active with this stage)
     const pl = new B.PointLight('barLight' + p.id, new B.Vector3(x0 - 1, 3.2, zf - 2.2), S); pl.diffuse = C3(WARM); pl.intensity = 6; pl.range = 14; pl.setEnabled(false); p.barLight = pl;
@@ -225,6 +230,7 @@
     for (let i = 0; i < 6; i++) { const qx = x0 - 4.8 + i * 1.9, qz = zf - 4.3; this.cyl(L, 'stan', 0.07, 0.1, 1.0, this.coloured('#c8a24a', .9, .3), qx, 0.72, qz, 8); this.cyl(L, 'stanTop', 0.14, 0.14, 0.08, this.coloured('#c8a24a', .9, .3), qx, 1.24, qz, 8); if (i < 5) { const rope = this.cyl(L, 'rope', 0.05, 0.05, 1.9, this.coloured('#7a0f3a', .0, .6), qx + .95, 1.02, qz, 6, 0, Math.PI / 2); } }
     this.box(L, 'sideA', 0.4, 12, D - 1, M.concrete, x0 - W / 2 + 0.1, 6.1, z0 + D / 2 + .5); this.box(L, 'sideB', 0.4, 12, D - 1, M.concrete, x0 + W / 2 - 0.1, 6.1, z0 + D / 2 + .5);
     const pPurple = this.decal(L, this.poolPurple, 11, 8, x0, zf - 3.2, null, 0.216); pPurple.metadata = { dynamic: true }; const pCyan = this.decal(L, this.poolCyan, 7, 5, x0 - 3.5, zf - 2.2, null, 0.217); pCyan.metadata = { dynamic: true };
+    this.wash(L, x0, 6.0, zf - 0.55, 11, 11, 'rgba(150,70,255,A)', 0.95); this.wash(L, x0 - 3.5, 3.4, zf - 0.55, 5, 6, 'rgba(0,229,255,A)', 0.7); this.wash(L, x0 + 3.5, 8.8, zf - 0.55, 5, 5, 'rgba(255,43,214,A)', 0.6);
     p.stages[2].meshes = this.mergeStatic(L, 'club' + p.id); this.addToMirror(p.stages[2].meshes);
     const pl = new B.PointLight('clubLight' + p.id, new B.Vector3(x0, 3.4, zf - 3.4), S); pl.diffuse = C3('#b46bff'); pl.intensity = 9; pl.range = 16; pl.setEnabled(false);
     const aircraft = ac;
