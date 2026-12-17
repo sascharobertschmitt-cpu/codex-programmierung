@@ -9,14 +9,14 @@
 
   /* ---------- individual blueprints (data) ---------- */
   const VENUES = {
-    lager: { name: 'LAGERHALLE 9', short: 'Lagerhalle', W: 14, D: 10, floors: 2, accent: '#ff7a2f', brick: [1.0, 0.78, 0.66], arch: 'hall' },
-    nacht: { name: 'NACHTSCHICHT', short: 'Nachtschicht', W: 8, D: 10, floors: 4, accent: '#d65bff', brick: [0.62, 0.52, 0.56], arch: 'tower' },
-    fabrik: { name: 'FABRIK 23', short: 'Fabrik 23', W: 14, D: 10, floors: 3, accent: '#46e6ff', brick: [0.58, 0.5, 0.48], arch: 'factory' },
-    loft: { name: 'DACHBODEN', short: 'Dachboden', W: 10, D: 10, floors: 3, accent: '#b6ff3c', brick: [0.9, 0.82, 0.78], arch: 'loft' },
-    kessel: { name: 'KESSELHAUS', short: 'Kesselhaus', W: 14, D: 12, floors: 3, accent: '#ff3d8a', brick: [0.78, 0.55, 0.5], arch: 'club' },
-    fruh: { name: 'FRÜHSCHICHT', short: 'Frühschicht', W: 14, D: 8, floors: 2, accent: '#ffd21f', brick: [0.6, 0.6, 0.62], arch: 'after' },
-    markt: { name: 'GROSSMARKT', short: 'Großmarkt', W: 14, D: 10, floors: 2, accent: '#4dffb0', brick: [0.95, 0.62, 0.5], arch: 'market' },
-    hof: { name: 'BETRIEBSHOF', short: 'Betriebshof', W: 12, D: 10, floors: 2, accent: '#6f8cff', brick: [0.5, 0.52, 0.6], arch: 'depot' }
+    lager: { name: 'HALLE 09', short: 'Halle 09', W: 14, D: 10, floors: 2, accent: '#ff7a2f', brick: [1.0, 0.78, 0.66], arch: 'hall' },
+    nacht: { name: 'KATHODE', short: 'Kathode', W: 8, D: 10, floors: 4, accent: '#d65bff', brick: [0.62, 0.52, 0.56], arch: 'tower' },
+    fabrik: { name: 'REAKTOR 23', short: 'Reaktor 23', W: 14, D: 10, floors: 3, accent: '#46e6ff', brick: [0.58, 0.5, 0.48], arch: 'factory' },
+    loft: { name: 'ECHO', short: 'Echo', W: 10, D: 10, floors: 3, accent: '#b6ff3c', brick: [0.9, 0.82, 0.78], arch: 'loft' },
+    kessel: { name: 'KESSEL', short: 'Kessel', W: 14, D: 12, floors: 3, accent: '#ff3d8a', brick: [0.78, 0.55, 0.5], arch: 'club' },
+    fruh: { name: 'AFTERWERK', short: 'Afterwerk', W: 14, D: 8, floors: 2, accent: '#ffd21f', brick: [0.6, 0.6, 0.62], arch: 'after' },
+    markt: { name: 'ARKADE', short: 'Arkade', W: 14, D: 10, floors: 2, accent: '#4dffb0', brick: [0.95, 0.62, 0.5], arch: 'market' },
+    hof: { name: 'DEPOT', short: 'Depot', W: 12, D: 10, floors: 2, accent: '#6f8cff', brick: [0.5, 0.52, 0.6], arch: 'depot' }
   };
 
   const MODULES = ['Brick_Plain_3', 'Brick_Plain_3_noWear', 'Brick_Plain_4', 'Brick_Plain_1', 'Brick_Window_Square_Single', 'Brick_Window_Trim_Single', 'Brick_Window_Trim',

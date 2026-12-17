@@ -294,3 +294,28 @@ def foliage(size=512, seed=3):
     arr = np.array(A)
     arr[..., 3] = np.where(arr[..., 3] > 127, 255, 0)
     return Image.fromarray(arr, 'RGBA')
+
+
+def panel(size, seed):
+    """weathered precast concrete wall panels, tile 2 m = 2 x 2 panels of 1 m: light grey-beige, fine pores, soft mottling, recessed joints with a
+    faint rust run below the horizontal ones, no strong vertical streaks (reads as concrete, not wood). Reusable industrial wall."""
+    rng = np.random.default_rng(seed)
+    fine = fbm(size, 64, rng, 3, 0.55)
+    mid = fbm(size, 4, rng, 4, 0.5)
+    pore = smooth(fbm(size, 110, rng, 1, 1.0), 0.8, 0.92)
+    Y, X = np.mgrid[0:size, 0:size]
+    x, y = (X + 0.5) / size, (Y + 0.5) / size
+    fx = np.minimum((x * 2) % 1.0, 1 - (x * 2) % 1.0)
+    fy = np.minimum((y * 2) % 1.0, 1 - (y * 2) % 1.0)
+    jx = smooth(0.006 - fx, 0, 0.006)
+    jy = smooth(0.006 - fy, 0, 0.006)
+    joint = np.maximum(jx, jy)
+    rng2 = np.random.default_rng(seed + 7)
+    yy = (y * 2) % 1.0
+    run = smooth(fbm(size, 9, rng2, 3, 0.55, ratio=(1, 6)), 0.55, 0.85) * smooth(yy, 0.0, 0.1) * (1 - smooth(yy, 0.1, 0.35))
+    base = np.array([168, 160, 146], float) / 255
+    col = base[None, None] * (0.86 + 0.22 * fine[..., None]) * (0.84 + 0.3 * mid[..., None])
+    col = col * (1 - 0.28 * pore[..., None]) * (1 - 0.5 * joint[..., None]) * (1 - 0.10 * run[..., None])
+    col = col + np.array([0.05, 0.02, 0.0])[None, None] * run[..., None]
+    h = fine * 0.35 + mid * 0.15 - pore * 0.35 - joint * 0.6
+    return np.clip(col, 0, 1), to_normal(h, 3.0), pack_orm(1 - 0.35 * pore, np.clip(0.86 - 0.08 * mid, 0, 1), np.zeros_like(h))

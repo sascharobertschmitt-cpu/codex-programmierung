@@ -129,6 +129,103 @@
     }
   };
 
+  // ====================================================================================================================================
+  // REAKTOR 23 (f04, venue key `fabrik`) — second reference location, industrial typology: precast-concrete panel facade with steel-grid windows,
+  // flat roofs with roof lights, wooden water tank on a steel frame, steel fire escape, rooftop AC units. Lot is 14 x 10 m, front edge z = -5.
+  // Same lot footprint and anchor in all three stages. ?off=reaktor falls back to the previous generic builders for this lot only.
+  // ====================================================================================================================================
+  const RZ = -2.0;                   // club front plane (depth 7 m behind it)
+  const RB = -1.5;                   // bar front plane (smaller building, bigger terrace)
+  const RY = 10.8;                   // club roof level
+  function groundR(b, withWalk) {
+    for (let x = -6; x <= 6; x += 2) for (let z = -4; z <= 4; z += 2) b.put('Gen_Ground_Concrete_2x2', x, GY, z, 0);
+    if (withWalk) for (let x = -6; x <= 6; x += 2) for (const z of [-8, -6]) b.put('Gen_Ground_Slabs_2x2', x, GY + .07, z, 0);
+  }
+  function streetR(b) { lamp(b, -7.3, -4.4); lamp(b, 7.3, -4.4); bollards(b, [-6.3, -4.5, -2.7, 2.7, 4.5, 6.3], -7.7); }
+  REF.fabrik = {
+    fx: { beam: .04, laser: .05 },
+    sign: { club: [0, 4.02, RZ + 5 - .06, 3.0, .46], bar: [0, 3.92, RB + 5 - .08, 2.7, .44] },
+
+    plot(kit, key, S, seed) {
+      const b = kit.build(key + '_s0', n => S[n] || kit.mats[n]);
+      groundR(b, true);
+      const fz = -4.5, fx = 6.7, bz = 4.7;
+      for (const x of [-5.8, -3.4, 3.4, 5.8]) b.put('Gen_PanelFence_2p4', x, GY, fz, 0);
+      b.put('Gen_Gate_2p2', -2.2, GY, fz, -62); b.put('Gen_Gate_2p2', 2.2, GY, fz, -118);
+      for (const z of [-3.3, -.9, 1.5, 3.9]) { b.put('Gen_PanelFence_2p4', -fx, GY, z, LW); b.put('Gen_PanelFence_2p4', fx, GY, z, LE); }
+      for (let i = 0; i < 6; i++) b.put('Gen_PanelFence_2p4', -5.83 + i * 2.333, GY, bz, 180, { sx: .972 });
+      // remains of the plant: footings with rebar, rusty pipe stack, cable drum, broken concrete, cones, puddles, weeds
+      for (const [x, z] of [[-4.4, -.4], [-1.2, -.4], [-4.4, 2.6], [1.8, 1.2]]) b.put('Gen_Footing', x, GY, z, (x * 13) % 20 - 10);
+      b.put('Gen_Pipes', 4.4, GY, 2.4, 90); b.put('Gen_Pipes', -3.0, GY, 3.9, 8, { s: .8 }); b.put('Gen_Drum', 4.4, GY, -1.6, 0);
+      b.put('Gen_Rubble', 0.6, GY, 3.4, 20, { s: 1.4 }); b.put('Gen_Rubble', -5.4, GY, -2.6, 70); b.put('Gen_Rubble', 3.2, GY, -3.4, 140, { s: .8 });
+      b.put('Gen_Cone', -3.4, GY, -3.6, 0); b.put('Gen_Cone', 3.4, GY, -3.9, 0); b.put('Gen_Cone', -.4, GY, -2.2, 0);
+      b.put('Gen_Puddle_A', -2.6, GY, 3.0, 0); b.put('Gen_Puddle_B', 1.4, GY, -1.0, 0); b.put('Gen_Puddle_B', 5.2, GY, 4.0, 70);
+      for (const [x, z, a] of [[-6.3, -3.8, 0], [-6.3, 1.0, 40], [-6.3, 4.2, 80], [6.3, -3.4, 20], [6.3, 2.0, 60], [5.2, 4.2, 10], [-4.0, 4.2, 30], [-1.0, -4.0, 0], [1.2, -4.0, 90]]) b.put('Gen_Weeds', x, GY, z, a);
+      streetR(b);
+      return b.emit(null);
+    },
+
+    bar(kit, key, S) {
+      const b = kit.build(key + '_s1', n => S[n] || kit.mats[n]);
+      groundR(b, true);
+      b.put('Gen_Front_FabBar', 0, 0, RB, 0);
+      b.put('Gen_Side_FabBar6', -4.8, 0, RB + 3.2, LW); b.put('Gen_Side_FabBar6', 4.8, 0, RB + 3.2, LE);
+      b.put('Gen_Roof_Flat_Bar', 0, 0, RB, 0);
+      b.put('Gen_Canopy_FabBar', 0, 0, RB, 0);
+      b.put('Gen_AC', -4.0, 4.44, RB + 3.4, 0, { s: .9 }); b.put('Gen_Vent', 3.6, 4.44, RB + 5.9, 0, { s: .7 });
+      wallLights(b, [-3.4, 3.4], RB, 2.7);
+      b.put('Gen_Lamp_Wall', 0, 4.28, RB - .06, 0);                 // gooseneck over the name plate
+      sit(b, -3.3, -3.5, [[200, 'Sit_B'], [320, 'Sit_C'], [80, 'Sit_D']]);
+      sit(b, 3.4, -3.6, [[340, 'Sit_D'], [215, 'Sit_B']]);
+      b.put('Gen_Pool_Floor', -3.3, GY + .03, -3.5, 0, { s: .8 }); b.put('Gen_Pool_Floor', 3.4, GY + .03, -3.6, 0, { s: .8 });
+      b.put('Gen_Planter', -5.9, GY, -3.2, 0); b.put('Gen_Shrub_A', -5.9, GY + .72, -3.2, 0); b.put('Gen_Planter', 5.9, GY, -3.0, 0); b.put('Gen_Shrub_B', 5.9, GY + .72, -3.0, 30);
+      b.put('Gen_Ivy_Low', -4.1, .2, RB - .38, 0);
+      streetR(b);
+      return b.emit(null);
+    },
+
+    club(kit, key, S) {
+      const b = kit.build(key + '_s2', n => S[n] || kit.mats[n]);
+      groundR(b, true);
+      b.put('Gen_Front_Fab3', 0, 0, RZ, 0);
+      b.put('Gen_Side_Fab7', -6.3, 0, RZ + 3.5, LW); b.put('Gen_Side_Fab7', 6.3, 0, RZ + 3.5, LE);
+      b.put('Gen_Roof_Flat_Club', 0, 0, RZ, 0);
+      b.put('Gen_Canopy_FabClub', 0, 0, RZ, 0);
+      b.put('Gen_FireEscape_3', 6.3, 0, RZ + 2.0, LE);   // on the side wall that faces the game camera
+      // roof: water tank on its frame, AC units, pipe run, rear exhaust stack and vents
+      b.put('Gen_WaterTank', 3.7, RY + .04, RZ + 5.3, 0, { s: .8 });
+      b.put('Gen_AC', -1.0, RY + .04, RZ + 5.6, 0); b.put('Gen_AC', -5.2, RY + .04, RZ + 1.9, 90, { s: .9 });
+      b.put('Gen_PipeRun', .6, RY + .06, RZ + 1.9, 0);
+      b.put('Gen_Chimney', 5.6, RY + .04, RZ + 6.2, 0, { s: .27 }); b.put('Gen_Vent', 1.2, RY + .04, RZ + 3.4, 0, { s: .8 });
+      wallLights(b, [-4.05, 4.05], RZ, 3.0);
+      b.put('Gen_Ivy_Tall', 5.95, .2, RZ - .38, 0, { sx: -1 }); b.put('Gen_Ivy_Low', 6.34, .2, RZ + 1.0, LE);
+      b.put('Gen_Planter', -5.3, GY, -3.8, 0); b.put('Gen_Shrub_A', -5.3, GY + .72, -3.8, 0); b.put('Gen_Planter', 5.3, GY, -3.8, 0); b.put('Gen_Shrub_B', 5.3, GY + .72, -3.8, 60);
+      if (DV.FLAGS.on('veg')) {
+        for (const [x, z, k, yw] of [[-7.2, RZ + 2.0, 'C', 10], [7.2, RZ + 1.8, 'D', 0], [7.2, RZ + 5.6, 'C', 80]]) b.put('Gen_Shrub_' + k, x, GY, z, yw);
+        for (const [x, z, yw] of [[-6.9, RZ + .3, 20], [6.9, RZ + 3.4, 120], [-4.3, RZ - .55, 10], [4.4, RZ - .5, 90]]) b.put('Gen_Tuft_B', x, GY, z, yw);
+      }
+      const q = [[-1.5, -3.4, 'Stand_A', 180], [-1.55, -4.2, 'Talk_D', 178], [-1.45, -4.9, 'Stand_B', 182], [-2.9, -3.8, 'Cheer_A', 165], [2.3, -3.9, 'Talk_A', 205], [3.0, -3.4, 'Talk_E', 160], [3.5, -4.4, 'Stand_C', 190]];
+      if (DV.FLAGS.on('door')) {
+        b.put('Gen_Carpet_1p7x3p4', 0, GY + .005, RZ - .12, 0);
+        for (const x of [-1.05, 1.05]) { for (const z of [-3.1, -4.3]) b.put('Gen_Stanchion', x, GY + .01, z, 0); b.put('Gen_Rope_1p2', x, GY + .01, -4.3, LE); }
+        b.put('Gen_Person_Door_A', 1.75, GY, -3.0, 15);
+        b.put('Gen_Pool_Floor', 0, GY + .03, RZ - 1.9, 0, { s: .75 });
+      }
+      for (const [x, z, p, yaw] of q) b.put('Gen_Person_' + p, x, GY, z, yaw);
+      streetR(b);
+      return b.emit(null);
+    },
+
+    equip(kit, key, S, level) {
+      const b = kit.build(key + '_eq' + level, n => S[n] || kit.mats[n]);
+      if (level === 1) for (const x of [-3.9, 3.9]) b.put('Own_SpeakerPA', x, GY, -3.6, 0, { s: 1.5 });
+      if (level === 2) for (const x of [-5.0, 5.0]) b.put('Own_Sub', x, GY, -3.3, 0, { s: 1.35 });
+      if (level === 3) for (const x of [-6.2, 6.2]) b.put('Own_SpeakerPA', x, GY, -2.4, 180, { s: 1.6 });
+      return b.emit(null);
+    }
+  };
+  if (!DV.FLAGS.on('reaktor')) delete REF.fabrik;
+
   DV.REF = legacy ? {} : REF;
   if (!legacy) {
     DV.build.bar = (kit, key, S) => REF[key] ? REF[key].bar(kit, key, S) : orig.bar(kit, key, S);

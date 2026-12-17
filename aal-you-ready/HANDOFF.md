@@ -130,3 +130,11 @@ Umgesetzt je per Schalter (Details/Tabelle README „Optimierungen nach Freigabe
 ### Update: Frontalvergleich Avatar-Texturen + Preview-Prüfung (17 December 2026)
 - **Frontal-Nahaufnahme** (Headless, hohe Kamera, links `mobile`, rechts `mobile.lite`): `screenshots/perf/avatar-frontal-{raver,diva}-vorher-nachher.png`; Augen, Brauen, Wimpern, Bart/Zähne-Bereich visuell nicht unterscheidbar. Teiltexturen-Reduktion damit bestätigt (Headless, kein Gerät).
 - **Preview:** Der Vercel-Connector sieht im Team `sascharobertschmitt-cpu` nur `sascha-und-luna` und `koko-world`, **kein** Projekt `afterhours-render-test` und keine Deployments zum Commit `5c69b75`. Ob das Preview aktualisiert wurde, ist von hier **nicht prüfbar** (Host `*.vercel.app` ist für die Session gesperrt). Nächste Aktion: Owner nennt die Preview-URL bzw. prüft im Vercel-Dashboard, ob Projekt, Git-Verbindung und Production Branch `claude/zealous-feynman-7l2evv` stehen.
+
+
+### Update: Art Direction V1 — Clubnamen und REAKTOR 23 als zweite Referenzlocation (17 December 2026, branch `claude/zealous-feynman-7l2evv`)
+**Status: umgesetzt, Owner-Abnahme AUSSTEHEND. Kein Rollout auf die anderen Lots, keine Spielmechanik-/Produktions-/DB-Änderung.** Details/Zahlen/Abweichungen: `tools/visual/district-v2/README.md` („REAKTOR 23 (f04)“). Art-Direction-Bilder bleiben privat.
+- Anzeigenamen aller acht Clubs gemäß Vorgabe (`dv3-venues.js`), Venue-Keys/IDs unverändert. REAKTOR 23: Grundstück/Bar/Club aus dem Baukasten, 7 neue wiederverwendbare Generatoren + Material `GEN_Panel`; per `?off=reaktor` abschaltbar.
+- Tests (headless): rules 8/8, test_state ok, test_reference ok (erweitert), `node --check` ok, Pack byte-identisch. Screenshots `screenshots/reaktor/`. Autor-Scorecard 11/16 (<14).
+- **Nicht verifiziert:** Gerät/FPS (B vs. C2), iOS/Android, Vergleich der anderen Lots pixelweise.
+- **Nächste Aktion:** Owner-Abnahme der REAKTOR-23-Bilder; erst danach f01, f02, f05, f07, f09, f11 einzeln. iPhone-Bericht des Teststands weiter erwartet.

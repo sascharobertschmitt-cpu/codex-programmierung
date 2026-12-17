@@ -12,8 +12,8 @@ import gentex
 
 MAT = {'brick': 'GEN_Brick', 'stone': 'GEN_Stone', 'roof': 'GEN_RoofSeam', 'steel': 'GEN_Steel', 'glass': 'GEN_Glass', 'paving': 'GEN_Slabs',
        'asphalt': 'GEN_Asphalt', 'concrete': 'GEN_Concrete', 'corr': 'GEN_Corrugated', 'interior': 'GEN_Interior', 'crowd': 'GEN_Crowd',
-       'warm_glow': 'GEN_GlowWarm', 'violet_glow': 'GEN_GlowViolet', 'foliage': 'GEN_Foliage', 'wood': 'GEN_Wood', 'sign': 'GEN_SignGold'}
-UVS = {MAT['brick']: 0.5, MAT['stone']: 0.5, MAT['paving']: 1 / 3., MAT['roof']: 1.0, MAT['asphalt']: 1 / 3., MAT['concrete']: 0.5, MAT['corr']: 1.0}
+       'panel': 'GEN_Panel', 'warm_glow': 'GEN_GlowWarm', 'violet_glow': 'GEN_GlowViolet', 'foliage': 'GEN_Foliage', 'wood': 'GEN_Wood', 'sign': 'GEN_SignGold'}
+UVS = {MAT['brick']: 0.5, MAT['stone']: 0.5, MAT['paving']: 1 / 3., MAT['roof']: 1.0, MAT['asphalt']: 1 / 3., MAT['concrete']: 0.5, MAT['corr']: 1.0, MAT['panel']: 0.5}
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -294,11 +294,11 @@ def glazing(M, op, zf, T, zc, sty):
 
 
 # ------------------------------------------------------------------------------------------------ facade
-def corbel_line(M, p0, p1, courses=3, h=0.085, prot0=0.16, step=0.05, coping_w=0.20, coping_back=0.6):
+def corbel_line(M, p0, p1, courses=3, h=0.085, prot0=0.16, step=0.05, coping_w=0.20, coping_back=0.6, mat='brick'):
     """stepped brick corbel under a stone coping along the line p0->p1 (top edge of the wall). s>0 is above the line."""
     for k in range(courses):
         pr = prot0 - step * k
-        sweep(M, 'brick', p0, p1, [(-(k + 1) * h, 0.0), (-(k + 1) * h, -pr), (-k * h, -pr), (-k * h, 0.0)])
+        sweep(M, mat, p0, p1, [(-(k + 1) * h, 0.0), (-(k + 1) * h, -pr), (-k * h, -pr), (-k * h, 0.0)])
     sweep(M, 'stone', p0, p1, [(0.0, coping_back), (0.0, -coping_w), (0.075, -coping_w + 0.03), (0.095, -coping_w + 0.075), (0.095, coping_back)])
 
 
@@ -338,7 +338,7 @@ def facade(P):
     for o in ops:
         xs.update(o.xs())
     xs = sorted(xs)
-    B = MAT['brick']
+    B = MAT[P.get('wall', 'brick')]
     for x0, x1 in zip(xs[:-1], xs[1:]):
         xm = (x0 + x1) / 2
         hit = next((o for o in ops if o.contains(xm)), None)
@@ -362,8 +362,14 @@ def facade(P):
         glazing(M, o, T * 0.5, T, zc, P.get('frame'))
     for px in P.get('pilasters', []):
         pilaster(M, px, top(px) - 0.18, P.get('pilaster_w', 0.8))
+    pw_ = P.get('pier_w', 0.6)
+    for px in P.get('piers', []):  # plain structural piers of the wall material, proud of the facade, on a stone footing
+        vbox(M, P.get('wall', 'brick'), px, 0.0, top(px), pw_, -0.17, 0.2, 0.02)
+        vbox(M, 'stone', px, 0.0, 0.45, pw_ + 0.1, -0.21, 0.2, 0.03)
     # cornice / rake along every profile segment (stepped brick corbel under a stone coping)
-    cb = P.get('corbel', {})
+    cb = dict(P.get('corbel', {}))
+    if 'wall' in P:
+        cb.setdefault('mat', P['wall'])
     for (xa, ya), (xb, yb) in zip(prof[:-1], prof[1:]):
         ea = -0.02 if xa == prof[0][0] else 0.0
         eb = 0.02 if xb == prof[-1][0] else 0.0
@@ -371,8 +377,8 @@ def facade(P):
     if P.get('finial', len(prof) == 3 and P.get('pitch')):
         ym = max(p[1] for p in prof)
         vbox(M, 'stone', 0.0, ym - 0.05, ym + 0.42, 0.34, -0.12, 0.4, 0.04)
-    if P.get('belt'):
-        sweep(M, 'stone', (-W / 2, P['belt']), (W / 2, P['belt']), [(-0.06, 0.0), (-0.06, -0.10), (0.06, -0.10), (0.09, -0.07), (0.09, 0.0)])
+    for by in ([P['belt']] if P.get('belt') else []) + list(P.get('belts', [])):
+        sweep(M, 'stone', (-W / 2, by), (W / 2, by), [(-0.06, 0.0), (-0.06, -0.10), (0.06, -0.10), (0.09, -0.07), (0.09, 0.0)])
     return M
 
 
@@ -473,7 +479,7 @@ def write_textures(out, size=512):
     tex.mkdir(parents=True, exist_ok=True)
     mats = {}
     for key, fn, seed, sz in (('Brick', brick, 11, size), ('Stone', sandstone, 23, size), ('RoofSeam', roof_seam, 31, size), ('Slabs', gentex.slabs, 41, size),
-                              ('Asphalt', gentex.asphalt, 47, size), ('Concrete', gentex.concrete, 53, size), ('Corrugated', gentex.corrugated, 59, size)):
+                              ('Asphalt', gentex.asphalt, 47, size), ('Concrete', gentex.concrete, 53, size), ('Corrugated', gentex.corrugated, 59, size), ('Panel', gentex.panel, 61, size)):
         a, n, o = fn(sz, seed)
         for suf, arr in (('BaseColor', a), ('Normal', n), ('ORM', o)):
             to_img(arr).save(tex / f'GEN_{key}_{suf}.jpg', quality=88, optimize=True)
@@ -518,8 +524,9 @@ GENS = {'facade': facade, 'roof_gable': roof_gable}
 
 
 def build_all(spec, out):
-    import genarch
+    import genarch, genarch2
     GENS.update(genarch.GENS)
+    GENS.update(genarch2.GENS)
     mats = write_textures(out)
     mods = {}
     for s in spec:

@@ -36,7 +36,7 @@
     const tr = pm('truss', '#7b808a', { metal: .9, rough: .35 }); for (const sx of [-1, 1]) b.cyl(tr, sx * 6.6, 3.3, -1.5, .16, .16, 6.4, 6); b.box(tr, 0, 6.3, -1.5, 13.2, .22, .22); b.box(tr, 0, 5.6, -1.5, 13.2, .22, .22);
     for (let i = -5; i <= 5; i++) { b.cyl(pm('can', '#15171b', {}), i * 1.2, 5.3, -1.5, .32, .36, .5, 10); b.box(emis('can' + (i & 3), ['#ff3d8a', '#46e6ff', '#b6ff3c', '#ffb347'][i & 3], 1.4), i * 1.2, 5.02, -1.5, .26, .04, .26); }
     // neon wall sign + posters
-    const sg = h.signPlane(scene, 'intSign', 'KESSELHAUS', '#ff3d8a', 6.4, 1.3, { fs: 78 }); sg.parent = root; sg.position.set(0, 4.6, z1 - .22);
+    const sg = h.signPlane(scene, 'intSign', DV.VENUES.kessel.name, '#ff3d8a', 6.4, 1.3, { fs: 78 }); sg.parent = root; sg.position.set(0, 4.6, z1 - .22);
     const post = (txt, hex, x) => { const p = h.signPlane(scene, 'poster' + txt, txt, hex, 2.0, 1.4, { fs: 40, w: 256, h: 180 }); p.parent = root; p.rotation.y = Math.PI / 2; p.position.set(x1 - .22, 3.9, -3 + (hex === '#46e6ff' ? 0 : 3.6)); return p; };
     post('LIVE', '#46e6ff', 0); post('DJ SET', '#b6ff3c', 0);
     const meshes = b.emit(root);

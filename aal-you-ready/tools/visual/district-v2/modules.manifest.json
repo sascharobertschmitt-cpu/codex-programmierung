@@ -2057,6 +2057,392 @@
     "s": 1.06,
     "w": 1.2
    }
+  },
+  {
+   "name": "Gen_Front_Fab3",
+   "gen": "facade",
+   "params": {
+    "W": 12.6,
+    "eave": 10.8,
+    "wall": "panel",
+    "piers": [
+     -6.0,
+     -2.1,
+     2.1,
+     6.0
+    ],
+    "pier_w": 0.6,
+    "belts": [
+     3.6,
+     7.2
+    ],
+    "openings": [
+     {
+      "cx": -4.05,
+      "ow": 3.0,
+      "y0": 0.7,
+      "spring": 3.05,
+      "interior": "amber",
+      "crowd": "club"
+     },
+     {
+      "cx": 4.05,
+      "ow": 3.0,
+      "y0": 0.7,
+      "spring": 3.05,
+      "interior": "warm"
+     },
+     {
+      "cx": -4.05,
+      "ow": 3.0,
+      "y0": 4.3,
+      "spring": 6.65,
+      "interior": "blue",
+      "crowd": "club"
+     },
+     {
+      "cx": 0.0,
+      "ow": 3.0,
+      "y0": 4.3,
+      "spring": 6.65,
+      "interior": "warm"
+     },
+     {
+      "cx": 4.05,
+      "ow": 3.0,
+      "y0": 4.3,
+      "spring": 6.65,
+      "interior": "amber",
+      "crowd": "club"
+     },
+     {
+      "cx": -4.05,
+      "ow": 3.0,
+      "y0": 7.9,
+      "spring": 10.25,
+      "interior": "warm"
+     },
+     {
+      "cx": 0.0,
+      "ow": 3.0,
+      "y0": 7.9,
+      "spring": 10.25,
+      "interior": "amber"
+     },
+     {
+      "cx": 4.05,
+      "ow": 3.0,
+      "y0": 7.9,
+      "spring": 10.25,
+      "interior": "blue"
+     },
+     {
+      "cx": 0,
+      "ow": 2.6,
+      "y0": 0.0,
+      "spring": 3.0,
+      "interior": "amber",
+      "door": 2.4,
+      "foyer": "foyer"
+     }
+    ],
+    "corbel": {
+     "courses": 2,
+     "h": 0.07,
+     "prot0": 0.11,
+     "step": 0.04,
+     "coping_w": 0.15
+    }
+   }
+  },
+  {
+   "name": "Gen_Side_Fab7",
+   "gen": "facade",
+   "params": {
+    "W": 7.0,
+    "eave": 10.8,
+    "wall": "panel",
+    "belts": [
+     3.6,
+     7.2
+    ],
+    "openings": [
+     {
+      "cx": -1.8,
+      "ow": 1.6,
+      "y0": 0.8,
+      "spring": 3.05,
+      "interior": "warm"
+     },
+     {
+      "cx": 1.8,
+      "ow": 1.6,
+      "y0": 0.8,
+      "spring": 3.05,
+      "interior": "amber"
+     },
+     {
+      "cx": -1.8,
+      "ow": 1.6,
+      "y0": 4.4,
+      "spring": 6.65,
+      "interior": "warm"
+     },
+     {
+      "cx": 1.8,
+      "ow": 1.6,
+      "y0": 4.4,
+      "spring": 6.65,
+      "interior": "amber"
+     },
+     {
+      "cx": -1.8,
+      "ow": 1.6,
+      "y0": 8.0,
+      "spring": 10.25,
+      "interior": "warm"
+     },
+     {
+      "cx": 1.8,
+      "ow": 1.6,
+      "y0": 8.0,
+      "spring": 10.25,
+      "interior": "amber"
+     }
+    ],
+    "corbel": {
+     "courses": 2,
+     "h": 0.07,
+     "prot0": 0.11,
+     "step": 0.04,
+     "coping_w": 0.15
+    }
+   }
+  },
+  {
+   "name": "Gen_Front_FabBar",
+   "gen": "facade",
+   "params": {
+    "W": 9.6,
+    "eave": 4.4,
+    "wall": "panel",
+    "piers": [
+     -4.5,
+     4.5
+    ],
+    "pier_w": 0.6,
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 2.2,
+      "y0": 0.0,
+      "spring": 2.9,
+      "interior": "amber",
+      "door": 2.0,
+      "foyer": "foyer"
+     },
+     {
+      "cx": -2.8,
+      "ow": 2.4,
+      "y0": 0.8,
+      "spring": 3.0,
+      "interior": "amber",
+      "crowd": "bar"
+     },
+     {
+      "cx": 2.8,
+      "ow": 2.4,
+      "y0": 0.8,
+      "spring": 3.0,
+      "interior": "amber",
+      "crowd": "bar"
+     }
+    ],
+    "corbel": {
+     "courses": 2,
+     "h": 0.07,
+     "prot0": 0.11,
+     "step": 0.04,
+     "coping_w": 0.15
+    }
+   }
+  },
+  {
+   "name": "Gen_Side_FabBar6",
+   "gen": "facade",
+   "params": {
+    "W": 6.4,
+    "eave": 4.4,
+    "wall": "panel",
+    "openings": [
+     {
+      "cx": -1.6,
+      "ow": 1.4,
+      "y0": 0.9,
+      "spring": 3.0,
+      "interior": "warm"
+     },
+     {
+      "cx": 1.6,
+      "ow": 1.4,
+      "y0": 0.9,
+      "spring": 3.0,
+      "interior": "amber"
+     }
+    ],
+    "corbel": {
+     "courses": 2,
+     "h": 0.07,
+     "prot0": 0.11,
+     "step": 0.04,
+     "coping_w": 0.15
+    }
+   }
+  },
+  {
+   "name": "Gen_Roof_Flat_Club",
+   "gen": "roof_flat",
+   "params": {
+    "W": 12.6,
+    "D": 7.0,
+    "eave": 10.8,
+    "wall": "panel",
+    "parapet": 0.5,
+    "lights": [
+     {
+      "x": -3.6,
+      "z": 4.6,
+      "a": 2.2,
+      "b": 1.3
+     },
+     {
+      "x": 3.8,
+      "z": 3.2,
+      "a": 2.2,
+      "b": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "name": "Gen_Roof_Flat_Bar",
+   "gen": "roof_flat",
+   "params": {
+    "W": 9.6,
+    "D": 6.4,
+    "eave": 4.4,
+    "wall": "panel",
+    "parapet": 0.35,
+    "lights": [
+     {
+      "x": -2.4,
+      "z": 2.4,
+      "a": 1.6,
+      "b": 1.2
+     },
+     {
+      "x": -2.4,
+      "z": 4.5,
+      "a": 1.6,
+      "b": 1.2
+     },
+     {
+      "x": 0.0,
+      "z": 2.4,
+      "a": 1.6,
+      "b": 1.2
+     },
+     {
+      "x": 0.0,
+      "z": 4.5,
+      "a": 1.6,
+      "b": 1.2
+     },
+     {
+      "x": 2.4,
+      "z": 2.4,
+      "a": 1.6,
+      "b": 1.2
+     },
+     {
+      "x": 2.4,
+      "z": 4.5,
+      "a": 1.6,
+      "b": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "name": "Gen_Canopy_FabClub",
+   "gen": "canopy",
+   "params": {
+    "W": 4.6,
+    "D": 2.0,
+    "y": 3.2,
+    "drop": 0.4,
+    "posts": [
+     -2.1,
+     2.1
+    ],
+    "bulbs": 12
+   }
+  },
+  {
+   "name": "Gen_Canopy_FabBar",
+   "gen": "canopy",
+   "params": {
+    "W": 3.4,
+    "D": 1.6,
+    "y": 2.8,
+    "drop": 0.35,
+    "posts": [
+     -1.5,
+     1.5
+    ],
+    "bulbs": 8
+   }
+  },
+  {
+   "name": "Gen_WaterTank",
+   "gen": "water_tank",
+   "params": {}
+  },
+  {
+   "name": "Gen_FireEscape_3",
+   "gen": "fire_escape",
+   "params": {
+    "floors": [
+     3.6,
+     7.2,
+     10.8
+    ]
+   }
+  },
+  {
+   "name": "Gen_AC",
+   "gen": "ac_unit",
+   "params": {}
+  },
+  {
+   "name": "Gen_PipeRun",
+   "gen": "pipe_run",
+   "params": {
+    "L": 4.0
+   }
+  },
+  {
+   "name": "Gen_PanelFence_2p4",
+   "gen": "panel_fence",
+   "params": {
+    "W": 2.4,
+    "H": 2.4
+   }
+  },
+  {
+   "name": "Gen_Rubble",
+   "gen": "rubble",
+   "params": {}
   }
  ]
 }

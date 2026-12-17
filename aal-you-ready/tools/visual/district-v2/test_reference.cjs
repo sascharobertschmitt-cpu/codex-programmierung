@@ -25,5 +25,26 @@ global.fetch = async u => { const f = asset(u.split('district-v3/')[1]); return 
   const names = out.club.concat(out.bar, out.plot).map(m => m.name); assert.ok(!names.some(n => /crate|pallet|barrel|stool/.test(n)), 'legacy primitive props present');
   // legacy builder still works for another lot (mechanics/other lots untouched)
   const S2 = DV._h.styleFor(kit, 'hall' in DV.VENUES ? 'lager' : 'lager'); const lg = DV.build.club(kit, 'lager', S2); assert.ok(lg.length > 0);
+
+  // ---- REAKTOR 23 (f04, venue key `fabrik`): second reference lot --------------------------------------------------------------------
+  for (const n of ['Gen_Front_Fab3', 'Gen_Side_Fab7', 'Gen_Front_FabBar', 'Gen_Side_FabBar6', 'Gen_Roof_Flat_Club', 'Gen_Roof_Flat_Bar', 'Gen_Canopy_FabClub', 'Gen_Canopy_FabBar', 'Gen_WaterTank', 'Gen_FireEscape_3', 'Gen_AC', 'Gen_PipeRun', 'Gen_PanelFence_2p4', 'Gen_Rubble']) assert.ok(kit.src[n], 'module missing in pack: ' + n);
+  assert.ok(DV.REF && DV.REF.fabrik, 'REF.fabrik must be registered'); assert.strictEqual(DV.VENUES.fabrik.name, 'REAKTOR 23');
+  const venueNames = { fruh: 'AFTERWERK', markt: 'ARKADE', fabrik: 'REAKTOR 23', hof: 'DEPOT', loft: 'ECHO', kessel: 'KESSEL', nacht: 'KATHODE', lager: 'HALLE 09' };
+  for (const k in venueNames) assert.strictEqual(DV.VENUES[k].name, venueNames[k], 'display name of ' + k);
+  const SF = DV._h.styleFor(kit, 'fabrik'), fo = {};
+  fo.plot = DV._h.buildPlot(kit, 'fabrik', SF, 11); fo.bar = DV.build.bar(kit, 'fabrik', SF); fo.club = DV.build.club(kit, 'fabrik', SF);
+  for (let l = 1; l <= 3; l++) fo['eq' + l] = DV.build.equip(kit, 'fabrik', SF, l);
+  rep.reaktor = {};
+  const W = DV.VENUES.fabrik.W, D = DV.VENUES.fabrik.D; // lot footprint: all panel (building/fence) geometry stays inside the 14 x 10 m lot
+  for (const k in fo) {
+    assert.ok(fo[k].length > 0, 'fabrik ' + k + ' empty'); const used = new Set(); fo[k].forEach(m => m.material && used.add(m.material.name));
+    rep.reaktor[k] = { meshes: fo[k].length, tris: Math.round(tri(fo[k])), materials: used.size };
+    for (const m of fo[k]) { if (!m.material || m.material.name !== 'GEN_Panel') continue; m.computeWorldMatrix(true); const bb = m.getBoundingInfo().boundingBox.maximumWorld, bn = m.getBoundingInfo().boundingBox.minimumWorld; assert.ok(bb.x < W / 2 + .3 && bn.x > -W / 2 - .3 && bb.z < D / 2 + .3 && bn.z > -D / 2 - .3, 'fabrik ' + k + ' panel geometry outside the lot footprint: ' + m.name + ' ' + [bn.x, bn.z, bb.x, bb.z].map(v => v.toFixed(1))); }
+  }
+  assert.ok(rep.reaktor.club.tris > rep.reaktor.bar.tris && rep.reaktor.bar.tris > rep.reaktor.plot.tris, 'REAKTOR 23: stages must grow plot < bar < club');
+  assert.ok(rep.reaktor.club.tris <= 60000, 'REAKTOR 23 club over the provisional 60k budget');
+  assert.ok(fo.club.some(m => m.material && m.material.name === 'GEN_Panel') && fo.bar.some(m => m.material && m.material.name === 'GEN_Panel'), 'club and bar use the panel material');
+  // the other reference lot keeps its own builder (Kesselhaus unchanged)
+  assert.ok(DV.REF.kessel && DV.REF.fabrik !== DV.REF.kessel);
   console.log(JSON.stringify(rep)); console.log('reference tests passed');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -34,7 +34,7 @@
     const hud = document.createElement('div'); hud.innerHTML = `
       <div class="brand"><b>AFTERHOURS</b><i>OWN THE NIGHT.</i></div><div id="players"></div>
       <div id="cams"><button class="btn" id="bQ">Qualität: ${app.tier}</button><button class="btn" id="bOver">Übersicht</button><button class="btn on" id="bFollow">Folgen</button><button class="btn" id="bClose">Nah</button><button class="btn" id="bIn">Innen</button><button class="btn" id="bAuto">Auto</button></div>
-      <div id="interior">KESSELHAUS · INNEN</div><div id="toast"></div><div id="dice"></div>
+      <div id="interior">KESSEL · INNEN</div><div id="toast"></div><div id="dice"></div>
       <div id="dock"><div id="card"></div><div class="row" id="act"></div></div>`; document.body.append(hud);
     const el = { players: $('#players'), card: $('#card'), act: $('#act'), dice: $('#dice'), toast: $('#toast') };
     const toast = t => { const d = document.createElement('div'); d.textContent = t; el.toast.append(d); setTimeout(() => d.remove(), 3300); };

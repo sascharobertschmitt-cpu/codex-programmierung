@@ -36,7 +36,7 @@
     /* ---- controls ---- */
     for (const p of ['A', 'B', 'C2']) mk(rowP, 'p' + p, p === 'A' ? 'A Basis' : p === 'B' ? 'B Mobil' : 'C2 Standard', () => { R.apply(p); refreshBtn(); });
     mk(rowV, 'vo', 'Übersicht', () => A.api && A.api.view('overview'));
-    mk(rowV, 'vk', 'Kesselhaus', () => A.api && A.api.view('close', 'f08'));
+    mk(rowV, 'vk', 'Kessel', () => A.api && A.api.view('close', 'f08'));
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     mk(rowV, 's1', 'Auflösung 1×', () => { A.engine.setHardwareScalingLevel(1); A.engine.resize(); refreshBtn(); });
     mk(rowV, 'sd', 'Nativ ×' + dpr.toFixed(1), () => { A.engine.setHardwareScalingLevel(1 / dpr); A.engine.resize(); refreshBtn(); });
