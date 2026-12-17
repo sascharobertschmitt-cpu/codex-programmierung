@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp -r labs dist/labs && cp -r assets dist/assets",
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "redirects": [{ "source": "/", "destination": "/labs/afterhours-mobile-test.html", "permanent": false }],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/labs/(.*)\\.(html|js)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}
