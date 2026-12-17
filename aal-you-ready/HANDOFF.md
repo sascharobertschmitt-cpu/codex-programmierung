@@ -158,3 +158,20 @@ Ausgangs-SHA `697a028`. Nur `play/labs/js/dv3-ref.js` (REF.fabrik) + Bilder/Doku
 - Tests (headless only): `test_club_rules.js` 8/8, `test_state.cjs`, `test_facade.py`, `test_reference.cjs` pass; `node --check` of `dv3-*.js`.
 - Risk: +17% active meshes in the all-clubs overview, `kit.bin` +3.4 MB raw (+0.45 MB gzip). Not measured on any device.
 - Master package received by owner (private, not committed): inventory against the implementation is the next step; no global changes (HUD, quarter, special fields, characters) without approval. Priority per package: playable game for 31.12 (freeze 28.12).
+
+## Merged from origin/claude/confident-keller-vhedpj (471ea70) — Abschnitte dieses Branches
+**Current assignment:** Batch A (offline gameplay vertical slice) is **implemented and locally tested on session branch `claude/confident-keller-vhedpj`** (see Batch A session log below); awaiting review. Next: Batch B (3D + minigame content) on top of the Batch A API; Batch C needs WP01 (backup + isolated test DB). ChatGPT/owner handles WP01 backup/isolation logistics. Do not wait for database approval to finish independent local features.
+
+## Session log — Batch A (Claude, 16 Dec 2026 session clock)
+- **Branch / start:** `claude/confident-keller-vhedpj`, from `feature/silvester-release` (`ab226b1`, then merged `787328b` AFTERHOURS branding). Pushed to origin on that branch only; **not merged** into release or main.
+- **Claimed files (all new, no overlap with production entry):** `aal-you-ready/play/js/{rng,board-rules,economy,characters,battle,minigame-adapter,game-state,bots}.js`, `aal-you-ready/play/labs/{takeover-lab.html,takeover-lab.js,BATCH_A_NOTES.md,SERVER_CONTRACT_DRAFT.md,SIMULATION_REPORT.md}`, `tools/{test_takeover.js,test_takeover_browser.mjs,simulate_takeover.js,test_all.sh}`. Existing files only changed by the branding merge. `play/index.html`, Classic, Supabase, Cloudflare untouched.
+- **Delivered:** 40-field board `ayt-40` (stable ids f00–f39); pure reducer with action ids, revisions, replay safety, forbidden client values, timeout path for every phase; plot→bar→club economy with fees, no debt (grace), equal turns, deterministic winner/tie-break; 8 synthetic avatars (300-point budget, raw vs normalized), levels 1–5 (+6/level, +8/stat cap), XP once per event; best-of-three duel engine with bounded magic/deficit; minigame adapter + original reaction game; hot-seat lab UI with bots, snapshot restore (explicit reset), keyboard/touch; server contract draft (not applied).
+- **Commands and actual results (this session):**
+  - `bash tools/test_all.sh` → club rules 8/8, `node tools/test_takeover.js` 38/38, browser `node tools/test_takeover_browser.mjs` 11/11.
+  - `node tools/simulate_takeover.js --games 400 --duels 10000 --md aal-you-ready/play/labs/SIMULATION_REPORT.md` → report committed.
+  - Bug found by tests and fixed: profile normalization produced 195 instead of 300 points for extreme raw values.
+- **Honest limits:** Equal-level duel win rates 45.8–55.4 % (target 45–55 %; 0.4 pt over for kuro/bruno), not proof of fairness. 8-player games saturate (≈98 % sites sold). Seat compensation is a measured heuristic (2-player seat 1 still 52–54 %). Browser test = headless Chromium software rendering only; no real iOS/Android, no WebGL (lab is 2D HTML). No two-client or network test (Batch C). 45–75 min target untested. All numbers provisional.
+- **Local vs staging vs production:** local only. No SQL, no migration, no room creation, no paid resources, no deployment.
+- **WP01 / blockers:** still open (owner/ChatGPT: backup, isolated test DB). Not needed for Batch A.
+- **Next action:** review the branch; then Batch B (3D board using ids f00–f39, more minigames through `TakeoverMinigame` contract) and Batch C once WP01 is done.
+- **Readiness:** Gate A reached locally (setup → winner, buy/build/pay/duel/level, restore state, tests). Release readiness NOT claimed.

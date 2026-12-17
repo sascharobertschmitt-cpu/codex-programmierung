@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AFTERHOURS – OWN THE NIGHT. (lokaler Test)</title>
+<style>
+  :root { --bg:#0b0713; --panel:#150e24; --line:#2c1f47; --text:#f2ecff; --dim:#a79bc4; --pink:#ff2e93; --cyan:#2ee6d6; --gold:#ffd23f; --bad:#ff5d6c; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { min-height:100vh; padding:env(safe-area-inset-top) 10px 24px; background:radial-gradient(1200px 600px at 80% -10%, #3a0f4d55, transparent), radial-gradient(900px 500px at -10% 110%, #0b3a4a55, transparent), var(--bg); }
+  h1, h2, h3 { margin:0; }
+  button { font:inherit; color:var(--text); background:#241838; border:1px solid var(--line); border-radius:10px; padding:10px 14px; min-height:44px; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--cyan); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid var(--cyan); outline-offset:2px; }
+  button.primary { background:linear-gradient(135deg, var(--pink), #b3166a); border-color:transparent; font-weight:700; }
+  button.ghost { background:transparent; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  select, input[type=text], input[type=number] { font:inherit; color:var(--text); background:#1b122e; border:1px solid var(--line); border-radius:8px; padding:8px; min-height:40px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  header.top { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; padding:14px 2px 8px; }
+  .logo { font-weight:900; letter-spacing:.14em; font-size:26px; color:#fff; text-shadow:0 0 14px var(--pink), 0 0 30px #ff2e9355; }
+  .claim { letter-spacing:.3em; font-size:12px; color:var(--cyan); font-weight:700; }
+  .badge { margin-left:auto; font-size:12px; border:1px solid var(--gold); color:var(--gold); border-radius:99px; padding:2px 10px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .hidden { display:none !important; }
+  /* Setup */
+  #setup { max-width:760px; margin:18px auto; }
+  #setup .hero { text-align:center; padding:28px 8px 18px; }
+  #setup .hero .logo { font-size:clamp(34px, 9vw, 64px); }
+  #setup .hero .claim { font-size:clamp(12px, 3vw, 18px); margin-top:6px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  .plist { display:grid; gap:8px; }
+  .prow { display:grid; grid-template-columns:34px 1fr 1fr auto; gap:8px; align-items:center; }
+  .prow img { width:34px; height:34px; border-radius:50%; }
+  label.chk { display:flex; gap:6px; align-items:center; font-size:13px; color:var(--dim); }
+  /* Spiel */
+  #game { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:12px; align-items:start; }
+  .boardwrap { position:relative; width:100%; max-width:760px; margin:0 auto; aspect-ratio:1; }
+  .board { display:grid; grid-template-columns:repeat(11,1fr); grid-template-rows:repeat(11,1fr); gap:2px; width:100%; height:100%; }
+  .cell { position:relative; background:#1a1130; border:1px solid var(--line); border-radius:6px; padding:2px; overflow:hidden; font-size:clamp(7px,1.5vw,11px); line-height:1.15; display:flex; flex-direction:column; justify-content:space-between; min-width:0; cursor:pointer; text-align:left; color:var(--text); min-height:0; }
+  .cell .nm { font-weight:600; overflow:hidden; text-overflow:ellipsis; }
+  .cell .meta { color:var(--dim); }
+  .cell .bar { position:absolute; left:0; top:0; right:0; height:4px; }
+  .cell .own { position:absolute; right:2px; bottom:2px; font-size:clamp(9px,1.8vw,14px); }
+  .cell.t-start { background:#3a0f2d; } .cell.t-minigame { background:#0f2f3a; } .cell.t-battle { background:#3a1520; } .cell.t-event { background:#25183f; } .cell.t-rest { background:#10301f; }
+  .cell.cur { box-shadow:0 0 0 2px var(--gold) inset; }
+  .tokens { position:absolute; left:2px; bottom:2px; display:flex; gap:1px; flex-wrap:wrap; max-width:80%; }
+  .tok { width:clamp(9px,1.9vw,16px); height:clamp(9px,1.9vw,16px); border-radius:50%; border:1px solid #000a; }
+  .center { position:absolute; left:calc(100% / 11 + 2px); top:calc(100% / 11 + 2px); width:calc(100% * 9 / 11 - 4px); height:calc(100% * 9 / 11 - 4px); background:#0f0a1d; border:1px solid var(--line); border-radius:12px; padding:10px; overflow:auto; display:flex; flex-direction:column; gap:8px; }
+  .center h2 { font-size:clamp(14px,2.4vw,20px); }
+  .acts { display:flex; flex-wrap:wrap; gap:6px; }
+  .acts button { flex:0 1 auto; font-size:clamp(11px,1.9vw,14px); padding:8px 10px; min-height:44px; }
+  .dice { display:flex; gap:8px; }
+  .die { width:44px; height:44px; border-radius:10px; background:#fff; color:#222; font-weight:800; font-size:24px; display:grid; place-items:center; }
+  #log { font-size:12px; color:var(--dim); overflow:auto; flex:1; min-height:60px; max-height:180px; }
+  #log div { padding:1px 0; } #log div:first-child { color:var(--text); }
+  /* Seitenleiste */
+  .side { display:grid; gap:8px; }
+  .pl { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 10px; }
+  .pl.cur { border-color:var(--gold); }
+  .pl summary { cursor:pointer; display:grid; grid-template-columns:30px 1fr auto; gap:8px; align-items:center; list-style:none; }
+  .pl summary img { width:30px; height:30px; border-radius:50%; }
+  .pl .num { font-variant-numeric:tabular-nums; text-align:right; }
+  .xpbar { height:5px; background:#2a1d44; border-radius:3px; overflow:hidden; margin-top:3px; } .xpbar i { display:block; height:100%; background:var(--cyan); }
+  .stat { display:grid; grid-template-columns:78px 1fr 54px 30px; gap:6px; align-items:center; font-size:12px; margin:3px 0; }
+  .stat .b { height:7px; background:#2a1d44; border-radius:4px; overflow:hidden; } .stat .b i { display:block; height:100%; background:var(--pink); }
+  .stat button { padding:0; min-height:28px; min-width:28px; }
+  .fx { font-size:12px; color:var(--dim); margin-top:4px; }
+  /* Overlay */
+  #overlay { position:fixed; inset:0; background:#000c; display:grid; place-items:center; z-index:10; padding:12px; }
+  #overlay .box { width:min(520px,100%); max-height:92vh; overflow:auto; background:var(--panel); border:1px solid var(--cyan); border-radius:16px; padding:16px; }
+  .arena { width:100%; min-height:200px; font-size:26px; font-weight:800; border-radius:14px; margin:10px 0; }
+  .arena.wait { background:#4a1a22; } .arena.go { background:#14754a; } .arena.idle { background:#2a1d44; }
+  .rnd { border-top:1px solid var(--line); padding:6px 0; font-size:13px; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .info { font-size:13px; color:var(--dim); }
+  @media (max-width:900px) { #game { grid-template-columns:1fr; } .boardwrap { aspect-ratio:auto; display:flex; flex-direction:column; } .board { aspect-ratio:1; height:auto; } .center { position:static; width:auto; height:auto; margin:0 0 8px; order:-1; } #log { max-height:140px; } }
+  @media (max-width:560px) { .prow { grid-template-columns:30px 1fr 1fr; } .prow .chk { grid-column:2 / 4; } .cell .meta { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="logo">AFTERHOURS</span><span class="claim">OWN THE NIGHT.</span>
+    <span class="badge" title="Rein lokal, keine Netzwerkverbindung, keine Produktionsdaten">LOKALER TEST</span>
+  </header>
+
+  <section id="setup" class="card">
+    <div class="hero"><div class="logo">AFTERHOURS</div><div class="claim">OWN THE NIGHT.</div></div>
+    <div id="resumeBox" class="row hidden">
+      <button class="primary" id="btnResume">Gespeichertes Spiel fortsetzen</button>
+      <span class="info" id="resumeInfo"></span>
+    </div>
+    <div class="row">
+      <label>Spieler <select id="selCount"></select></label>
+      <label>Spiellänge <select id="selPreset"><option value="short">kurz (10 Runden)</option><option value="standard" selected>normal (20 Runden)</option><option value="long">lang (30 Runden)</option></select></label>
+      <label>Seed <input type="text" id="inSeed" size="12"></label>
+    </div>
+    <div class="plist" id="plist"></div>
+    <div class="row">
+      <button class="primary" id="btnStart">Spiel starten</button>
+      <span class="info">Hot-Seat auf einem Gerät. „Auto“ lässt einen Bot den Platz spielen. Alle Avatare und Werte sind synthetische Testdaten.</span>
+    </div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="boardwrap"><div class="board" id="board"></div><div class="center" id="center"></div></div>
+    <aside class="side">
+      <div class="card">
+        <div class="row" style="margin:0"><strong id="roundInfo"></strong><span style="margin-left:auto" class="info" id="revInfo"></span></div>
+        <div class="row">
+          <button id="btnTimeout" title="Standardaktion für die aktuelle Phase (z. B. bei Zeitüberschreitung)">Zeit abgelaufen</button>
+          <button id="btnAuto" class="ghost">Auto-Spiel</button>
+          <button id="btnReset" class="ghost">Neues Spiel</button>
+        </div>
+      </div>
+      <div id="players"></div>
+    </aside>
+  </section>
+  <div class="sr-only" aria-live="polite" id="live"></div>
+</div>
+<div id="overlay" class="hidden" role="dialog" aria-modal="true"><div class="box" id="overlayBox"></div></div>
+
+<script src="../js/rng.js"></script>
+<script src="../js/board-rules.js"></script>
+<script src="../js/economy.js"></script>
+<script src="../js/characters.js"></script>
+<script src="../js/battle.js"></script>
+<script src="../js/minigame-adapter.js"></script>
+<script src="../js/game-state.js"></script>
+<script src="../js/bots.js"></script>
+<script src="takeover-lab.js"></script>
+</body>
+</html>
