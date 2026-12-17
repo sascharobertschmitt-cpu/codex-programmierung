@@ -106,8 +106,13 @@
         for (const [x, z, yw] of [[-6.9, FZ + .4, 20], [-6.95, FZ + 3.9, 200], [-6.8, FZ + 6.3, 70], [6.9, FZ + 1.4, 120], [-4.3, FZ - .55, 10], [4.4, FZ - .5, 90]]) b.put('Gen_Tuft_B', x, GY, z, yw);
       }
       // the queue
-      const q = [[-2.3, -4.9, 'Stand_A', 190], [-1.4, -4.5, 'Talk_D', 165], [-.5, -4.9, 'Stand_B', 185], [.5, -4.4, 'Talk_A', 170], [1.4, -4.9, 'Stand_D', 180], [2.3, -4.5, 'Talk_E', 195], [3.3, -5.0, 'Stand_C', 175], [-3.5, -4.4, 'Cheer_A', 160]];
-      b.put('Gen_Person_Lean_A', -4.7, GY, FZ - .34, 180); b.put('Gen_Person_Lean_B', 4.9, GY, FZ - .34, 180); // guests leaning on the wall
+      const q = [[-1.85, -4.0, 'Stand_A', 180], [-1.9, -4.95, 'Talk_D', 178], [-1.8, -5.9, 'Stand_B', 182], [-3.2, -4.6, 'Cheer_A', 165], [2.5, -4.7, 'Talk_A', 205], [3.3, -4.1, 'Talk_E', 160], [3.9, -5.1, 'Stand_C', 190]];
+      if (DV.FLAGS.on('door')) { // entrance: red runner between brass stanchions with velvet ropes, door staff, warm spill from the foyer (?off=door removes it)
+        b.put('Gen_Carpet_1p7x3p4', 0, GY + .005, FZ - .12, 0);
+        for (const x of [-1.05, 1.05]) { for (const z of [-3.9, -5.1, -6.3]) b.put('Gen_Stanchion', x, GY + .01, z, 0); for (const z of [-6.3, -5.1]) b.put('Gen_Rope_1p2', x, GY + .01, z, LE); }
+        b.put('Gen_Person_Door_A', 1.75, GY, -3.7, 15);
+        b.put('Gen_Pool_Floor', 0, GY + .03, FZ - 1.9, 0, { s: .75 });
+      }
       for (const [x, z, p, yaw] of q) b.put('Gen_Person_' + p, x, GY, z, yaw);
       lamp(b, -7.3, -5.4); lamp(b, 7.3, -5.4);
       bollards(b, [-6.3, -4.5, -2.7, 2.7, 4.5, 6.3], -8.7);

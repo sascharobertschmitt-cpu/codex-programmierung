@@ -510,7 +510,7 @@ def write_textures(out, size=512):
                     ('GEN_JacketA', [0.10, 0.11, 0.16]), ('GEN_JacketB', [0.36, 0.08, 0.08]), ('GEN_JacketC', [0.14, 0.22, 0.2]), ('GEN_JacketD', [0.55, 0.42, 0.22])):
         mats[nm] = {'base': col + [1.0], 'metal': 0.0, 'rough': 0.85, 'blend': False}
     mats['GEN_Folk'] = {'albedo': 'GEN_Folk.png', 'base': [1.0, 1.0, 1.0, 1.0], 'metal': 0.0, 'rough': 0.85, 'blend': False}
-    mats['GEN_Cloth'] = {'base': [0.30, 0.10, 0.10, 1.0], 'metal': 0.0, 'rough': 0.9, 'blend': False}
+    mats['GEN_Cloth'] = {'base': [0.20, 0.025, 0.04, 1.0], 'metal': 0.0, 'rough': 0.9, 'blend': False}
     return mats
 
 

@@ -510,6 +510,41 @@ def tree_pit(P):
     return M
 
 
+def carpet(P):
+    """entrance runner (dark red cloth with brass edge strips, 2.5 cm thick) lying on the ground: w across (x), l along z (starts at z=0, extends toward -z)"""
+    M = Mesh(UVS)
+    w, l = P.get('w', 1.7), P.get('l', 3.4)
+    C, B_ = 'GEN_Cloth', MAT['sign']
+    M.box(C, -w / 2, w / 2, 0.0, 0.025, -l, 0.0, 'ftkblr')
+    for sx in (-1, 1):
+        M.box(B_, sx * (w / 2 - 0.03) - 0.02, sx * (w / 2 - 0.03) + 0.02, 0.0, 0.03, -l, 0.0, 'tlr')
+    M.box(B_, -w / 2, w / 2, 0.0, 0.03, -0.04, 0.0, 'ft')
+    M.box(B_, -w / 2, w / 2, 0.0, 0.03, -l, -l + 0.04, 'ft')
+    return M
+
+
+def stanchion(P):
+    """brass queue post: weighted round base, slim post, ball top and a rope ring"""
+    M = Mesh(UVS)
+    B_ = MAT['sign']
+    h = P.get('h', 0.95)
+    lathe(M, B_, [(0.0, 0.0), (0.17, 0.0), (0.17, 0.025), (0.12, 0.05), (0.035, 0.07)], 14)
+    lathe(M, B_, [(0.03, 0.07), (0.03, h - 0.05)], 8)
+    lathe(M, B_, [(0.0, h - 0.07), (0.05, h - 0.05), (0.055, h - 0.01), (0.04, h + 0.03), (0.0, h + 0.05)], 10)
+    return M
+
+
+def rope(P):
+    """velvet rope with a gentle sag between two stanchions len apart along +x (post tops at x=0 and x=len)"""
+    M = Mesh(UVS)
+    L, y, sag = P.get('len', 1.2), P.get('y', 0.86), P.get('sag', 0.11)
+    n = 10
+    pts = [(L * i / n, y - sag * 4 * (i / n) * (1 - i / n), 0.0) for i in range(n + 1)]
+    for i in range(n):
+        rod(M, 'GEN_Cloth', pts[i], pts[i + 1], 0.018, 6)
+    return M
+
+
 GENS = {'person': person, 'roof_vent': roof_vent, 'puddle': puddle, 'canopy': canopy, 'chimney': chimney, 'lamp_street': lamp_street, 'lamp_wall': lamp_wall, 'fence_panel': fence_panel, 'gate_leaf': gate_leaf,
         'cable_drum': cable_drum, 'pipe_stack': pipe_stack, 'rebar_footing': rebar_footing, 'traffic_cone': traffic_cone, 'bistro_table': bistro_table,
-        'bistro_chair': bistro_chair, 'planter': planter, 'shrub': shrub, 'ivy': ivy, 'ground_tile': ground_tile, 'curb': curb, 'decal': decal, 'sign_frame': sign_frame, 'tree': tree, 'tuft': tuft, 'tree_pit': tree_pit}
+        'bistro_chair': bistro_chair, 'planter': planter, 'shrub': shrub, 'ivy': ivy, 'ground_tile': ground_tile, 'curb': curb, 'decal': decal, 'sign_frame': sign_frame, 'tree': tree, 'tuft': tuft, 'tree_pit': tree_pit, 'carpet': carpet, 'stanchion': stanchion, 'rope': rope}

@@ -2014,6 +2014,49 @@
     "n": 84,
     "blades": 10
    }
+  },
+  {
+   "name": "Gen_Carpet_1p7x3p4",
+   "gen": "carpet",
+   "params": {
+    "w": 1.7,
+    "l": 3.4
+   }
+  },
+  {
+   "name": "Gen_Stanchion",
+   "gen": "stanchion",
+   "params": {}
+  },
+  {
+   "name": "Gen_Rope_1p2",
+   "gen": "rope",
+   "params": {
+    "len": 1.2
+   }
+  },
+  {
+   "name": "Gen_Rope_1p6",
+   "gen": "rope",
+   "params": {
+    "len": 1.6
+   }
+  },
+  {
+   "name": "Gen_Person_Door_A",
+   "gen": "person",
+   "params": {
+    "pose": "cross",
+    "outfit": "jacket",
+    "top": "black",
+    "pants": "black",
+    "skin": "skin3",
+    "hair": "hair_black",
+    "hairstyle": "short",
+    "acc": "glasses",
+    "s": 1.06,
+    "w": 1.2
+   }
   }
  ]
 }
