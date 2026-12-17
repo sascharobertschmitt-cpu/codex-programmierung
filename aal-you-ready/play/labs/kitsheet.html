@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden}canvas{width:100%;height:100%}</style></head><body><canvas id="c"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs@7.54.3/babylon.js"></script><script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@7.54.3/babylonjs.loaders.min.js"></script><script src="js/dv3-kit.js"></script>
+<script>(async()=>{const B=BABYLON,e=new B.Engine(document.querySelector('#c'),true),s=new B.Scene(e);s.clearColor=new B.Color4(.3,.35,.45,1);
+const cam=new B.ArcRotateCamera('c',-Math.PI/2-0.5,1,40,new B.Vector3(0,3,0),s);cam.attachControl(e.getRenderingCanvas());
+new B.HemisphericLight('h',new B.Vector3(0,1,-.3),s);const d=new B.DirectionalLight('d',new B.Vector3(-.4,-1,.6),s);
+const k=new DV3.Kit(s,'assets/district-v3/kit/');const names=['Brick_Plain_3','Brick_Window_Square_Single','Metal_Window','Trim_Window','Door_1','DoorFrame_Trim','Brick_Corner_Plain','Roof_4x4','Cornice_Brick_Center','Stairs_Entrance_Concrete','Metal_FirstFloor_Window','Sidewalk_Straight_3m','Prop_ACUnit','Prop_Bollard','Entrance_Concrete_2x1'];
+await k.load(names);const b=k.build('sheet');names.forEach((n,i)=>b.put(n,(i%8)*4-14,0,Math.floor(i/8)*-8,0));
+const ms=b.emit();console.log(Object.keys(k.mats).join(','),b.tris);
+e.runRenderLoop(()=>s.render());window.TEST_RESULT={ok:true,mats:Object.keys(k.mats).length};})().catch(x=>{console.error(x);window.TEST_RESULT={ok:false,e:String(x)}})</script></body></html>

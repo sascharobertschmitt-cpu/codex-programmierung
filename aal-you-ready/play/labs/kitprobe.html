@@ -1,0 +1,9 @@
+<!doctype html><html><body><canvas id="c"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs@7.54.3/babylon.js"></script><script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@7.54.3/babylonjs.loaders.min.js"></script><script src="js/dv3-kit.js"></script>
+<script>(async()=>{const B=BABYLON,e=new B.Engine(document.querySelector('#c')),s=new B.Scene(e);const k=new DV3.Kit(s,'assets/district-v3/kit/');
+const names=['Roof_Slate_Center','Roof_Slate_Corner','Brick_Window_Square_Single','Brick_Corner_Plain'];await k.load(names);const out={};
+for(const n of names){let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const p of k.src[n]){const v=p.vd.positions;for(let i=0;i<v.length;i+=3)for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],v[i+a]);mx[a]=Math.max(mx[a],v[i+a]);}}
+ // at top y: z range of highest vertices
+ let topz=[1e9,-1e9];for(const p of k.src[n]){const v=p.vd.positions;for(let i=0;i<v.length;i+=3)if(v[i+1]>mx[1]-.05){topz[0]=Math.min(topz[0],v[i+2]);topz[1]=Math.max(topz[1],v[i+2]);}}
+ out[n]={min:mn.map(x=>+x.toFixed(2)),max:mx.map(x=>+x.toFixed(2)),topz};}
+window.TEST_RESULT=out;})()</script></body></html>

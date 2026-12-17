@@ -1,0 +1,88 @@
+/* AFTERHOURS District — world composition: ground, ring road, sidewalks, street furniture, 8 lots, 4 corner fields, 12 field tiles.
+ * Field order (counter-clockwise from the south-west corner). Field ids are stable visual ids f00..f11; they are NOT approved canonical board ids. */
+(function (G) {
+  'use strict';
+  const B = G.BABYLON, DV = G.DV3, h = DV._h, V = DV.VENUES, H = h.H;
+  const HX = 26, HZ = 16; // ring-road centre line (x east, z north)
+  const PATH = { sx: -21.5, ex: 30.5, sz: -11.5, nz: 20.5 }; // sidewalk loop the avatars walk on
+
+  // 12 fields. lots: yaw 0 = front looks south (-Z), 90 = front looks west (-X)
+  const FIELDS = [
+    { id: 'f00', kind: 'gate', label: 'Einlass', pos: [PATH.sx, PATH.sz] },
+    { id: 'f01', kind: 'lot', venue: 'fruh', pos: [-9, PATH.sz], lot: { c: -9, front: -10, yaw: 0 } },
+    { id: 'f02', kind: 'lot', venue: 'markt', pos: [9, PATH.sz], lot: { c: 9, front: -10, yaw: 0 } },
+    { id: 'f03', kind: 'duel', label: 'Duell', pos: [PATH.ex, PATH.sz] },
+    { id: 'f04', kind: 'lot', venue: 'fabrik', pos: [PATH.ex, -6], lot: { c: -6, front: 32, yaw: 90 } },
+    { id: 'f05', kind: 'lot', venue: 'hof', pos: [PATH.ex, 9], lot: { c: 9, front: 32, yaw: 90 } },
+    { id: 'f06', kind: 'event', label: 'Open Air', pos: [PATH.ex, PATH.nz] },
+    { id: 'f07', kind: 'lot', venue: 'loft', pos: [17, PATH.nz], lot: { c: 17, front: 22, yaw: 0 } },
+    { id: 'f08', kind: 'lot', venue: 'kessel', pos: [0, PATH.nz], lot: { c: 0, front: 22, yaw: 0 } },
+    { id: 'f09', kind: 'lot', venue: 'nacht', pos: [-17, PATH.nz], lot: { c: -17, front: 22, yaw: 0 } },
+    { id: 'f10', kind: 'arcade', label: 'Spielhalle', pos: [PATH.sx, PATH.nz] },
+    { id: 'f11', kind: 'lot', venue: 'lager', pos: [PATH.sx, 8], lot: { c: 8, front: -20, yaw: 90 } }
+  ];
+  const KIND_COLOR = { gate: '#c3ef79', duel: '#ff4d5e', event: '#ffb347', arcade: '#6fb7ff', lot: '#cfd6e2' };
+
+  function standardMat(sc, name, hex, o) { const m = new B.StandardMaterial(name, sc); m.diffuseColor = H(hex); m.specularColor = new B.Color3(.05, .05, .05); if (o && o.emissive) m.emissiveColor = H(o.emissive); if (o && o.alpha != null) m.alpha = o.alpha; return m; }
+
+  async function createWorld(scene, kit, shadow, opts) {
+    opts = opts || {};
+    const world = { fields: FIELDS, lots: {}, PATH, bounds: { x0: -34, x1: 46, z0: -24, z1: 38 }, nodes: {} };
+    const pm = h.pm.bind(null, kit), emis = h.emis.bind(null, kit);
+    const root = new B.TransformNode('world', scene); world.root = root;
+    // ---- diorama base ----
+    const bd = world.bounds, bw = bd.x1 - bd.x0, bdz = bd.z1 - bd.z0, cx = (bd.x0 + bd.x1) / 2, cz = (bd.z0 + bd.z1) / 2;
+    const base = B.MeshBuilder.CreateBox('base', { width: bw, depth: bdz, height: 3 }, scene); base.position.set(cx, -1.65, cz); base.parent = root;
+    const baseMat = new B.PBRMaterial('baseM', scene); baseMat.albedoColor = H('#1b1f27'); baseMat.metallic = 0; baseMat.roughness = .95; base.material = baseMat; base.receiveShadows = true;
+    const rim = B.MeshBuilder.CreateBox('rim', { width: bw + .6, depth: bdz + .6, height: .35 }, scene); rim.position.set(cx, -.34, cz); rim.parent = root; rim.material = standardMat(scene, 'rimM', '#2e3542'); rim.isPickable = false;
+
+    const mats = kit.mats, g = kit.build('ground', n => mats[n]);
+    // ---- land (one tinted, tiled concrete slab) ----
+    const landTex = mats.MI_Concrete.albedoTexture.clone(); landTex.uScale = landTex.vScale = 22; const landN = mats.MI_Concrete.bumpTexture && mats.MI_Concrete.bumpTexture.clone();
+    const land = new B.PBRMaterial('landM', scene); land.albedoTexture = landTex; land.albedoColor = new B.Color3(.62, .62, .7); land.metallic = 0; land.roughness = .9; if (landN) { landN.uScale = landN.vScale = 22; land.bumpTexture = landN; }
+    const lp = B.MeshBuilder.CreateGround('land', { width: bw, height: bdz }, scene); lp.position.set(cx, 0, cz); lp.parent = root; lp.material = land; lp.receiveShadows = true; lp.isPickable = false; world.land = lp;
+    const walk = mats.MI_Concrete.clone('walkM'); walk.albedoColor = new B.Color3(.95, .95, 1.0); const lane = 0.16;
+    // ---- ring road: 6 m asphalt tiles, closed rectangle; lane paint ----
+    for (let x = -26; x <= 26; x += 6) for (const z of [-HZ, HZ]) g.put('Street_Asphalt_6x6', x, lane, z, 0);
+    for (let k = 0; k < 6; k++) { const z = -10 + k * 4.0; for (const x of [-HX, HX]) g.put('Street_Asphalt_6x6', x, lane + k * .0006, z, 0); }
+    for (let x = -22; x <= 22; x += 6) for (const z of [-HZ, HZ]) g.put('Decal_BrokenLine_Straight', x, lane + .02, z, 0);
+    for (let z = -10; z <= 10; z += 6) for (const x of [-HX, HX]) g.put('Decal_BrokenLine_Straight', x, lane + .02, z, 90);
+    // ---- sidewalks: outer ring (|x|=30.5,|z|=20.5) and inner ring (|x|=21.5,|z|=11.5); corners = flat squares ----
+    const swm = { MI_Trim_MetalConcrete: walk }, put = (n, x, z, yaw) => g.put(n, x, .15, z, yaw, { mat: swm });
+    const ring = (hx, hz, outer) => {
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) put('Sidewalk_NoCurb_3m', sx * hx, sz * hz, 0);
+      for (let x = -hx + 3; x < hx - .1; x += 3) { put('Sidewalk_Straight_3m', x, -hz, outer ? 180 : 0); put('Sidewalk_Straight_3m', x, hz, outer ? 0 : 180); }
+      for (let z = -hz + 3; z < hz - .1; z += 3) { put('Sidewalk_Straight_3m', -hx, z, outer ? -90 : 90); put('Sidewalk_Straight_3m', hx, z, outer ? 90 : -90); }
+    };
+    ring(30.5, 20.5, true); ring(21.5, 11.5, false);
+    // crosswalks, manholes
+    g.put('Decal_Crosswalk', -HX + 3.2, lane + .03, -HZ + 2, 0); g.put('Decal_Crosswalk', HX - 3.2, lane + .03, HZ - 2, 0);
+    for (const [x, z] of [[-13, -16], [13, 16], [0, 16], [-26, 0], [26, 6]]) g.put('Prop_ManholeCover', x, lane + .02, z, 0);
+    world.groundMeshes = g.emit(root, { receive: true });
+
+    // ---- street furniture: lamp posts ----
+    const lampM = pm('lamp', '#23272f', { metal: .8, rough: .4 }), bulb = emis('lampBulb', '#ffcf8a', 1.4), furn = kit.build('furniture', n => mats[n]);
+    const lamps = []; const lamp = (x, z, yaw) => { furn.cyl(lampM, x, 2.6, z, .12, .16, 5.2, 8); const dx = Math.sin(yaw * Math.PI / 180) * .9, dz = Math.cos(yaw * Math.PI / 180) * .9; furn.box(lampM, x + dx / 2, 5.15, z + dz / 2, .1, .1, .9, yaw); furn.box(bulb, x + dx, 5.05, z + dz, .35, .12, .35); lamps.push([x + dx, z + dz]); };
+    for (let x = -26; x <= 28; x += 9) { lamp(x, -19.6, 180); lamp(x, 19.6, 0); }
+    for (let z = -14; z <= 16; z += 9) { lamp(-29.6, z, 90); lamp(29.6, z, 270); }
+    for (let x = -18; x <= 18; x += 9) lamp(x, -12.4, 0); for (let z = -8; z <= 8; z += 8) { lamp(-22.4, z, 90); lamp(22.4, z, 270); }
+    furn.box(pm('fwall', '#2a2f39', {}), 0, 0, 0, .01, .01, .01);
+    world.lampPositions = lamps; world.furniture = furn.emit(root);
+    { // warm light pools under the lamps (additive, instanced)
+      const t = new B.DynamicTexture('lampPool', { width: 128, height: 128 }, scene, true), c = t.getContext(), gr = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(.45, 'rgba(255,255,255,.25)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); t.update(); t.hasAlpha = true;
+      const m = new B.StandardMaterial('lampPoolM', scene); m.diffuseTexture = t; m.opacityTexture = t; m.emissiveColor = new B.Color3(1, .68, .34); m.disableLighting = true; m.alphaMode = B.Engine.ALPHA_ADD; m.alpha = .2; m.specularColor = new B.Color3(0, 0, 0); m.zOffset = -2;
+      const src = B.MeshBuilder.CreateGround('lpoolSrc', { width: 7, height: 7 }, scene); src.material = m; src.isPickable = false; src.parent = root; src.position.y = -50;
+      lamps.forEach((p, i) => { const ins = src.createInstance('lpool' + i); ins.parent = root; ins.position.set(p[0], .2, p[1]); ins.isPickable = false; });
+    }
+    // ---- central plaza dressing: chimney landmark + benches + planters ----
+    const dk = mats.MI_Trim_Dark, plz = kit.build('plaza', n => mats[n]);
+    plz.cyl(mats.MI_Trim_MetalConcrete, 14, 9, 8, 1.8, 2.8, 18, 18); plz.cyl(dk, 14, 18.4, 8, 2.1, 1.9, .5, 18); plz.cyl(emis('chimLight', '#ff2d2d', 2), 14, 19, 8, .3, .3, .3, 6);
+    plz.cyl(dk, 14, .4, 8, 5.2, 5.6, .8, 18);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; plz.put('Prop_Planter_Single', 14 + Math.cos(a) * 5.2, 0, 8 + Math.sin(a) * 5.2, 0); }
+    const bench = pm('bench', '#3d4452', { rough: .8 }); for (const [x, z, yaw] of [[6, 11, 0], [22, 11, 0], [6, 3.5, 0]]) { plz.box(bench, x, .45, z, 2.2, .1, .6, yaw); plz.box(bench, x, .75, z + .28, 2.2, .5, .08, yaw); }
+    world.plaza = plz.emit(root);
+    return world;
+  }
+  DV.FIELDS = FIELDS; DV.KIND_COLOR = KIND_COLOR; DV.createWorld = createWorld; DV.PATH = PATH;
+})(window);

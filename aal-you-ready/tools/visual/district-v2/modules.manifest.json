@@ -1,0 +1,1133 @@
+{
+ "repo": "tilakpatell/tilakverse-assets",
+ "commit": "85064399bbdacc0e8cc50807179490314bc4ff1c",
+ "license": "CC0 (Quaternius Downtown City MegaKit Standard; License_Standard.txt)",
+ "modules": [
+  "Brick_90Angle_L.gltf",
+  "Brick_90Angle_R.gltf",
+  "Brick_BottomTrim.gltf",
+  "Brick_Column_RedBricks.gltf",
+  "Brick_Column_Small.gltf",
+  "Brick_CornerColumn_Bottom.gltf",
+  "Brick_CornerColumn_Cap.gltf",
+  "Brick_CornerColumn_CapShort.gltf",
+  "Brick_CornerColumn_Center.gltf",
+  "Brick_CornerColumn_Center_Half.gltf",
+  "Brick_CornerColumn_Top.gltf",
+  "Brick_Corner_Plain.gltf",
+  "Brick_Inset.gltf",
+  "Brick_Inset_Window.gltf",
+  "Brick_Inset_Window_Curved.gltf",
+  "Brick_Ornament_Horizontal.gltf",
+  "Brick_Plain_1.gltf",
+  "Brick_Plain_3.gltf",
+  "Brick_Plain_3_noWear.gltf",
+  "Brick_Plain_4.gltf",
+  "Brick_RedWhite_DoubleWindow.gltf",
+  "Brick_TopTrim.gltf",
+  "Brick_TopTrim_Corner.gltf",
+  "Brick_Window_CurvedDouble.gltf",
+  "Brick_Window_Square_Single.gltf",
+  "Brick_Window_Trim.gltf",
+  "Brick_Window_Trim_Single.gltf",
+  "Building_Large_2.gltf",
+  "Building_Medium_2_001.gltf",
+  "Building_Small_1.gltf",
+  "Cornice_Brick_90Angle_L.gltf",
+  "Cornice_Brick_90Angle_R.gltf",
+  "Cornice_Brick_Center.gltf",
+  "Cornice_Brick_L.gltf",
+  "Cornice_Brick_R.gltf",
+  "Cornice_Metal_90Angle_L.gltf",
+  "Cornice_Metal_90Angle_R.gltf",
+  "Cornice_Metal_Center.gltf",
+  "Cornice_Metal_L.gltf",
+  "Cornice_Metal_R.gltf",
+  "Cornice_Trim_90Angle_L.gltf",
+  "Cornice_Trim_90Angle_R.gltf",
+  "Cornice_Trim_Center.gltf",
+  "Cornice_Trim_L.gltf",
+  "Cornice_Trim_R.gltf",
+  "Decal_BrokenLine_Straight.gltf",
+  "Decal_Crosswalk.gltf",
+  "Decal_Crosswalk_Wide.gltf",
+  "Decal_DoubleYellow_Straight.gltf",
+  "DoorFrame_Metal_Single.gltf",
+  "DoorFrame_Trim.gltf",
+  "DoorFrame_Wooden.gltf",
+  "Door_1.gltf",
+  "Door_2.gltf",
+  "Door_3.gltf",
+  "Entrance_Concrete_2x1.gltf",
+  "Entrance_Concrete_2x2.gltf",
+  "Floor_2x2.gltf",
+  "Floor_4x4.gltf",
+  "Metal_Column_Bottom.gltf",
+  "Metal_Column_Center.gltf",
+  "Metal_Column_Top.gltf",
+  "Metal_FirstFloor_Wall.gltf",
+  "Metal_FirstFloor_Wall_1.gltf",
+  "Metal_FirstFloor_Window.gltf",
+  "Metal_FullWindow.gltf",
+  "Metal_Plain_1.gltf",
+  "Metal_Plain_3.gltf",
+  "Metal_Window.gltf",
+  "Metal_Window_Half.gltf",
+  "Prop_ACUnit.gltf",
+  "Prop_Bollard.gltf",
+  "Prop_Drain.gltf",
+  "Prop_ManholeCover.gltf",
+  "Prop_Planter_Single.gltf",
+  "Roof_2x2.gltf",
+  "Roof_4x4.gltf",
+  "Roof_SlateCornice_Center.gltf",
+  "Roof_SlateCornice_Corner.gltf",
+  "Roof_SlateCornice_InnerCorner.gltf",
+  "Roof_SlateCornice_Window_1.gltf",
+  "Roof_Slate_Center.gltf",
+  "Roof_Slate_Corner.gltf",
+  "Roof_Slate_InnerCorner.gltf",
+  "Roof_Slate_Window_1.gltf",
+  "Sidewalk_Corner_Flat_3m.gltf",
+  "Sidewalk_Corner_Flat_3m_Stripe.gltf",
+  "Sidewalk_Corner_Round_3m.gltf",
+  "Sidewalk_Corner_Round_3m_Stripe.gltf",
+  "Sidewalk_NoCurb_3m.gltf",
+  "Sidewalk_Planter.gltf",
+  "Sidewalk_Straight_3m.gltf",
+  "Sidewalk_Straight_3m_Stripe.gltf",
+  "Stairs_Entrance_Concrete.gltf",
+  "Stairs_Rails_Metal.gltf",
+  "Stairs_Rails_Metal_Straight_1.gltf",
+  "Stairs_Rails_Metal_Straight_2.gltf",
+  "Street_2Lane.gltf",
+  "Street_2Lane_noSidewalk.gltf",
+  "Street_Asphalt_6x6.gltf",
+  "Street_Asphalt_9x9.gltf",
+  "Trim_90Angle_TopCover.gltf",
+  "Trim_Column_Bottom.gltf",
+  "Trim_Column_Center.gltf",
+  "Trim_Column_Top.gltf",
+  "Trim_Corner.gltf",
+  "Trim_FirstFloor_Wall.gltf",
+  "Trim_FirstFloor_Window_001.gltf",
+  "Trim_FirstFloor_Window_Columns.gltf",
+  "Trim_Plain_3.gltf",
+  "Trim_Wall_Guard.gltf",
+  "Trim_Window.gltf"
+ ],
+ "source_files": [
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_90Angle_L.gltf",
+   "sha": "67a2c500d1b5ce4fbdc2bc422f519be28f745102"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_90Angle_L.bin",
+   "sha": "07e74cd72dea8d136ea63b5747a1c6a3e99b6445"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_90Angle_R.gltf",
+   "sha": "ab6e48e33bdba03a557debb01a27051266815933"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_90Angle_R.bin",
+   "sha": "1414c45e10bc4951275133222cf7fe0d239f88d6"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_BottomTrim.gltf",
+   "sha": "6aa55e442d1bd34f5ed7dcbaa4b69252942adfa5"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_BottomTrim.bin",
+   "sha": "3bedbf959342acd095585b27a9e85a35d599db74"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Column_RedBricks.gltf",
+   "sha": "378f9484bd2a18ce2f35a94f28e84c629a645045"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Column_RedBricks.bin",
+   "sha": "c4f0eef8d93a4b510130670e1c254e92c18b02dd"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Column_Small.gltf",
+   "sha": "2c149ae714d706375e561b7bfe680b979bd7851a"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Column_Small.bin",
+   "sha": "8e6d7a3bdad0309855e4ab6aa85485300f7d6b3b"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Bottom.gltf",
+   "sha": "1dcc249a293b4e45c4d63517f174b70bdbec65cf"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Bottom.bin",
+   "sha": "af0afe3724ff0246432c612dceb4f4bd9c54f0ff"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Cap.gltf",
+   "sha": "8fa2100f4ba28ee9d29e637b9a6c2acf72ee88db"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Cap.bin",
+   "sha": "8edec8ff0e0fa4eb7ee992ffae3c0c6723fb0cee"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_CapShort.gltf",
+   "sha": "350f126a696380f9d78576bad8fbfcea400c5b3a"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_CapShort.bin",
+   "sha": "9df1711d704430b946227159ba267fd0209c7ab7"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Center.gltf",
+   "sha": "55afa695bb40d747b3a525514101a936099aa340"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Center.bin",
+   "sha": "aa5bcd8c78aaf5c1c32abb45d9efd01ad7ed204c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Center_Half.gltf",
+   "sha": "c07881149c58646ca7c73ee51cca40977fde3f16"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Center_Half.bin",
+   "sha": "218d43637a68e66436d4c8eb68a129dfc1747806"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Top.gltf",
+   "sha": "8acee3d1e14cb247e427a9350a2e16212e91c873"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_CornerColumn_Top.bin",
+   "sha": "19d5eeec7392d0442098ab8fd131cc6dc3dab9f0"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Corner_Plain.gltf",
+   "sha": "00d77f0c8161b46d1d0eef9d3f71da10db84349d"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Corner_Plain.bin",
+   "sha": "7a5313c84d81a70c111f8fe1da1d89bea82de803"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Inset.gltf",
+   "sha": "5ea28ec95593cecc0688b1aa9111ab0f8484b3be"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Inset.bin",
+   "sha": "1b7f08d16cf431affca7beea4a818726df68f4b9"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Inset_Window.gltf",
+   "sha": "8aa0aa887db311169dc153b3728235371b316931"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Inset_Window.bin",
+   "sha": "70e7793360552ce8cf0f4edbafa52667aada9dee"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Inset_Window_Curved.gltf",
+   "sha": "f9b625aadf18be12a819f80a5237d8b031cc8f4c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Inset_Window_Curved.bin",
+   "sha": "5a2f0ff5e1c1b6bb94e82e1a5e5f605791322a86"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Ornament_Horizontal.gltf",
+   "sha": "f4ce76d8d183624dac2529713b77cc21a7c9b5ff"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Ornament_Horizontal.bin",
+   "sha": "171f42a1a2485dc7e994132d49052ab583fc7ded"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Plain_1.gltf",
+   "sha": "1f9d5662d605251d1b000f9b8edfb1ff6ec6c87d"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Plain_1.bin",
+   "sha": "e48f159809e28b19105a2a3cf63502daec31d29d"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Plain_3.gltf",
+   "sha": "fa06b8f3977495d8faa027d173307d0efdd2d96e"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Plain_3.bin",
+   "sha": "1ee0258f11c1233eb9c7b08949029466f4784d70"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Plain_3_noWear.gltf",
+   "sha": "c682cc92d8cfbba7b7f0bc6cd4552207da94b09a"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Plain_3_noWear.bin",
+   "sha": "c324833054140e9de94f61d1f13593c23b19c71f"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Plain_4.gltf",
+   "sha": "a8cf7d330f63ff9c1bef76b955a3b389a31ab4c9"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Plain_4.bin",
+   "sha": "135834c6302e1d14661a48251c83f04d726580dc"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_RedWhite_DoubleWindow.gltf",
+   "sha": "ee2f8fba9b09a662d8b8fe3eddf0a367bd1cedf9"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_RedWhite_DoubleWindow.bin",
+   "sha": "3b2139ccd0e0fc43deb06e7f9ce871d1ea5d8680"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_TopTrim.gltf",
+   "sha": "ac5df52f452d375942ef98fb0401ac0b387457ee"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_TopTrim.bin",
+   "sha": "8c1392e739af126e5d985497cae4098d3cf7d39b"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_TopTrim_Corner.gltf",
+   "sha": "90a786ce41ddf10bb05ef65d75847aa5e89fce54"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_TopTrim_Corner.bin",
+   "sha": "8b56775ba4764aa911b49d6317620a6685435752"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Window_CurvedDouble.gltf",
+   "sha": "69658968f65a02721c165376af096cb6cb66d48a"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Window_CurvedDouble.bin",
+   "sha": "8da24ab1c805327e7c63497e09de65c26b9b2276"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Window_Square_Single.gltf",
+   "sha": "b9852e164b02795515dfda47424eb3aad1053e03"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Window_Square_Single.bin",
+   "sha": "f26fd640f96dff1ea82ef14067e1ab839e4ea0db"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Window_Trim.gltf",
+   "sha": "17f9bd845f20adabea15ead37a348e95ce1393e2"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Window_Trim.bin",
+   "sha": "303e410c29d449e36de308d2fb864b45f66de704"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Window_Trim_Single.gltf",
+   "sha": "c9326de968e393a420a73dbed2c12adb80e6f8a0"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Brick_Window_Trim_Single.bin",
+   "sha": "6de9c3d486e017cc3a11870d104634a92aba1dd5"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Large_2.gltf",
+   "sha": "ff04cd5b6c1afecbde2cc7b0e54d6132f50962cc"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Large_2.bin",
+   "sha": "59b7d5a55257302a437e6376d49594b10928d292"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Medium_2_001.gltf",
+   "sha": "392268fe925825bd876bff7904d11ed81dfc671e"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Medium_2_001.bin",
+   "sha": "28cb721ec67dfc01f4a32f92b740fb01e7ecdde5"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Small_1.gltf",
+   "sha": "37eaa76383487c3ea11ac52d38c24242b917d0c7"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Building_Small_1.bin",
+   "sha": "c91185b4907e9e8df46beb792ac857488ffdde73"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_90Angle_L.gltf",
+   "sha": "0fae3ab7733a1a24c9c8ce085263628d4a5da0d3"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_90Angle_L.bin",
+   "sha": "b95be70eb62fe3ff24d36bc2e20a9acb6f135b80"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_90Angle_R.gltf",
+   "sha": "14c295ceb61e4a10779fabdaf6f12178f0635497"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_90Angle_R.bin",
+   "sha": "096e770573ba0d0742e309e6d4e7eb11086ea619"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_Center.gltf",
+   "sha": "71f74d3f8f0d4f85f5cbcf9e6f7f5cb50b4217c8"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_Center.bin",
+   "sha": "b263d7973849add102d1d203dcba3a3d20ef431b"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_L.gltf",
+   "sha": "8db0c0220c082527989ce440449d1749cac4409e"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_L.bin",
+   "sha": "64aee9d1c5b4230b84587e63b3a87f8bd7418b9d"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_R.gltf",
+   "sha": "b733abddc771582128dfcf3ee25a40f9ff2254ce"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Brick_R.bin",
+   "sha": "7a66503b68f5b3a27c050713471c9e2834381d63"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_90Angle_L.gltf",
+   "sha": "54025261689a6517d79354821e95fd6810f626a4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_90Angle_L.bin",
+   "sha": "6df0248855ab8b30017f5b664d04d65e7eacb318"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_90Angle_R.gltf",
+   "sha": "80c6670979ae0633d74efa2e624e7cd87af5b295"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_90Angle_R.bin",
+   "sha": "3b8a87720eb2f15eb0f0c155d69b3f15c2a57c31"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_Center.gltf",
+   "sha": "b3581cc0c62f92d7a577a64006d3f7e9f14d0b52"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_Center.bin",
+   "sha": "74199f6e704cdcf51a1326d123268e318f7b1926"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_L.gltf",
+   "sha": "824023cc0c01cb4b5c2345f9b0f54e76195473d6"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_L.bin",
+   "sha": "cf3876df397bb891fcc837f7160fbb9a0e3abeb4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_R.gltf",
+   "sha": "d8b5214e79a7f1dc3ab240d7d0da114ecb722417"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Metal_R.bin",
+   "sha": "ad4655bee14d3d6c0ad344ac95c264d4e2c29373"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_90Angle_L.gltf",
+   "sha": "aeb2450cdf6f6b22b3c1cf9de73b6218273f03e9"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_90Angle_L.bin",
+   "sha": "bdd88e49373f73ca73933ed3f65b4003f0dc7be4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_90Angle_R.gltf",
+   "sha": "071b10a4defc7f92ba2d91d264a050ea08f7591b"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_90Angle_R.bin",
+   "sha": "a9b12067b4b3586f55218bf4af05f14db6896227"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_Center.gltf",
+   "sha": "fb29625ad4abea287361560df2bdf8b1458c6e58"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_Center.bin",
+   "sha": "5b4216a2c7a04272e6f4a33e2cf786cfa4d8b93a"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_L.gltf",
+   "sha": "81583c9fdc662b7f6abc5a4dd48607b8144babd8"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_L.bin",
+   "sha": "6e76404b8c4e3930fdbedcf3251e6620842555ec"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_R.gltf",
+   "sha": "2f8a6890e47289451e07ccd4f1bdabf0afd4a406"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Cornice_Trim_R.bin",
+   "sha": "f925b159dbb746ab8afda09979ecbcd9c154dff4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Decal_BrokenLine_Straight.gltf",
+   "sha": "2a9237cef69e5f6665ce6b5eb7e8d3c0ea091613"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Decal_BrokenLine_Straight.bin",
+   "sha": "25e8a2a7ef9d7b05d041c134e8961abc805fa167"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Decal_Crosswalk.gltf",
+   "sha": "aa86d1e155b3d14b1ae24f6b0005d9301c0e72a3"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Decal_Crosswalk.bin",
+   "sha": "5e218674868a531a3ac332ba2a5bcfa46acea82c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Decal_Crosswalk_Wide.gltf",
+   "sha": "1ae8271a0af4da8469659e8ffffd5877b7eca2e7"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Decal_Crosswalk_Wide.bin",
+   "sha": "4b8803cdb0e658053ca56561b9904b6bae2ea096"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Decal_DoubleYellow_Straight.gltf",
+   "sha": "601d2c3a752e894b72f03336f403d4d453a14c39"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Decal_DoubleYellow_Straight.bin",
+   "sha": "d66ae029e06a739410c4af8813da0bcccfd10eb6"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/DoorFrame_Metal_Single.gltf",
+   "sha": "dd63af1e12a73f45bcbfce2e4afa78e8fab712ec"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/DoorFrame_Metal_Single.bin",
+   "sha": "5444cd227a7190152bc0d46cb24c6f21b8b1ba1f"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/DoorFrame_Trim.gltf",
+   "sha": "e45bfdcd71c3cdcefc9ee2fef37f229c839d9c17"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/DoorFrame_Trim.bin",
+   "sha": "7e4205bf952e2c2398a06485ef5bbac378e822fb"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/DoorFrame_Wooden.gltf",
+   "sha": "311adfa0aad862b3196177632404d6a558204385"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/DoorFrame_Wooden.bin",
+   "sha": "0918b98f2d005c66cb43a6a8fac4d314f540755c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Door_1.gltf",
+   "sha": "7d536bf0ba90635e4122fd9284b97869e50bb001"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Door_1.bin",
+   "sha": "6fce9ef579dea0d0106f6915bc1ceee005d0b5e5"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Door_2.gltf",
+   "sha": "c704caa62552b2be1303ebea4359c1a356ff51ed"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Door_2.bin",
+   "sha": "ccd95c4f698af45dc904accd8ea6cc2dc18fa637"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Door_3.gltf",
+   "sha": "3c613bb45d28b4823bf0c0e03229c1f77bae45f4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Door_3.bin",
+   "sha": "4ef1246a3c939630a7c7a288d560ab2f5c9fad17"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Entrance_Concrete_2x1.gltf",
+   "sha": "5078a8c593e2960a2235dee47944fb0b83fe2b25"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Entrance_Concrete_2x1.bin",
+   "sha": "882a8b2c10cc3d0138f42310b36754d9c92925ae"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Entrance_Concrete_2x2.gltf",
+   "sha": "05b3620f25834b7f91b7d6977a8d90f965dda862"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Entrance_Concrete_2x2.bin",
+   "sha": "ebf3e82a241bb37256b73df577a3ac53a91495e8"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Floor_2x2.gltf",
+   "sha": "07449e369e5c28ac1ac43b8ef74ec9bb95aafb29"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Floor_2x2.bin",
+   "sha": "92d55a1689a70c3a7f5b9244acadd3e5b26d8613"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Floor_4x4.gltf",
+   "sha": "cfce9ab5ce3c7f15c50f0d23b249c77f1d64ea29"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Floor_4x4.bin",
+   "sha": "db4a813a8c1f3378fd97d5f2cb76dfb12e8529ac"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Column_Bottom.gltf",
+   "sha": "c89a321476abec98b39c30705142d3e8e06d40e8"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Column_Bottom.bin",
+   "sha": "fd07bd17161332ac34a06538ace4462bb47258ce"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Column_Center.gltf",
+   "sha": "eec58b229f10a2a9546ac1e33e84ce82aa207f61"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Column_Center.bin",
+   "sha": "b5fe190870071b1691fc6bc311e5c7b63c0bf562"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Column_Top.gltf",
+   "sha": "9dddea14047c633962b690648c6f2d4512b5caa1"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Column_Top.bin",
+   "sha": "7ef52891313b54acf57ea2ef579ba73b3282df9a"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_FirstFloor_Wall.gltf",
+   "sha": "c996cf37fb39ee7a633b285b10eafd779a9f80cf"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_FirstFloor_Wall.bin",
+   "sha": "c7c2aa0a356b757da31975b8641dfad1e6cd3a70"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_FirstFloor_Wall_1.gltf",
+   "sha": "7a241374fad0d40cca7818c3668cfda9eef7ff51"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_FirstFloor_Wall_1.bin",
+   "sha": "a14ea3daa0f70f368976fc57a439c781f275a126"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_FirstFloor_Window.gltf",
+   "sha": "e045da5ec274ced3729c955d79886bf7439e9d1c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_FirstFloor_Window.bin",
+   "sha": "8dfcfe3bf8ba3e744697cbf1b6b24a07a41579c9"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_FullWindow.gltf",
+   "sha": "29bb961f47aa840697c9be4961b66c22889cc5a1"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_FullWindow.bin",
+   "sha": "9ad10d997cca459528f434cbbcdeac8a6c66682b"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Plain_1.gltf",
+   "sha": "8b22173123dac776fdc1c933e414b77a20a19809"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Plain_1.bin",
+   "sha": "7a702128b5078b4c35ec39438bba6ead43952a86"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Plain_3.gltf",
+   "sha": "23635dbc3adf02a1c74db0f719c012d238933f0a"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Plain_3.bin",
+   "sha": "038be95d684229aaaf815bf40261d838df0f97a7"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Window.gltf",
+   "sha": "60e7860fc752d4c7640e22be501d7d7273616e04"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Window.bin",
+   "sha": "e90e5c848ca8623f6d91fa3073643ddf13a1bfbe"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Window_Half.gltf",
+   "sha": "1ba3d559b7ed14c2aa3f7a4a5aa5c0f147550b0b"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Metal_Window_Half.bin",
+   "sha": "a26d3464091ef4c6ec00f68b4df647dc7095716d"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_ACUnit.gltf",
+   "sha": "2ccc01eb1a70dbde3d8583e75a37ceaae8006ac5"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_ACUnit.bin",
+   "sha": "ad4456de130dcb67b6697016807d6c6ccd65cd12"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_Bollard.gltf",
+   "sha": "03fc7c88d7791dca3610c47ab6040537b061530a"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_Bollard.bin",
+   "sha": "2495b3c64da0f09a0b4e93f5ac8e1920b0c0a6f6"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_Drain.gltf",
+   "sha": "8b58858a722c5b0af8ae6024bfbf6ca3379d508d"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_Drain.bin",
+   "sha": "fac8ab57def9bb671654c82f59bfb2a631e42d3e"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_ManholeCover.gltf",
+   "sha": "3d12c63ab4afbc0cdce2464d4f224e30af116f42"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_ManholeCover.bin",
+   "sha": "0c6bc813a13398dc518232baf2de12ae7fd63929"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_Planter_Single.gltf",
+   "sha": "bb28f54f2f2c46c0b5524dc9bab4b5b6dd749d3f"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Prop_Planter_Single.bin",
+   "sha": "c0529f3d847ec09592b69e65e08762a09b626076"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_2x2.gltf",
+   "sha": "49cb9d7616bd95c57b41ca29ee7014c53a8e2f90"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_2x2.bin",
+   "sha": "c5355a1c755796d01bcdc30c230302a91caf4f13"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_4x4.gltf",
+   "sha": "04bc10b2f53bb0ce0a07854a158fa13cd537b196"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_4x4.bin",
+   "sha": "c082c56bd78a5e66cb580aa66d1ff2f20ff8b1c7"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_SlateCornice_Center.gltf",
+   "sha": "a2b5aa3d31f1d3087df4d81f5f905108fcea03a6"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_SlateCornice_Center.bin",
+   "sha": "be5f7a117d8be8d31de686554e4206936e071c6c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_SlateCornice_Corner.gltf",
+   "sha": "5b3d560539d20020e0ffb7b7974752d9aecd67dc"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_SlateCornice_Corner.bin",
+   "sha": "a871c7cf7d8f5bdf51b7afbaec3ef30274a0b246"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_SlateCornice_InnerCorner.gltf",
+   "sha": "a7ec7dcfda7f91cfaca9a0fdd4a57d3d17949691"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_SlateCornice_InnerCorner.bin",
+   "sha": "bb9c1571d82bd9742c38ed0f835a544d56b983f4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_SlateCornice_Window_1.gltf",
+   "sha": "763fe7d350fbf19001859b395c6019c9e1b39d7b"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_SlateCornice_Window_1.bin",
+   "sha": "67ba4da2e3d0e128d2e5c22745e12ac47ff39f5c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_Slate_Center.gltf",
+   "sha": "77dabc7a5aba4665f9e3f9651cd1362bfb38d1e4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_Slate_Center.bin",
+   "sha": "8d1c39cfdaebd6ab68c6d5e691c6c69886b28cbf"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_Slate_Corner.gltf",
+   "sha": "11d5c3af9daecefff46f92d3551f37033cbc7dc8"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_Slate_Corner.bin",
+   "sha": "a732afc5d89af7e56d2458f1d9be314d2382a946"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_Slate_InnerCorner.gltf",
+   "sha": "4db04800463f0bf9ad35c8ca753924bd53d671eb"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_Slate_InnerCorner.bin",
+   "sha": "afea93e8068de46727418b0668f431ae7d72012c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_Slate_Window_1.gltf",
+   "sha": "5102c39d1ccc1ac1b8e8698abbfef54fff640337"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Roof_Slate_Window_1.bin",
+   "sha": "8908c6650edc561642ee51cd499612715cdcd635"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Corner_Flat_3m.gltf",
+   "sha": "026148a57c8be492993163778a0394258ff7f85d"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Corner_Flat_3m.bin",
+   "sha": "939931325e9eea8e8787bc9c5eccc30334448820"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Corner_Flat_3m_Stripe.gltf",
+   "sha": "88f0f88aacf62f9cf3d4255759631e9ababd14a1"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Corner_Flat_3m_Stripe.bin",
+   "sha": "677560766e47d21482d42da8a3bf50e710252401"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Corner_Round_3m.gltf",
+   "sha": "3dd5ff322e2c3820ea856f207aab731f3d184d95"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Corner_Round_3m.bin",
+   "sha": "d52d17d4df76b5bf9ad7409e8b5076751c7685e5"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Corner_Round_3m_Stripe.gltf",
+   "sha": "74e3cc602d0596b5a404de9ed7e62b07683251ad"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Corner_Round_3m_Stripe.bin",
+   "sha": "45946e54a2f8b895078a47596d1b83d7c6661891"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_NoCurb_3m.gltf",
+   "sha": "287d4432922a54e4f103bf48a4ca10fb9a70d161"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_NoCurb_3m.bin",
+   "sha": "65f4a4a9fd61963fe087e52a75a71bc9bf93ec25"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Planter.gltf",
+   "sha": "c87a8455061f1db03a59fe668e59f8470fcb866f"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Planter.bin",
+   "sha": "114150a7385fd45f57b9ea6e6b7fb5c03efd5003"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Straight_3m.gltf",
+   "sha": "e69c4e095e0374041c753fac9541bd217c711cb8"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Straight_3m.bin",
+   "sha": "b8d3390004bc06ff857652f64184b63bfbe62f45"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Straight_3m_Stripe.gltf",
+   "sha": "d5e28502baba70c94c4112dc4f7a21455e57e445"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Sidewalk_Straight_3m_Stripe.bin",
+   "sha": "397c9476ed9666264990392dd8dd03234c75eb87"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Stairs_Entrance_Concrete.gltf",
+   "sha": "fa97958535c3b2f1295659001b237908850e8da5"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Stairs_Entrance_Concrete.bin",
+   "sha": "5d08fee8219867557b3a5078c52ac855df432fa2"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Stairs_Rails_Metal.gltf",
+   "sha": "f3a07ea87f395ad6f054ee377287c793d2ff85f7"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Stairs_Rails_Metal.bin",
+   "sha": "c4a699c6506c835500c9638ffe248a7c2e9c12f4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Stairs_Rails_Metal_Straight_1.gltf",
+   "sha": "3857d4f76743f50fbd49399f63f1ea101eed7972"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Stairs_Rails_Metal_Straight_1.bin",
+   "sha": "32980c84725b8e4429f3564fff2a9ec4dceb3339"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Stairs_Rails_Metal_Straight_2.gltf",
+   "sha": "cb3e51cc8255e6cb1aded4e8fe02dc3159a7a1f4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Stairs_Rails_Metal_Straight_2.bin",
+   "sha": "5ac6dab14d819a3c60546cb1b527f561af967d8c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_2Lane.gltf",
+   "sha": "66f621653d48c9b9f5289e15b3292681561cebcd"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_2Lane.bin",
+   "sha": "4aa0dab53d868faf12588a56776542148ddeb102"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_2Lane_noSidewalk.gltf",
+   "sha": "c8b65e5421d041546d7c04313bc21d8bea02518d"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_2Lane_noSidewalk.bin",
+   "sha": "46a983333c6bafb97313488726ecc1af62d51715"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_Asphalt_6x6.gltf",
+   "sha": "75cea69d3b3f0c19b94976ab5b0e1a8d96b16130"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_Asphalt_6x6.bin",
+   "sha": "882a76899913cb3f80968ef0f90cbe9af005f3d6"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_Asphalt_9x9.gltf",
+   "sha": "7af7928c5d3586d2baf1eae68ca231f240955e7c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Street_Asphalt_9x9.bin",
+   "sha": "da370c676e235c35ceaab5b338703470c4e54b7b"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_90Angle_TopCover.gltf",
+   "sha": "ccc1b9f9ed7beb2f09639a70bfdd155c8094aed0"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_90Angle_TopCover.bin",
+   "sha": "d618a0e77c0e08e22e84cb338065273bfecab803"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Column_Bottom.gltf",
+   "sha": "ef2b41e1cc50994ca488899e6dd39275f732cafd"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Column_Bottom.bin",
+   "sha": "5673f57faec24a7c1acb35695c6ea5c8c550f8c5"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Column_Center.gltf",
+   "sha": "a08f33b126e780ba6c575f9d5e0079a333a7b9a0"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Column_Center.bin",
+   "sha": "c9d88aaa19602085bcf859b3a840f242ba2cacb7"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Column_Top.gltf",
+   "sha": "494cb63b5b248749aca0c46b90fe40395796ef1d"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Column_Top.bin",
+   "sha": "e5e487238ab10299109b2c234b87b4b481633160"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Corner.gltf",
+   "sha": "293a7b8199165e98a5cbe37dfbed001b71eb57f5"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Corner.bin",
+   "sha": "0e016e6b8ff53b7c948aebf2c38612b243da59ed"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_FirstFloor_Wall.gltf",
+   "sha": "f929641245e3df2eba3cd09b99764bec32d65abf"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_FirstFloor_Wall.bin",
+   "sha": "1e4188cc1aee5b681b53a400e94cad4dbb7a07e4"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_FirstFloor_Window_001.gltf",
+   "sha": "c344d45a3d6fc6a4cc33a6c5a854557b7f638dfd"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_FirstFloor_Window_001.bin",
+   "sha": "5ce697deacc8cadfa625f3f98434b575b299aa47"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_FirstFloor_Window_Columns.gltf",
+   "sha": "5a7c5d639ae04ef58cbe7744d68d0c1701d5a5fa"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_FirstFloor_Window_Columns.bin",
+   "sha": "3c5da102e1c9e6e08754fc922a52941b4d49e240"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Plain_3.gltf",
+   "sha": "2a4079b534144e56a3ab34dd71120acdedb3b547"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Plain_3.bin",
+   "sha": "c95922eab3fe5a80addd4a986a17b2ed251f5fb9"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Wall_Guard.gltf",
+   "sha": "7d9f2b81f9cc459c8844450e1d3fd887443f7adb"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Wall_Guard.bin",
+   "sha": "1c9604d485c7b1f7e4872ee29e0e0ada1c561d5e"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Window.gltf",
+   "sha": "e996eafef3dffa0527848d7d39091dfba639f6f6"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/Trim_Window.bin",
+   "sha": "31f028984aa31976b4cd5f6a4f226aac8ebd13a2"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Concrete_Asphalt_BaseColor.png",
+   "sha": "6a720a685d937e706a8e1d2d623b70ce6640c8b6"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Concrete_BaseColor.png",
+   "sha": "dbbf8677c55ab7ee038356220c4b95c0b5cfa014"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Concrete_Normal.png",
+   "sha": "62e2293257bdd91713a87e3b3e3c9d16b328ee09"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Concrete_ORM.png",
+   "sha": "d0653c08621d747e5e29a86fb8726eba7ac53978"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Dirt_BaseColor.png",
+   "sha": "46c87b4e2a57de126e60caff75c3ea4ecdf60134"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Dirt_Normal.png",
+   "sha": "6a3fc6f93c428e987fef2ea95c74b8c8b0501052"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Dirt_ORM.png",
+   "sha": "02b07f1c86a1b9e2787126316d56eea5a52d4e51"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MarbleFloor_BaseColor.png",
+   "sha": "825db7d51af710ce20922b946b4083bdb2ce9a76"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MarbleFloor_Normal.png",
+   "sha": "9fee9b2cea292903abd639a4be94647ecde0ca50"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MarbleFloor_ORM.png",
+   "sha": "b68e373914fedc3b5f5c4bedab175add058b55d6"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MetalConcrete_BaseColor.png",
+   "sha": "2c365c825248feb37897d24fa29f3104f28a29c2"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MetalConcrete_Normal.png",
+   "sha": "e817464e7283a3d632a00d84a914c649ff50fb72"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_MetalConcrete_ORM.png",
+   "sha": "077e994f98efa6635aa606cc60285907fd0ddefc"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Ornaments_BaseColor.png",
+   "sha": "37379307ef136a2eab3269c7c99b6df56a7ecf24"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Ornaments_Normal.png",
+   "sha": "4b6a5dcb7046a14b33293283e26c368975baa3eb"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Ornaments_ORM.png",
+   "sha": "b762dfd24fea720064d32118c41ddf807cfd1d30"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_RedBrick_BaseColor.png",
+   "sha": "d0fa9686dd6294db4605e87c9d888d860a96eba3"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_RedBrick_Normal.png",
+   "sha": "efeba9f9fa59bce1b025f709bb5b8100afc8a1c2"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_RedBrick_ORM.png",
+   "sha": "a0fe375d811d39983077c5e79b740c10307a9815"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_RoofSlate_BaseColor.png",
+   "sha": "78713d0f7eac051c737285b8399f85e633dc5c9c"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_RoofSlate_Normal.png",
+   "sha": "f3aeb6d44d2a7cc25ce5ef3ea7db5e50f94559b3"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_RoofSlate_ORM.png",
+   "sha": "4444c1a6031b6bb0afbf5107791f0f837101d5ef"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Street_Decals.png",
+   "sha": "03b56befd1966d8628979ab0ec77dc8712d51bd7"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Trim_BaseColor.png",
+   "sha": "dc75f8a7493d6939d23651413f7e9b789d9f4441"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Trim_Normal.png",
+   "sha": "3d3432f204b440d93dcfc0acba2767d19cc46835"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_Trim_ORM.png",
+   "sha": "e9bcb9ab7def35efbe674084e83fca600d908ee7"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_dark_interior.png",
+   "sha": "797d32c56141e9ac260f0933762ee41d6e2e8caa"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_lit_interior_1.png",
+   "sha": "3100e7763a20672ef3abe2fab7f4ed4d6ff853d2"
+  },
+  {
+   "path": "quaternius/downtown-city-megakit/Exports/glTF (Godot)/T_lit_interior_2.png",
+   "sha": "9530a2cde7975dc24352bee4859390fb4959f2a9"
+  }
+ ]
+}
