@@ -1516,6 +1516,15 @@
    }
   },
   {
+   "name": "Gen_Wash_Chimney",
+   "gen": "decal",
+   "params": {
+    "kind": "wash",
+    "w": 2.6,
+    "h": 6.5
+   }
+  },
+  {
    "name": "Gen_Pool_Floor",
    "gen": "decal",
    "params": {

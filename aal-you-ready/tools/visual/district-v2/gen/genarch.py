@@ -371,7 +371,9 @@ def decal(P):
     m = MAT['warm_glow'] if kind == 'pool' else 'GEN_GlowWarmCone'
     if P.get('violet'):
         m = MAT['violet_glow']
-    if kind == 'pool':
+    if kind == 'wash':  # standing card (0..h up), hot at the bottom: warm up-light on a chimney / wall
+        M.quad('GEN_GlowWarmWash', V(-w / 2, 0, 0), V(-w / 2, h, 0), V(w / 2, h, 0), V(w / 2, 0, 0), V(0, 0, -1), ((0, 1), (0, 0), (1, 0), (1, 1)))
+    elif kind == 'pool':
         M.quad(m, V(-w / 2, 0, -h / 2), V(-w / 2, 0, h / 2), V(w / 2, 0, h / 2), V(w / 2, 0, -h / 2), V(0, 1, 0), ((0, 1), (0, 0), (1, 0), (1, 1)))
     else:
         M.quad(m, V(-w / 2, -h, 0), V(-w / 2, 0, 0), V(w / 2, 0, 0), V(w / 2, -h, 0), V(0, 0, -1), ((0, 1), (0, 0), (1, 0), (1, 1)))

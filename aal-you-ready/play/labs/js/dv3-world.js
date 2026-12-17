@@ -92,7 +92,7 @@
     }
     // ---- central plaza dressing: chimney landmark + benches + planters ----
     const dk = mats.MI_Trim_Dark, plz = kit.build('plaza', n => mats[n]);
-    plz.cyl(mats.MI_Trim_MetalConcrete, 19, 9, 5, 1.8, 2.8, 18, 18); plz.cyl(dk, 19, 18.4, 5, 2.1, 1.9, .5, 18); plz.cyl(emis('chimLight', '#ff2d2d', 2), 19, 19, 5, .3, .3, .3, 6);
+    plz.cyl(mats.MI_Trim_MetalConcrete, 19, 9, 5, 1.8, 2.8, 18, 18); plz.cyl(dk, 19, 18.4, 5, 2.1, 1.9, .5, 18); plz.cyl(emis('chimLight', DV.FLAGS.on('chim') ? '#ffa24a' : '#ff2d2d', 2), 19, 19, 5, .3, .3, .3, 6);
     plz.cyl(dk, 19, .4, 5, 5.2, 5.6, .8, 18);
     for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; plz.put('Prop_Planter_Single', 19 + Math.cos(a) * 5.2, 0, 5 + Math.sin(a) * 5.2, 0); }
     const bench = pm('bench', '#3d4452', { rough: .8 }); for (const [x, z, yaw] of [[6, 11, 0], [22, 11, 0], [6, 3.5, 0]]) { plz.box(bench, x, .45, z, 2.2, .1, .6, yaw); plz.box(bench, x, .75, z + .28, 2.2, .5, .08, yaw); }

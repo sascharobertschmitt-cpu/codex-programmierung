@@ -243,6 +243,19 @@ def glow_cone(w=128, h=256):
     return Image.fromarray(img, 'RGBA')
 
 
+def glow_wash(w=64, h=256):
+    """vertical up-light wash on a tall object (chimney): hot at the bottom (v=1), soft falloff upwards, soft vertical edges (u across)"""
+    from PIL import Image
+    yy, xx = np.mgrid[0:h, 0:w]
+    v = (yy + .5) / h
+    u = ((xx + .5) / w - .5) * 2
+    a = np.clip(v, 0, 1) ** 2.2 * np.exp(-(np.abs(u) / 0.78) ** 4)
+    img = np.zeros((h, w, 4), np.uint8)
+    img[..., :3] = 255
+    img[..., 3] = (np.clip(a, 0, 1) * 255).astype(np.uint8)
+    return Image.fromarray(img, 'RGBA')
+
+
 def foliage(size=512, seed=3):
     """RGBA leaf atlas 2x2 (alpha-cut): [broad leaf | small leaf | grass blades | ivy leaf]. Dark green with a lighter warm edge so it reads under the night light."""
     from PIL import Image, ImageDraw

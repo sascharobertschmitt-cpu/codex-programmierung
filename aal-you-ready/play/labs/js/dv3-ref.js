@@ -92,6 +92,9 @@
       b.put('Gen_Roof_Gable_12p6x9_P32', 0, 0, FZ, 0);
       b.put('Gen_Canopy_Club', 0, 0, FZ, 0);
       b.put('Gen_Chimney', 3.5, 8.95, FZ + 6.6, 0);
+      if (DV.FLAGS.on('chim')) { // warm roof floodlight on the stack: two crossed up-light washes (?off=chim removes it)
+        b.put('Gen_Wash_Chimney', 3.5 - .72, 9.0, FZ + 6.6 - .72, 45); // in front of the stack as seen from the game camera
+      }
       b.put('Gen_Vent', 1.1, 10.25, FZ + 5.4, 0); b.put('Gen_Vent', 2.5, 9.85, FZ + 6.2, 0, { s: .85 });
       wallLights(b, [-5.9, 5.9, -2.75, 2.75], FZ, 3.6);
       b.put('Gen_Pool_Violet', 0, GY + .03, FZ - 3.3, 0);
