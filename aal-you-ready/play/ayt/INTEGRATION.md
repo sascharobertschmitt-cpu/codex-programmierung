@@ -51,8 +51,51 @@ node tools/ayt-server.js --fast               # alle Fristen 3 s
 ```
 Daten in `.ayt-data/` (gitignored). Keine Verbindung zu Supabase.
 
+## WP01: 3D-Integration (17.12.2026, abgeschlossen bis auf Gerätetest)
+**Ergebnis:** Die Handy-Seite `play/ayt/` zeigt das Spiel standardmäßig in 3D (`ayt-3d.js`), gespeist nur aus dem Server-Snapshot. Umschalter „2D“ oben rechts; fehlt WebGL oder scheitert das Laden, schaltet die Seite automatisch auf das 2D-Brett. `?view=2d` erzwingt 2D, `?tier=low|mid|high`, `?cull=0` schaltet die Sichtbarkeitssteuerung ab.
+
+**Architektur**
+- `ayt-3d.js` hat keinen eigenen Spielstand und keine Regeln. `render(snap)` vergleicht nur, was sich geändert hat: Grundstück (Besitzer, Stufe 0/1/2) -> `lot.setState`, Besitzerring auf der Feldplatte, Spielerfeld -> Laufweg Feld für Feld (ab 15 Feldern oder verstecktem Tab direkt gesetzt), aktiver Spieler -> Pfeil, Log-Ereignisse -> kurze Animation (Kauf/Ausbau/Level: Cheer, Gebühr: Hit_reaction, Sieger: Dance). Logischer Stand wird sofort übernommen, die Animation läuft hinterher.
+- **Wiedereinstieg:** erste Darstellung setzt alle Figuren direkt auf ihr Feld und alle Gebäude auf ihre Stufe, nichts wird nachgespielt.
+- **Ausstattung:** die 40-Felder-Regeln haben keine. Die Ausstattungsstufen der Clubmodelle bleiben auf 0. Keine erfundene Mechanik.
+- **Wiederverwendet ohne Änderung:** `labs/js/dv3-kit, dv3-venues, dv3-venues2, dv3-ref, dv3-ref2, dv3-lots, dv3-camera, dv3-avatars` und `labs/assets/district-v3`. `git diff` gegen den Visual-Stand zeigt für `dv3-*` und die Assets keine Änderung. **Nicht** verwendet: `dv3-state.js` (Mock), `dv3-world.js` (12-Felder-Welt), `dv3-corners.js`, `dv3-play.js`. Den Plakatpreis liest `dv3-lots` aus `DV3State.LOTS`; `ayt-3d.js` füllt das mit den echten Preisen aus `board-rules.js`.
+- **Welt:** Straßenring 80 x 80 m (Feldabstand 8 m, `ayt-board-map.js`), Gehwege, 40 Feldplatten mit Nummer und Name in **einem** Mesh mit einer Atlas-Textur, Besitzerringe ebenfalls ein Mesh (Vertexfarben).
+- **Grundstücke:** 16 Grundstücke aus 8 Clubdesigns je zweimal. Alle Fassaden zeigen nach Süden oder Westen, zur Kamera. Süd- und Westseite stehen innen am Ring, Nord- und Ostseite außen. `placeLots` verteilt die Gebäude überlappungsfrei und ohne Straßenfläche. Größter Versatz Gebäude zu Feldplatte: 8,4 m auf der Südseite (fünf breite Clubs auf einer Seite). Der Besitzerring auf der Feldplatte macht die Zuordnung eindeutig.
+- **Nicht-Grundstücke (TEMPORÄRE Platzhalter, ein Build):** Einlass als Torbogen, Duell als kleiner Ring, Minispiel als Container, Nachtpost als Kiosk, Lounge mit Bänken und Pflanzkübel. Stehen auf der den Gebäuden gegenüberliegenden Straßenseite.
+- **Avatare:** 8 Regel-Avatare auf die 4 vorhandenen GLBs (je zweimal), Ringfarbe = Avatarfarbe. Ein `AssetContainer` je GLB, `instantiateModelsToScene` klont Skelett und Animation, Geometrie und Texturen werden geteilt.
+- **Sichtbarkeit:** In „Folgen“ sind nur Grundstücke im Umkreis des Kameraziels aktiv (Radius aus Zoom), in „Übersicht“ alle. Messung siehe unten: Draw Calls sinken kaum, weil Babylon Unsichtbares ohnehin per Frustum aussortiert; der Effekt ist CPU-seitig (weniger Meshes in der Auswahl) und muss auf dem Gerät gemessen werden. Instancing: Feldplatten, Ringe, Platzhalter und Straßen sind zusammengeführte Meshes; die Clubs sind bereits je Material zusammengeführt (dv3-kit). Echte GPU-Instanzen lohnen erst für Requisiten, die vielfach gleich vorkommen.
+- **Auflösung:** Pixelverhältnis auf 1,5 (mid/low) bzw. 2 (high) begrenzt.
+
+**Abnahmetest** `BABYLON_NM=<node_modules mit babylonjs@7.54.3> node tools/test_ayt_3d.mjs 4 <bildordner>`: 4 getrennte Browser-Kontexte, Lobby, komplette Partie in 3D, Prüfpunkte (Start, nach Wiedereinstieg, Runden, Spielende) vergleichen die 3D-Szene jedes Handys mit dem Serverzustand, Neuladen von Handy 2 in Runde 3, Kauf/Ausbau/Gebühr/Spielende, Messwerte. Babylon wird im Test aus dem lokalen npm-Paket geliefert (CDN in der Testumgebung gesperrt). Die Testhandys lösen Knöpfe über deren Klick-Handler aus; Playwright-Klicks kosten unter Software-WebGL rund 2 s und ließen die Fristen ablaufen. Testfristen 15 s.
+
+**Ergebnis Abnahmelauf 17.12.2026** (`aal-you-ready/tools/ayt/wp01-test-log.txt`, Headless Chromium + SwiftShader, Stufe low, kein Gerät):
+
+| Kriterium | Ergebnis |
+| --- | --- |
+| 40 Felder eindeutig zugeordnet | ja: 40 Platten, 16 Grundstücke (8 Designs je 2x), 24 Platzhalter; keine Überlappung, nichts auf der Straße |
+| 4 getrennte Clients spielen komplett in 3D | ja: 147 Aktionen, 10 Runden, 926 s (Testfristen 15 s, 20 Fristabläufe) |
+| alle Clients zeigen den Serverstand | ja: 6 Prüfpunkte (Start, nach Wiedereinstieg, Runde 3/6/9, Ende), Besitzer, Stufe, Spielerfeld, aktiver Spieler je Handy == Server |
+| Kaufen / Ausbauen / Gebühren / Spielende | 10 / 16 / 1 / ja, Endstand auf allen Handys identisch |
+| Wiedereinstieg | Handy 2 lädt in Runde 3 neu, Szene aus dem Serverstand rekonstruiert, nächster Prüfpunkt grün |
+| JS-Fehler | keine |
+| Regression | Clubregeln 8/8, Batch A 38/38, Mehrspieler 11/11, Batch B 8/14/5, District `test_state` und `test_reference` ok, Syntax aller `dv3-*`/`ayt-*` ok |
+
+**Messwerte (Zählwerte headless; FPS unter Software-Rendering nicht aussagekräftig):**
+
+| Ansicht | Draw Calls | aktive Meshes | aktive Dreiecke | Auswahl aktiver Meshes |
+| --- | --- | --- | --- | --- |
+| Start, Folgen | 122 | 126 | 115k | 3,6 ms |
+| Spielende, Folgen, Sichtbarkeit an (9 von 16 Grundstücken aktiv) | 220 | 223 | 165k | 3,0 ms |
+| Spielende, Folgen, Sichtbarkeit aus | 219 | 222 | 163k | 2,4 ms |
+| Spielende, Übersicht | 379 | 383 | 246k | 7,3 ms |
+
+Szene gesamt: 1.550 Meshes, 341 Materialien, 218 Texturen. Ladezeit Welt + 16 Clubs headless 3,5 s (Kit 0,3 s, Clubs 3,0 s), bis alle 4 Szenen bereit 17 s inklusive Lobby.
+**Befund Sichtbarkeit:** kein messbarer Gewinn headless. Draw Calls bleiben gleich, weil Frustum-Culling Unsichtbares ohnehin aussortiert; die Mesh-Auswahl ist im Rauschen. Teuer ist die **Übersicht** (alle Clubs ausgebaut: 379 Draw Calls, 246k Dreiecke). Hebel für WP02 nach Gerätemessung: Übersicht mit vereinfachten Clubs (nur Stufe ohne Requisiten), Schatten auf mid aus (ist es bereits), Materialien der 16 Clubs teilen (341 Materialien).
+
+Screenshots: `aal-you-ready/tools/ayt/screenshots/wp01-*.jpg` (Start, Mitte Folgen/Übersicht, Ende Folgen/Übersicht).
+
 ## Offene Aufgaben in Reihenfolge (für Sonnet)
-1. **3D-Ansicht an den Snapshot hängen** (größter Brocken). Neues Modul `play/ayt/ayt-3d.js`, geladen per `?view=3d`, 2D-Brett bleibt Standard/Rückfall.
+1. ~~3D-Ansicht an den Snapshot hängen~~ erledigt in WP01 (siehe oben). Rest daraus: echter Gerätetest (FPS, Speicher, Ladezeit auf iPhone und Android im WLAN über `--host 0.0.0.0`), Ladezeit verkürzen (Clubs bauen dauert headless 3 bis 4 s), Ringmitte gestalten (WP02, nicht WP01). Ursprüngliche Planung zur Einordnung: Neues Modul `play/ayt/ayt-3d.js`, geladen per `?view=3d`, 2D-Brett bleibt Standard/Rückfall.
    - Welt: `dv3-world.js` ist fest auf 12 Felder/Ringstraße (bounds, `FIELDS`) verdrahtet. Nicht umbauen, sondern eine zweite Weltfunktion `createWorld40(scene, kit, shadow)` neben `createWorld` anlegen, die aus `AytBoardMap.FIELDS` (x, z, yaw, outward) Straße/Gehweg legt.
    - Grundstücke: `DV.buildLots` iteriert `world.fields` mit `f.lot = {c, front, yaw}` und liest `DV3State.LOTS[f.id].plot` für das Preisschild. Für 40 Felder `world.fields` aus der Map erzeugen und `DV3State.LOTS` vorher durch ein Objekt aus `Board.FIELDS` (Preis) ersetzen oder `plotBoard` den Preis direkt übergeben. Schildtext = Feldname (`f.name`) statt `V[venue].name`.
    - Zustand: je Snapshot `lot.setState({stage: sites[id].tier, equip: 0, owner, ownerColor})`, Avatare auf `players[pid].pos` (Feldindex). Laufweg Feld für Feld wie `dv3-play.js` (`spot()`), nie teleportieren.

@@ -1,0 +1,46 @@
+ok 40 Felder eindeutig zugeordnet, 8 Designs je 2x, Venue-Keys bekannt
+ok 16 Grundstücke ohne Überlappung
+ok keine Gebäudefläche auf der Ringstraße
+   größter Versatz Gebäude zu Feld: 8.4 m
+ok 4 Handys in der 3D-Ansicht (Spielstart bis alle Szenen bereit: 17.1 s inkl. Lobby)
+ok 2D-Brett ausgeblendet, 3D aktiv
+ok Prüfpunkt Start: 4 Handys zeigen Serverstand rev 1 (Besitz 0, ausgebaut 0)
+.. 1 s: Runde 1/10, rev 2, Phase manage
+.. 32 s: Runde 2/10, rev 12, Phase roll
+.. 67 s: Runde 2/10, rev 19, Phase battle
+ok Handy 2 neu geladen, 3D-Szene neu aufgebaut
+ok Prüfpunkt nach Wiedereinstieg: 4 Handys zeigen Serverstand rev 33 (Besitz 3, ausgebaut 2)
+ok Prüfpunkt Runde 3: 4 Handys zeigen Serverstand rev 33 (Besitz 3, ausgebaut 2)
+.. 210 s: Runde 3/10, rev 34, Phase minigame
+.. 266 s: Runde 4/10, rev 41, Phase manage
+.. 298 s: Runde 4/10, rev 48, Phase roll
+.. 329 s: Runde 4/10, rev 54, Phase roll
+.. 366 s: Runde 5/10, rev 66, Phase manage
+.. 407 s: Runde 5/10, rev 71, Phase manage
+.. 438 s: Runde 5/10, rev 77, Phase roll
+.. 475 s: Runde 5/10, rev 79, Phase manage
+ok Prüfpunkt Runde 6: 4 Handys zeigen Serverstand rev 80 (Besitz 5, ausgebaut 4)
+.. 509 s: Runde 6/10, rev 84, Phase manage
+.. 540 s: Runde 6/10, rev 89, Phase manage
+.. 570 s: Runde 7/10, rev 96, Phase roll
+.. 623 s: Runde 7/10, rev 101, Phase roll
+.. 657 s: Runde 8/10, rev 106, Phase manage
+.. 688 s: Runde 8/10, rev 115, Phase minigame
+ok Prüfpunkt Runde 9: 4 Handys zeigen Serverstand rev 118 (Besitz 8, ausgebaut 8)
+.. 723 s: Runde 9/10, rev 119, Phase manage
+.. 755 s: Runde 9/10, rev 123, Phase roll
+.. 787 s: Runde 9/10, rev 126, Phase manage
+.. 820 s: Runde 9/10, rev 132, Phase buy
+.. 851 s: Runde 10/10, rev 139, Phase roll
+.. 882 s: Runde 10/10, rev 142, Phase manage
+.. 912 s: Runde 10/10, rev 146, Phase manage
+ok Spielende erreicht (147 Aktionen, 926 s)
+ok Kaufen: 10x
+ok Ausbauen: 16x (Bar/Club)
+ok Gebühren gezahlt: 1x
+ok Prüfpunkt Spielende: 4 Handys zeigen Serverstand rev 147 (Besitz 10, ausgebaut 9)
+ok alle Handys zeigen denselben Endstand
+ok Sichtbarkeitssteuerung aktiv: Grundstücke 16 -> 9, Auswahl aktiver Meshes 2.4 -> 3 ms/Bild, Draw Calls 219 -> 220 (Frustum-Culling entfernt Unsichtbares ohnehin)
+ok keine JS-Fehler
+METRICS {"loadSeconds":17.1,"start":{"tier":"low","dpr":1.5,"marks":{"kit":318.5,"world":503.5,"lots":3509.7999999998137,"ready":3533.399999999907},"fps":5,"frameMs":14.9,"evalMs":3.6,"drawCalls":122,"activeMeshes":126,"activeTris":114641,"meshes":1550,"materials":341,"textures":218,"lotsEnabled":4,"cull":true},"events":{"timeout":20,"moved":40,"bought":10,"upgraded":16,"rest":2,"event_card":9,"round":9,"minigame_done":8,"duel_start":4,"duel_done":4,"duel_skipped":1,"declined":1,"level_up":3,"allocated":18,"fee":1,"pass_start":4,"start_bonus":1,"minigame_cancelled":1,"cannot_afford":1,"own_site":1,"game_over":1},"followCull":{"tier":"low","dpr":1.5,"marks":{"kit":318.5,"world":503.5,"lots":3509.7999999998137,"ready":3533.399999999907},"fps":1,"frameMs":10.6,"evalMs":3,"drawCalls":220,"activeMeshes":223,"activeTris":165471,"meshes":1550,"materials":341,"textures":218,"lotsEnabled":9,"cull":true},"followNoCull":{"tier":"low","dpr":1.5,"marks":{"kit":318.5,"world":503.5,"lots":3509.7999999998137,"ready":3533.399999999907},"fps":1,"frameMs":5.8,"evalMs":2.4,"drawCalls":219,"activeMeshes":222,"activeTris":162571,"meshes":1550,"materials":341,"textures":218,"lotsEnabled":16,"cull":false},"overview":{"tier":"low","dpr":1.5,"marks":{"kit":318.5,"world":503.5,"lots":3509.7999999998137,"ready":3533.399999999907},"fps":1,"frameMs":32.1,"evalMs":7.3,"drawCalls":379,"activeMeshes":383,"activeTris":245846,"meshes":1550,"materials":341,"textures":218,"lotsEnabled":16,"cull":true}}
+WP01-3D-TEST BESTANDEN
