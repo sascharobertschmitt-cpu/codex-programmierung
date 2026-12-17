@@ -103,6 +103,9 @@
     this.equip.forEach((lst, i) => lst.forEach(m => m.setEnabled(stage === 2 && i <= this.eq && i > 0)));
     this.upd.forEach(u => u.enabled = u.stage === stage && (u.eq == null || (stage === 2 && this.eq >= u.eq)));
   };
+  // GLB slot replacement: swap the visuals of one stage / equipment level; anchor, collider, state and update hooks stay untouched.
+  Parcel.prototype.replaceStage = function (i, meshes, root) { const old = this.stages[i]; old.meshes.forEach(m => { if (this.kit.mirror) { const k = this.kit.mirror.renderList.indexOf(m); if (k >= 0) this.kit.mirror.renderList.splice(k, 1); } m.dispose(false, false); }); this.stages[i] = { meshes, root, source: 'glb' }; this.kit.addToMirror(meshes); this.setState(this.stage, this.eq); };
+  Parcel.prototype.replaceEquip = function (lvl, meshes, root) { this.equip[lvl].forEach(m => m.dispose(false, false)); this.equip[lvl] = meshes; this.kit.addToMirror(meshes); this.setState(this.stage, this.eq); };
   Parcel.prototype.update = function (t) { for (const u of this.upd) if (u.enabled) u.fn(t); };
 
   K.createParcel = function (id, ox, oz) {
