@@ -2472,6 +2472,8 @@
      "coping_w": 0.16
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
       "cx": 0,
@@ -2484,6 +2486,7 @@
       "crowd": "club"
      },
      {
+      "lit": true,
       "cx": -3.85,
       "ow": 3.0,
       "y0": 0.55,
@@ -2492,6 +2495,7 @@
       "crowd": "club"
      },
      {
+      "lit": true,
       "cx": 3.85,
       "ow": 3.0,
       "y0": 0.55,
@@ -2500,6 +2504,7 @@
       "crowd": "club"
      },
      {
+      "lit": true,
       "cx": -3.85,
       "ow": 3.1,
       "y0": 4.55,
@@ -2507,6 +2512,7 @@
       "interior": "magenta"
      },
      {
+      "lit": true,
       "cx": 0,
       "ow": 3.1,
       "y0": 4.55,
@@ -2514,6 +2520,7 @@
       "interior": "warm"
      },
      {
+      "lit": true,
       "cx": 3.85,
       "ow": 3.1,
       "y0": 4.55,
@@ -2543,8 +2550,11 @@
      "coping_w": 0.16
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
+      "lit": true,
       "cx": -1.2,
       "ow": 1.6,
       "y0": 0.8,
@@ -2552,6 +2562,7 @@
       "interior": "amber"
      },
      {
+      "lit": true,
       "cx": 1.2,
       "ow": 1.6,
       "y0": 0.8,
@@ -2559,6 +2570,7 @@
       "interior": "violet"
      },
      {
+      "lit": true,
       "cx": -1.2,
       "ow": 1.6,
       "y0": 4.55,
@@ -2566,6 +2578,7 @@
       "interior": "violet"
      },
      {
+      "lit": true,
       "cx": 1.2,
       "ow": 1.6,
       "y0": 4.55,
@@ -2607,6 +2620,8 @@
      "coping_w": 0.16
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
       "cx": 0.9,
@@ -2619,6 +2634,7 @@
       "crowd": "bar"
      },
      {
+      "lit": true,
       "cx": -2.25,
       "ow": 2.2,
       "y0": 0.7,
@@ -2645,8 +2661,11 @@
      "coping_w": 0.16
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
+      "lit": true,
       "cx": -1.1,
       "ow": 1.7,
       "y0": 0.7,
@@ -2654,6 +2673,7 @@
       "interior": "amber"
      },
      {
+      "lit": true,
       "cx": 1.3,
       "ow": 1.7,
       "y0": 0.7,
@@ -2852,6 +2872,8 @@
     ],
     "pilaster_w": 0.55,
     "frame": "green",
+    "reveal": 0.26,
+    "interior_depth": 0.34,
     "corbel": {
      "courses": 2,
      "h": 0.09,
@@ -2861,6 +2883,7 @@
     },
     "openings": [
      {
+      "lit": false,
       "cx": 0,
       "ow": 3.2,
       "y0": 0.0,
@@ -2873,6 +2896,7 @@
       "crowd_y": 3.3
      },
      {
+      "lit": true,
       "cx": -4.0,
       "ow": 3.2,
       "y0": 0.45,
@@ -2882,6 +2906,7 @@
       "crowd": "club"
      },
      {
+      "lit": true,
       "cx": 4.0,
       "ow": 3.2,
       "y0": 0.45,
@@ -2907,6 +2932,8 @@
     ],
     "pilaster_w": 0.42,
     "frame": "green",
+    "reveal": 0.26,
+    "interior_depth": 0.34,
     "corbel": {
      "courses": 2,
      "h": 0.09,
@@ -2916,6 +2943,7 @@
     },
     "openings": [
      {
+      "lit": true,
       "cx": -2.15,
       "ow": 1.6,
       "y0": 0.5,
@@ -2924,6 +2952,7 @@
       "interior": "amber"
      },
      {
+      "lit": true,
       "cx": 0,
       "ow": 1.6,
       "y0": 0.5,
@@ -2932,6 +2961,7 @@
       "interior": "warm"
      },
      {
+      "lit": true,
       "cx": 2.15,
       "ow": 1.6,
       "y0": 0.5,
@@ -2977,6 +3007,8 @@
     ],
     "pilaster_w": 0.55,
     "frame": "green",
+    "reveal": 0.26,
+    "interior_depth": 0.34,
     "corbel": {
      "courses": 2,
      "h": 0.09,
@@ -2986,6 +3018,7 @@
     },
     "openings": [
      {
+      "lit": false,
       "cx": -2.25,
       "ow": 3.5,
       "y0": 0.0,
@@ -2997,6 +3030,7 @@
       "crowd": "bar"
      },
      {
+      "lit": false,
       "cx": 2.25,
       "ow": 3.5,
       "y0": 0.0,
@@ -3017,6 +3051,8 @@
     "W": 5.8,
     "eave": 4.7,
     "frame": "green",
+    "reveal": 0.26,
+    "interior_depth": 0.34,
     "corbel": {
      "courses": 2,
      "h": 0.09,
@@ -3026,6 +3062,7 @@
     },
     "openings": [
      {
+      "lit": true,
       "cx": 0,
       "ow": 2.0,
       "y0": 0.7,
@@ -3179,6 +3216,8 @@
      "coping_w": 0.18
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
       "cx": 0,
@@ -3191,6 +3230,7 @@
       "crowd": "club"
      },
      {
+      "lit": true,
       "cx": -3.4,
       "ow": 2.8,
       "y0": 4.45,
@@ -3198,6 +3238,7 @@
       "interior": "magenta"
      },
      {
+      "lit": true,
       "cx": 0,
       "ow": 2.8,
       "y0": 4.45,
@@ -3205,6 +3246,7 @@
       "interior": "violet"
      },
      {
+      "lit": true,
       "cx": 3.4,
       "ow": 2.8,
       "y0": 4.45,
@@ -3230,8 +3272,11 @@
      "coping_w": 0.18
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
+      "lit": true,
       "cx": -1.4,
       "ow": 2.2,
       "y0": 4.45,
@@ -3239,6 +3284,7 @@
       "interior": "amber"
      },
      {
+      "lit": true,
       "cx": 1.4,
       "ow": 2.2,
       "y0": 4.45,
@@ -3246,6 +3292,7 @@
       "interior": "violet"
      },
      {
+      "lit": true,
       "cx": -1.4,
       "ow": 1.8,
       "y0": 1.2,
@@ -3287,6 +3334,8 @@
      "coping_w": 0.18
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
       "cx": 1.6,
@@ -3317,8 +3366,11 @@
      "coping_w": 0.18
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
+      "lit": true,
       "cx": 0,
       "ow": 3.8,
       "y0": 2.1,
@@ -3355,8 +3407,11 @@
      "coping_w": 0.18
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
+      "lit": true,
       "cx": 0,
       "ow": 2.2,
       "y0": 2.35,
@@ -3364,6 +3419,7 @@
       "interior": "amber"
      },
      {
+      "lit": true,
       "cx": 0.6,
       "ow": 0.6,
       "y0": 0.6,
@@ -3389,8 +3445,11 @@
      "coping_w": 0.18
     },
     "frame": "steel",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
     "openings": [
      {
+      "lit": true,
       "cx": 0,
       "ow": 2.0,
       "y0": 2.35,
@@ -3534,6 +3593,475 @@
     "w": 2.0,
     "h": 1.9,
     "band": true
+   }
+  },
+  {
+   "name": "EC_Front_Club",
+   "gen": "facade",
+   "params": {
+    "W": 8.4,
+    "eave": 9.6,
+    "pilasters": [
+     -4.0,
+     -2.0,
+     2.0,
+     4.0
+    ],
+    "pilaster_w": 0.4,
+    "wall": "stone",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.2
+    },
+    "frame": "green",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 2.6,
+      "y0": 0.0,
+      "spring": 3.0,
+      "interior": "violet",
+      "door": 2.5,
+      "foyer": "violet",
+      "crowd": "club"
+     },
+     {
+      "cx": -2.95,
+      "ow": 1.35,
+      "y0": 0.55,
+      "spring": 2.9,
+      "interior": "magenta",
+      "lit": true,
+      "crowd": "club"
+     },
+     {
+      "cx": 2.95,
+      "ow": 1.35,
+      "y0": 0.55,
+      "spring": 2.9,
+      "interior": "magenta",
+      "lit": true,
+      "crowd": "club"
+     },
+     {
+      "cx": -3.0,
+      "ow": 1.35,
+      "y0": 4.45,
+      "spring": 6.15,
+      "interior": "foyer",
+      "lit": true
+     },
+     {
+      "cx": -1.0,
+      "ow": 1.35,
+      "y0": 4.45,
+      "spring": 6.15,
+      "interior": "magenta",
+      "lit": true
+     },
+     {
+      "cx": 1.0,
+      "ow": 1.35,
+      "y0": 4.45,
+      "spring": 6.15,
+      "interior": "amber",
+      "lit": true
+     },
+     {
+      "cx": 3.0,
+      "ow": 1.35,
+      "y0": 4.45,
+      "spring": 6.15,
+      "interior": "foyer",
+      "lit": true
+     },
+     {
+      "cx": -3.0,
+      "ow": 1.35,
+      "y0": 7.0,
+      "spring": 8.7,
+      "interior": "amber",
+      "lit": true
+     },
+     {
+      "cx": -1.0,
+      "ow": 1.35,
+      "y0": 7.0,
+      "spring": 8.7,
+      "interior": "foyer",
+      "lit": true
+     },
+     {
+      "cx": 1.0,
+      "ow": 1.35,
+      "y0": 7.0,
+      "spring": 8.7,
+      "interior": "magenta",
+      "lit": true
+     },
+     {
+      "cx": 3.0,
+      "ow": 1.35,
+      "y0": 7.0,
+      "spring": 8.7,
+      "interior": "amber",
+      "lit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "EC_Side_Club",
+   "gen": "facade",
+   "params": {
+    "W": 6.0,
+    "eave": 9.6,
+    "pilasters": [
+     -2.8,
+     0,
+     2.8
+    ],
+    "pilaster_w": 0.36,
+    "wall": "stone",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.2
+    },
+    "frame": "green",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": [
+     {
+      "cx": -1.4,
+      "ow": 1.3,
+      "y0": 0.7,
+      "spring": 2.7,
+      "interior": "amber",
+      "lit": true
+     },
+     {
+      "cx": 1.4,
+      "ow": 1.3,
+      "y0": 0.7,
+      "spring": 2.7,
+      "interior": "magenta",
+      "lit": true
+     },
+     {
+      "cx": -1.4,
+      "ow": 1.3,
+      "y0": 4.45,
+      "spring": 6.15,
+      "interior": "foyer",
+      "lit": true
+     },
+     {
+      "cx": 1.4,
+      "ow": 1.3,
+      "y0": 4.45,
+      "spring": 6.15,
+      "interior": "amber",
+      "lit": true
+     },
+     {
+      "cx": -1.4,
+      "ow": 1.3,
+      "y0": 7.0,
+      "spring": 8.7,
+      "interior": "magenta",
+      "lit": true
+     },
+     {
+      "cx": 1.4,
+      "ow": 1.3,
+      "y0": 7.0,
+      "spring": 8.7,
+      "interior": "foyer",
+      "lit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "EC_Roof_Club",
+   "gen": "roof_flat",
+   "params": {
+    "W": 8.4,
+    "D": 6.0,
+    "eave": 9.6,
+    "wall": "stone",
+    "parapet": 0.24
+   }
+  },
+  {
+   "name": "EC_Front_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 7.6,
+    "eave": 4.2,
+    "pilasters": [
+     -3.6,
+     3.6
+    ],
+    "pilaster_w": 0.4,
+    "wall": "stone",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.2
+    },
+    "frame": "green",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 2.5,
+      "y0": 0.0,
+      "spring": 3.0,
+      "interior": "amber",
+      "door": 2.5,
+      "foyer": "foyer",
+      "crowd": "bar"
+     },
+     {
+      "cx": -2.5,
+      "ow": 1.4,
+      "y0": 0.7,
+      "spring": 2.9,
+      "interior": "amber",
+      "lit": true,
+      "crowd": "bar"
+     },
+     {
+      "cx": 2.5,
+      "ow": 1.4,
+      "y0": 0.7,
+      "spring": 2.9,
+      "interior": "amber",
+      "lit": true,
+      "crowd": "bar"
+     }
+    ]
+   }
+  },
+  {
+   "name": "EC_Side_Bar",
+   "gen": "facade",
+   "params": {
+    "W": 5.6,
+    "eave": 4.2,
+    "wall": "stone",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.2
+    },
+    "frame": "green",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": [
+     {
+      "cx": -1.2,
+      "ow": 1.3,
+      "y0": 0.7,
+      "spring": 2.9,
+      "interior": "amber",
+      "lit": true
+     },
+     {
+      "cx": 1.2,
+      "ow": 1.3,
+      "y0": 0.7,
+      "spring": 2.9,
+      "interior": "amber",
+      "lit": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "EC_Roof_Bar",
+   "gen": "roof_flat",
+   "params": {
+    "W": 7.6,
+    "D": 5.6,
+    "eave": 4.2,
+    "wall": "stone",
+    "parapet": 0.24,
+    "lights": [
+     {
+      "x": -0.8,
+      "z": 2.5,
+      "a": 3.4,
+      "b": 1.7,
+      "curb": 0.26,
+      "depth": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "name": "EC_Stair_Front",
+   "gen": "facade",
+   "params": {
+    "W": 2.2,
+    "eave": 3.0,
+    "wall": "stone",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.2
+    },
+    "frame": "green",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": [
+     {
+      "cx": 0,
+      "ow": 1.1,
+      "y0": 0.0,
+      "spring": 2.4,
+      "interior": "amber",
+      "door": 2.0,
+      "foyer": "foyer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "EC_Stair_Side",
+   "gen": "facade",
+   "params": {
+    "W": 2.0,
+    "eave": 3.0,
+    "wall": "stone",
+    "corbel": {
+     "courses": 2,
+     "h": 0.09,
+     "prot0": 0.12,
+     "step": 0.05,
+     "coping_w": 0.2
+    },
+    "frame": "green",
+    "reveal": 0.22,
+    "interior_depth": 0.32,
+    "openings": []
+   }
+  },
+  {
+   "name": "EC_Stair_Roof",
+   "gen": "roof_flat",
+   "params": {
+    "W": 2.2,
+    "D": 2.0,
+    "eave": 3.0,
+    "wall": "stone",
+    "parapet": 0.16
+   }
+  },
+  {
+   "name": "EC_Awning_Club",
+   "gen": "awning",
+   "params": {
+    "w": 3.4,
+    "d": 1.2,
+    "y": 3.3,
+    "drop": 0.3,
+    "color": "green"
+   }
+  },
+  {
+   "name": "EC_Awning_Bar",
+   "gen": "awning",
+   "params": {
+    "w": 3.0,
+    "d": 1.0,
+    "y": 3.25,
+    "drop": 0.28,
+    "color": "green"
+   }
+  },
+  {
+   "name": "EC_Cornice_Club",
+   "gen": "band",
+   "params": {
+    "L": 8.7,
+    "h": 0.22,
+    "d": 0.2,
+    "color": "green"
+   }
+  },
+  {
+   "name": "EC_Cornice_ClubSide",
+   "gen": "band",
+   "params": {
+    "L": 6.0,
+    "h": 0.22,
+    "d": 0.2,
+    "color": "green"
+   }
+  },
+  {
+   "name": "EC_Cornice_Bar",
+   "gen": "band",
+   "params": {
+    "L": 7.9,
+    "h": 0.24,
+    "d": 0.2,
+    "color": "green"
+   }
+  },
+  {
+   "name": "EC_Cornice_BarSide",
+   "gen": "band",
+   "params": {
+    "L": 5.6,
+    "h": 0.24,
+    "d": 0.2,
+    "color": "green"
+   }
+  },
+  {
+   "name": "EC_Pergola",
+   "gen": "pergola",
+   "params": {
+    "W": 4.4,
+    "D": 2.6,
+    "h": 2.3,
+    "color": "green"
+   }
+  },
+  {
+   "name": "Gen_Railing_Green",
+   "gen": "railing",
+   "params": {
+    "L": 2.0,
+    "color": "green"
+   }
+  },
+  {
+   "name": "Gen_Foundation_2",
+   "gen": "band",
+   "params": {
+    "L": 2.0,
+    "h": 0.38,
+    "d": 0.42,
+    "color": "concrete"
    }
   }
  ]

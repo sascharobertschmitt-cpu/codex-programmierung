@@ -258,5 +258,81 @@
     };
   }
 
+  // ====================================================================================================================================
+  // f07 ECHO — cream ashlar, dark green joinery, three storeys, roof terrace with pergola and stair tower. Lot 10 x 10.
+  // ====================================================================================================================================
+  {
+    const v = V.loft, CZ = -1.9, BZ = -1.4, D = 6.0, RY = 9.6;
+    REF.loft = {
+      fx: { beam: .04, laser: .05 }, lightShadows: true, tint: { GEN_Stone: [1.12, .98, .76] },
+      sign: { club: [0, 3.88, CZ + 5 - .3, 3.8, .82], bar: [0, 3.64, BZ + 5 - .3, 3.2, .7] },
+      plot(kit, key, S) {
+        const b = start(kit, key, S, '_s0');
+        ground(b, v, (x, z) => z < -2 ? 'Slabs' : 'Concrete');
+        fence(b, v, 'Gen_Fence_2p4', 'Gen_Gate_2p2', { gw: 1.9 });
+        // stone foundations of the former building with column stubs
+        for (const x of [-2.0, 0, 2.0]) { b.put('Gen_Foundation_2', x - .4, GY, -.2, 0); b.put('Gen_Foundation_2', x - .4, GY, 3.0, 0); }
+        for (const x of [-3.4, 2.6]) for (const z of [.8, 2.4]) b.put('Gen_Foundation_2', x, GY, z - .2, LW, { sx: .75 });
+        for (const x of [-3.4, -.6, 2.4]) for (const z of [-.4, 2.8]) b.put('Gen_Cap_Stone', x, GY + .36, z, (x * 9) % 20, { s: .8 });
+        b.put('Gen_TarpPile', 3.5, GY, .6, -18, { s: .85 }); b.put('Gen_Pipes', 3.7, GY, -1.4, 82, { s: .8 }); b.put('Gen_Crate_Wood', 3.9, GY, 2.0, 24);
+        for (const [x, z] of [[-3.7, -3.2], [-3.1, -3.0]]) b.put('Gen_Cone', x, GY, z, 0);
+        b.put('Gen_Rubble', -1.2, GY, 1.4, 20, { s: .7 }); b.put('Gen_Puddle_A', .9, GY, 1.3, 40); b.put('Gen_Puddle_B', 1.8, GY, -2.2, 0);
+        weeds(b, [[-4.4, -3.4], [-4.4, .2], [-4.4, 3.6], [4.4, -3.0], [4.4, 3.4], [-1.4, 4.3], [1.6, 4.3]]);
+        tufts(b, [[-2.6, -1.8], [1.0, -1.2], [-.4, 3.8], [2.0, 1.8], [-2.2, 1.6]]);
+        street(b, v);
+        return b.emit(null);
+      },
+      bar(kit, key, S) {
+        const b = start(kit, key, S, '_s1'), W = 7.6, BD = 5.6, H = 4.2;
+        ground(b, v, () => 'Slabs');
+        b.put('EC_Front_Bar', 0, 0, BZ, 0);
+        for (const s of [-1, 1]) b.put('EC_Side_Bar', s * W / 2, 0, BZ + BD / 2, s < 0 ? LW : LE);
+        b.put('EC_Roof_Bar', 0, 0, BZ, 0);
+        b.put('EC_Awning_Bar', 0, 0, BZ - .04, 0);
+        b.put('EC_Cornice_Bar', 0, H + .06, BZ + .02, 0);
+        for (const s of [-1, 1]) b.put('EC_Cornice_BarSide', s * (W / 2 - .02), H + .06, BZ + BD / 2, s < 0 ? LW : LE);
+        for (const x of [-2.5, 2.5]) b.put('Gen_Lamp_Wall', x, 3.5, BZ - .06, 0, { s: .75 });
+        wallLights(b, [-3.6, 3.6], BZ - .2, 2.3); sideLights(b, -W / 2, [BZ + 2.8], 2.4);
+        b.put('Gen_AC', 2.4, H + .06, BZ + 4.0, 0, { s: .85 });
+        b.put('Gen_Ivy_Low', -W / 2 - .34, .2, BZ + 1.0, LW);
+        sit(b, -2.7, -3.2, [[200, 'Sit_B'], [320, 'Sit_C'], [80, 'Sit_D']]);
+        sit(b, 2.8, -3.1, [[340, 'Sit_D'], [215, 'Sit_B'], [95, 'Sit_C']]);
+        planter(b, -4.4, -2.6); planter(b, 4.4, -2.1, 'B');
+        street(b, v);
+        return b.emit(null);
+      },
+      club(kit, key, S) {
+        const b = start(kit, key, S, '_s2'), W = 8.4, Y = RY + .08;
+        ground(b, v, () => 'Slabs');
+        b.put('EC_Front_Club', 0, 0, CZ, 0);
+        for (const s of [-1, 1]) b.put('EC_Side_Club', s * W / 2, 0, CZ + D / 2, s < 0 ? LW : LE);
+        b.put('EC_Roof_Club', 0, 0, CZ, 0);
+        b.put('EC_Awning_Club', 0, 0, CZ - .04, 0);
+        b.put('EC_Cornice_Club', 0, RY + .06, CZ + .02, 0);
+        for (const s of [-1, 1]) b.put('EC_Cornice_ClubSide', s * (W / 2 - .02), RY + .06, CZ + D / 2, s < 0 ? LW : LE);
+        upLights(b, [-4.0, -2.0, 2.0, 4.0].map(x => [x, CZ - .42]), 0, 5.4);
+        sideLights(b, -W / 2, [CZ + 2.9], 2.6);
+        b.put('Gen_Ivy_Tall', -W / 2 - .34, .2, CZ + .8, LW); b.put('Gen_Ivy_Tall', -W / 2 - .34, .2, CZ + 5.0, LW); b.put('Gen_Ivy_Low', W / 2 - .2, .2, CZ - .32, 0);
+        // roof terrace: railing, pergola with sofa corner, stair tower back right
+        for (const x of [-3.1, -1.05, 1.05, 3.1]) b.put('Gen_Railing_Green', x, RY + .3, CZ + .15, 0, { sx: 1.03 });
+        for (const s of [-1, 1]) for (const z of [1.15, 3.2]) b.put('Gen_Railing_Green', s * 4.05, RY + .3, CZ + z, LW);
+        b.put('EC_Pergola', -1.2, Y, CZ + 3.6, 0);
+        for (const [tx, tz] of [[-1.9, 3.5], [.0, 3.8]]) { b.put('Gen_Table', tx, Y, CZ + tz, 0); for (const [dx, p, yaw] of [[-.68, 'Sit_B', -90], [.68, 'Sit_D', 90]]) { b.put('Gen_Chair', tx + dx, Y, CZ + tz, yaw); b.put('Gen_Person_' + p, tx + dx, Y, CZ + tz, yaw); } }
+        people(b, [[1.5, CZ + 2.2, 'Talk_A', 210], [2.0, CZ + 2.6, 'Talk_D', 40]], Y);
+        const TX = 2.9, TZ = CZ + 3.7;
+        b.put('EC_Stair_Front', TX, RY, TZ, 0);
+        for (const s of [-1, 1]) b.put('EC_Stair_Side', TX + s * 1.1, RY, TZ + 1.0, s < 0 ? LW : LE);
+        b.put('EC_Stair_Roof', TX, RY, TZ, 0);
+        for (const [x, z, k] of [[-3.6, .9, 'C'], [-3.7, 2.3, 'A'], [3.6, .9, 'B'], [1.2, 4.9, 'C']]) { b.put('Gen_Planter', x, Y, CZ + z, 0, { s: .8 }); b.put('Gen_Shrub_' + k, x, Y + .6, CZ + z, x * 40, { s: .9 }); }
+        carpet(b, CZ);
+        people(b, [[-.8, -3.2, 'Stand_A', 180], [-.2, -3.7, 'Talk_D', 160], [1.0, -3.3, 'Door_A', 10], [3.3, -3.5, 'Talk_A', 205], [3.9, -3.0, 'Talk_E', 140]]);
+        planter(b, -4.5, -2.7); planter(b, -2.0, -2.5, 'B'); planter(b, 2.0, -2.5); planter(b, 4.6, -2.6, 'B');
+        street(b, v);
+        return b.emit(null);
+      },
+      equip: equipAt([2.6, 3.5, 4.3], -3.8)
+    };
+  }
+
   DV.ROLLOUT_READY = true;
 })(window);

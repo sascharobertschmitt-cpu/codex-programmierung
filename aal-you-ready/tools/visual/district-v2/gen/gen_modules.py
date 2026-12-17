@@ -76,6 +76,7 @@ class Opening:
         self.foyer = d.get('foyer', 'foyer')    # interior kind seen through the door zone
         self.crowd = d.get('crowd')             # None | 'club' | 'bar' : alpha-cut silhouettes in a layer in front of the back wall
         self.crowd_y = d.get('crowd_y')
+        self.lit = d.get('lit', False)          # warm-lit window: no dimming glass pane, card shows the bright lower part of the interior
         c = self.ow / 2
         self.c = c
         self.n = max(10, int(round(c * 9))) if self.rise > 0 else 1
@@ -266,13 +267,15 @@ def glazing(M, op, zf, T, zc, sty):
                 M.arc_bar(S, cx, op.ccy, op.R * fr, a0, a1, w2, d, zf, op.n)
     poly = op.outline()
     zg = zf + 0.10
-    fan(M, MAT['glass'], poly, zg, V(0, 0, -1))
+    if not op.lit:
+        fan(M, MAT['glass'], poly, zg, V(0, 0, -1))
     bx0, bx1 = min(p[0] for p in poly), max(p[0] for p in poly)
     by0, by1 = min(p[1] for p in poly), max(p[1] for p in poly)
     kind = op.interior
     def card(pl, kd, z):
         if len(pl) >= 3:
-            fan(M, MAT['interior'], pl, z, V(0, 0, -1), lambda x, y: gentex.atlas_uv(kd, (x - bx0) / (bx1 - bx0), (by1 - y) / (by1 - by0)))
+            v0 = 0.45 if op.lit else 0.0
+            fan(M, MAT['interior'], pl, z, V(0, 0, -1), lambda x, y: gentex.atlas_uv(kd, (x - bx0) / (bx1 - bx0), v0 + (1 - v0) * (by1 - y) / (by1 - by0)))
     reveal(M, op, T, zc, MAT['interior'], uvmode=kind)
     if op.door and op.kind != 'round':
         yd = op.y0 + op.door
