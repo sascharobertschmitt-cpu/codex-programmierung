@@ -40,8 +40,8 @@
       // Bestenliste
       const bk = T.span(t, tl.results + .1, .5, T.ease.out) * (1 - T.span(t, tl.end - .25, .4)); show(board, bk, 24);
       if (bk > .003) {
-        const F = vm.frames, k = T.span(t, tl.race, tl.raceDur, T.ease.inOutSine), x = k * (F.length - 1), a = Math.min(F.length - 1, Math.floor(x)), b = Math.min(F.length - 1, a + 1), f = x - a, done = k >= 1, sm = T.ease.inOut(f); const only = F.length === 1;
-        round.textContent = done ? 'Nach Runde ' + vm.rounds : 'Runde ' + F[Math.round(x)].round + ' von ' + vm.rounds; board.classList.toggle('done', done || only); const hd = done || only ? 'Endstand' : 'Vermögensverlauf'; if (h2.textContent !== hd) h2.textContent = hd;
+        const F = vm.frames, k = T.span(t, tl.race, tl.raceDur, T.ease.inOutSine), x = k * (F.length - 1), a = Math.min(F.length - 1, Math.floor(x)), b = Math.min(F.length - 1, a + 1), f = x - a, done = k >= 1, sm = T.span(f, .3, .4); const only = F.length === 1;
+        round.textContent = done ? 'Nach Runde ' + vm.rounds : F[Math.round(x)].round < 1 ? 'Start' : 'Runde ' + F[Math.round(x)].round + ' von ' + vm.rounds; board.classList.toggle('done', done || only); const hd = done || only ? 'Endstand' : 'Vermögensverlauf'; if (h2.textContent !== hd) h2.textContent = hd;
         vm.players.forEach(p => { const A = F[a].rows[rankAt(F[a], p.id)], C = F[b].rows[rankAt(F[b], p.id)], R = rows[p.id], g = only ? k : 1, nw = T.lerp(A.netWorth, C.netWorth, f) * g, ca = T.lerp(A.cash, C.cash, f) * g, pos = T.lerp(rankAt(F[a], p.id), rankAt(F[b], p.id), sm);
           R.r.style.transform = `translate3d(0,${(pos * 100).toFixed(2)}%,0)`; R.r.style.zIndex = 20 - Math.round(pos); R.rk.textContent = (f < .5 ? A : C).rank; const n = done ? p.netWorth : nw, c = done ? p.cash : ca, o = n - c; R.tot.textContent = money(n); R.pr.textContent = money(o); R.ca.textContent = money(c); R.p.style.width = o / max * 100 + '%'; R.c.style.width = c / max * 100 + '%'; });
       }

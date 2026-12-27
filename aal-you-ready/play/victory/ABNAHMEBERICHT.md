@@ -20,7 +20,7 @@ Der Quellcode von V50 mit dem kritisierten Podest liegt in keinem erreichbaren B
 | Prüfung | Ergebnis |
 |---|---|
 | `test_victory_data.cjs` | 7/7. 60 Partien identisch mit `Game.standings` |
-| `test_victory_browser.cjs` mit 2 / 4 / 8 Spielern | 11/11, 12/12, 11/11 (Stufe `low`) |
+| `test_victory_browser.cjs` mit 2 / 4 / 8 Spielern | 12/12, 13/13, 12/12 (Stufe `low`) |
 | Bodenkontakt, gehäutete Schuhpunkte über die ganze Zeitachse | 1.104 Messungen, größte Abweichung 5,9 mm. Siegersprung gewollt, bis 13 cm |
 | Füße innerhalb des Tellers | bestanden |
 | TV-Rand 5 % und Schriftgröße bei 1080p | bestanden, kleinste Schrift in Tafel und Endscreen 23,5 px (Name mit 17 Zeichen), sonst ab 25 px |

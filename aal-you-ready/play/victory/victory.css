@@ -25,7 +25,7 @@
 .vc-hero b{display:block;font:400 calc(var(--u)*21)/.86 "VC Bebas";margin:calc(var(--u)*1.2) 0 calc(var(--u)*.6);white-space:nowrap}
 .vc-hero span{display:flex;gap:.4em;align-items:center;font-weight:600;font-size:calc(var(--u)*4.2);font-variant-numeric:tabular-nums}.vc-hero em{font-style:normal}.vc-hero p{font-size:calc(var(--u)*2.7);color:var(--ink);margin-top:.5em}
 .vc-board{position:absolute;left:var(--sx);top:50%;margin-top:calc(var(--u)*-42);width:min(calc(var(--u)*122),90cqw);box-sizing:border-box;background:var(--glass);border-top:calc(var(--u)*.5) solid var(--amber);padding:calc(var(--u)*3) calc(var(--u)*3.4) calc(var(--u)*2.4)}
-.vc-board header{display:flex;align-items:baseline;gap:calc(var(--u)*2.6)}.vc-board h2{font:400 calc(var(--u)*8.2)/.9 "VC Bebas";white-space:nowrap}
+.vc-board header{display:flex;align-items:baseline;gap:calc(var(--u)*2.6)}.vc-board h2{font:400 calc(var(--u)*7.2)/.95 "VC Bebas";white-space:nowrap}
 .vc-round{white-space:nowrap;font-weight:600;font-size:calc(var(--u)*3.1);color:var(--warm);font-variant-numeric:tabular-nums}
 .vc-legend{white-space:nowrap;margin-left:auto;font-size:calc(var(--u)*2.5);color:var(--ink);display:flex;align-items:center;gap:.5em}.vc-legend i{width:.95em;height:.95em;margin-left:.8em}
 i.p{background:#D9953A}i.c{background:#D8D4CB}
@@ -34,11 +34,13 @@ i.p{background:#D9953A}i.c{background:#D8D4CB}
 .vc-ui .n{text-align:right}.vc-cols span:nth-child(3),.vc-row .tot{text-align:right}
 .vc-rows{position:relative;--rh:calc(var(--u)*7.4*var(--rs,1)*var(--rs,1));height:calc(var(--rh)*var(--count,4))}
 .vc-row{position:absolute;left:0;right:0;top:0;height:var(--rh);will-change:transform;font-variant-numeric:tabular-nums;font-size:calc(var(--u)*2.9*(.5 + .5*var(--rs,1)))}
+.vc-row{background:#0c0e12}
+.vc-ui .mg{opacity:0;transition:none}.vc-ui .done .mg{opacity:1} /* Zähler liegt nur als Endwert vor */
 .vc-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.07)}
 .vc-row .rk{font:400 calc(var(--u)*6*var(--rs,1))/1 "VC Bebas";padding-top:.1em}.vc-row .nm{display:flex;align-items:center;gap:.45em;font-weight:600;font-size:calc(var(--u)*3.2);min-width:0}.vc-row .nm u{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vc-row .tot,.vc-row .n{white-space:nowrap}.vc-row .tot{font-weight:600;font-size:calc(var(--u)*3.5*(.5 + .5*var(--rs,1)))}.vc-row .n{color:#DAD6CE}
 .vc-row .bar{display:flex;gap:2px;height:calc(var(--u)*2*var(--rs,1))}.vc-row .bar .c{border-radius:0 3px 3px 0}
-.vc-board.done .win{background:linear-gradient(90deg,rgba(245,181,74,.24),rgba(245,181,74,.05))}.vc-board.done .win .rk{color:var(--amber)}
+.vc-board.done .win{background:linear-gradient(90deg,rgba(245,181,74,.24),rgba(245,181,74,.05)),#0c0e12}.vc-board.done .win .rk{color:var(--amber)}
 .vc-end{position:absolute;left:var(--sx);bottom:var(--sy);width:min(calc(var(--u)*96),90cqw)}
 .vc-end::before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--sx));bottom:calc(-1*var(--sy));width:calc(var(--u)*140);max-width:100cqw;height:100cqh;background:linear-gradient(90deg,rgba(5,6,8,.9) 40%,rgba(5,6,8,.72) 68%,transparent)}
 .vc-end-top small{font-weight:600;font-size:calc(var(--u)*3);color:var(--amber)}.vc-end-top b{display:block;font:400 calc(var(--u)*15)/.9 "VC Bebas";margin:calc(var(--u)*.8) 0 calc(var(--u)*.2);text-shadow:0 0 calc(var(--u)*3) rgba(0,0,0,.7)}.vc-end-top span{font-size:calc(var(--u)*2.9);color:var(--ink)}
