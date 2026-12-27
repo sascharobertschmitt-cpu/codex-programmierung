@@ -20,3 +20,5 @@ For each accepted import record: source ID, exact commit/tag, original file(s), 
 | Quaternius Universal Animation Library Free (`universal-animation` @e24c23c) | retargeted clips Idle/Walk/Run/Dance/Punch/Hit_reaction/Sit_idle/Talk/Interact inside the avatar GLBs | CC0 1.0 | Test integration |
 | glTF-Transform, meshoptimizer, sharp | `tools/avatar` (offline only, not shipped) | MIT / MIT / Apache-2.0 | Tool |
 | Hartwich tap-race / air-hockey / light-trails | none (evaluated, not imported; originals written) | Apache-2.0 | Not used |
+| `@fontsource/bebas-neue` 6.0.0, `@fontsource/inter` 6.0.1 (npm) | `play/victory/fonts/*.woff2` (latin subset, unmodified) | SIL OFL 1.1 (`play/victory/fonts/LICENSE-*.txt`) | Used by the isolated victory ceremony; fonts are provisional (design system V1) |
+| Theatre.js, tween.js, canvas-confetti, party.js | none (evaluated, not imported) | `@theatre/core` Apache-2.0, `@theatre/studio` AGPL-3.0-only, MIT, ISC, MIT | Not used, see `play/victory/ABNAHMEBERICHT.md` |

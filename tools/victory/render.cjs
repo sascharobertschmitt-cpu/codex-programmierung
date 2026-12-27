@@ -1,0 +1,13 @@
+/* Bildgenaues Rendern über seek(t).
+ * node tools/victory/render.cjs --url http://127.0.0.1:8901/victory/ --lib /nm/ --players 4 --out dir [--tier high] [--size 1920x1080] [--dpr 1] --times 3,8,winner+1  |  --fps 24 --from a --to b (Einzelbilder f_00000.jpg)
+ * Headless/SwiftShader: belegt Bild und Zählwerte, NICHT die Bildrate. */
+const { chromium } = require('playwright'), fs = require('fs'); const A = {}; process.argv.slice(2).forEach((a, i, l) => { if (a.startsWith('--')) A[a.slice(2)] = l[i + 1]; });
+(async () => {
+  const [w, h] = (A.size || '1920x1080').split('x').map(Number), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +(A.dpr || 1) })).newPage(), errs = [];
+  p.on('console', m => { if (m.type() === 'error' || /error/i.test(m.text()) && !/GL Driver/.test(m.text())) errs.push(m.text().slice(0, 700)); }); p.on('pageerror', e => errs.push(e.stack));
+  fs.mkdirSync(A.out, { recursive: true }); const rs = await p.goto(`${A.url}?players=${A.players || 4}&tier=${A.tier || 'high'}&t=0&ui=0&capture=1&lib=${A.lib || ''}${A.query ? '&' + A.query : ''}`); if (!rs.ok()) { console.error("HTTP " + rs.status()); process.exit(1); } await p.waitForFunction('window.ready||window.failed', null, { timeout: 75000 }); const f = await p.evaluate('window.failed'); if (f) { console.log(f, errs.join('\n')); process.exit(1); }
+  const tl = await p.evaluate('ceremony.timeline'), T = s => { const m = String(s).match(/^([a-z]+)?([+-]?[\d.]+)?$/i); return (m[1] ? (/^r\d/.test(s) ? 0 : tl[m[1]]) : 0) + (+m[2] || 0); };
+  if (A.times) for (const s of A.times.split(',')) { const r = s.match(/^r(\d)(\+[\d.]+)?$/), t = r ? tl.reveals[r[1]].at + (+r[2] || 0) : T(s); await p.evaluate(t => ceremony.seek(t), t); await p.screenshot({ path: `${A.out}/${A.prefix || ''}${A.players || 4}p_${s.replace('+', '_')}.${A.png ? 'png' : 'jpg'}`, ...(A.png ? {} : { type: 'jpeg', quality: 90 }) }); }
+  else { const fps = +A.fps, i0 = Math.round(+A.from * fps), i1 = Math.round((A.to === 'end' ? tl.end + 4 : +A.to) * fps); for (let i = i0; i < i1; i++) { const f = `${A.out}/f_${String(i).padStart(5, '0')}.jpg`; if (fs.existsSync(f)) continue; await p.evaluate(t => ceremony.seek(t), i / fps); await p.screenshot({ path: f + '.tmp', type: 'jpeg', quality: 93 }); fs.renameSync(f + '.tmp', f); } }
+  console.log(JSON.stringify({ stats: await p.evaluate('ceremony.stats()'), marks: await p.evaluate('ceremony.marks'), errs: [...new Set(errs)] })); await b.close();
+})().catch(e => { console.error(e); process.exit(1); });
