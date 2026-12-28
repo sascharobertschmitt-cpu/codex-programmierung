@@ -1,5 +1,7 @@
 # Siegerzeremonie: Integration
 
+> **Überholt (28.12.2026), nicht einbauen.** Diese Fassung kennt den Stand ab V50 nicht (Punktewertung, Teams, echte Figuren). Die gültige Siegerzeremonie liegt im privaten Spiel-Repository. Hier bleibt nur das Bühnenbild als Vorlage.
+
 Eigenständiges Modul, Ordner `play/victory/`. Babylon.js 7.54.3 wie im Spiel, kein Bundler, keine weitere Laufzeitbibliothek. **Nicht in das Spiel eingehängt**, `ayt-app.js`, Server, Regeln und `play/index.html` sind unverändert.
 
 ## 1. Teststand
